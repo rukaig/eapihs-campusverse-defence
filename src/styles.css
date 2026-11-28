@@ -333,7 +333,7 @@ a.chrome-button {
   color: var(--cv-accent-strong);
 }
 
-.index-button.is-tour {
+.index-button.is-chapter {
   min-height: 26px;
   padding-top: 0.2rem;
   padding-bottom: 0.2rem;
@@ -1229,7 +1229,7 @@ a.chrome-button {
     line-height: 1.8rem;
   }
 
-  .index-button.is-tour {
+  .index-button.is-chapter {
     min-height: 0;
   }
 
@@ -1336,4 +1336,588 @@ a.chrome-button {
 .app-shot-preview.is-expanded img {
   max-height: calc(100vh - 4rem);
   object-fit: contain;
+}
+
+/* ------------------------------------------------------------------
+   Renaissance defence pass: warm stage, opaque parchment panels and
+   projector-scale type. These variables are presentation-only so the
+   theme picker can still recolour the 3D stage and accents.
+   ------------------------------------------------------------------ */
+:root {
+  --rv-bg: #1d0f0d;
+  --rv-bg-deep: #120a09;
+  --rv-panel: #f5f6ec;
+  --rv-panel-alt: #eae9df;
+  --rv-ink: #16130f;
+  --rv-ink-soft: #4b4338;
+  --rv-cream: #fffdf4;
+  --rv-gold: #b6936a;
+  --rv-gold-soft: rgba(182, 147, 106, 0.42);
+  --rv-oxblood: #7b2318;
+  --rv-oxblood-dark: #492012;
+  --rv-sage: #37564f;
+  --rv-edge: clamp(1.25rem, 3vw, 3.75rem);
+}
+
+html,
+body {
+  background: var(--rv-bg);
+  color: var(--rv-cream);
+}
+
+body::before {
+  background: linear-gradient(
+    to bottom,
+    var(--rv-bg) 0%,
+    var(--rv-bg) 58%,
+    color-mix(in srgb, var(--rv-bg) 72%, transparent) 82%,
+    transparent 100%
+  );
+}
+
+.stage {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(182, 147, 106, 0.16), transparent 36%),
+    radial-gradient(circle at 14% 84%, rgba(123, 35, 24, 0.22), transparent 42%),
+    linear-gradient(135deg, var(--rv-bg), var(--rv-bg-deep));
+}
+
+.stage::before,
+.stage::after {
+  border-color: var(--rv-gold-soft);
+}
+
+.brand,
+.side-index,
+.chrome-actions {
+  border-color: var(--rv-gold-soft);
+}
+
+.brand {
+  max-width: 34rem;
+  background: rgba(29, 15, 13, 0.94);
+  color: var(--rv-cream);
+  padding: 0.5rem 0.9rem;
+}
+
+.brand-name,
+.chrome-button,
+.side-index-label,
+.index-divider {
+  letter-spacing: 0.16em;
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  color: var(--rv-cream);
+}
+
+.brand-sub {
+  font-size: 1.05rem;
+  color: var(--rv-gold);
+}
+
+.chrome-button,
+.suggestion-button {
+  border-color: var(--rv-gold-soft);
+  background: rgba(38, 32, 31, 0.94);
+  color: var(--rv-cream);
+  font-size: 0.82rem;
+}
+
+.chrome-button:hover {
+  background: var(--rv-oxblood-dark);
+}
+
+.suggestion {
+  border-color: var(--rv-gold-soft);
+  background: rgba(29, 15, 13, 0.96);
+  color: var(--rv-cream);
+}
+
+.side-index {
+  width: clamp(11.5rem, 15vw, 14rem);
+  max-height: calc(100vh - 10rem);
+  padding: 0.9rem 0.75rem;
+  background: rgba(29, 15, 13, 0.94);
+  color: var(--rv-cream);
+}
+
+.side-index-label {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--rv-gold);
+}
+
+.index-button {
+  min-height: 36px;
+  gap: 0.7rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 253, 244, 0.82);
+}
+
+.index-button .numeral {
+  min-width: 2.6ch;
+  font-size: 1.25rem;
+  color: var(--rv-gold);
+}
+
+.index-button[aria-current="true"] {
+  background: var(--rv-oxblood-dark);
+  color: var(--rv-cream);
+}
+
+.index-divider {
+  margin: 0.9rem 0 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--rv-gold-soft);
+  font-size: 0.68rem;
+  color: var(--rv-gold);
+}
+
+.index-button.is-chapter {
+  min-height: 34px;
+  font-size: 1rem;
+  color: var(--rv-cream);
+}
+
+.section {
+  position: relative;
+  min-height: max(100vh, 47rem);
+  align-content: center;
+  padding: clamp(6rem, 11vh, 8rem) calc(var(--rv-edge) + 4rem) clamp(3.5rem, 8vh, 6rem) calc(var(--rv-edge) + 15rem);
+}
+
+.section::before {
+  content: attr(data-numeral);
+  position: absolute;
+  right: 5%;
+  top: 8%;
+  z-index: -1;
+  font-family: var(--cv-serif);
+  font-size: clamp(8rem, 22vw, 22rem);
+  font-style: italic;
+  line-height: 0.8;
+  color: var(--rv-gold);
+  opacity: 0.075;
+  pointer-events: none;
+}
+
+.section-inner {
+  width: min(100%, 1240px);
+}
+
+.eyebrow {
+  margin-bottom: clamp(0.8rem, 2vh, 1.4rem);
+  padding-left: 1rem;
+  border-left: 3px solid var(--rv-gold);
+  font-size: 1.05rem;
+  color: var(--rv-gold);
+}
+
+.heading-row {
+  gap: 0.35rem 1.4rem;
+  margin-bottom: clamp(0.9rem, 2vh, 1.5rem);
+}
+
+.title {
+  max-width: 17ch;
+  font-size: clamp(3.6rem, 6.6vw, 7.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--rv-cream);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.42);
+}
+
+.section[data-chapter] .title,
+#section-objectives .title,
+#section-methodology .title,
+#section-evaluation .title,
+#section-sustainability .title {
+  max-width: 19ch;
+  font-size: clamp(2.9rem, 5vw, 5.6rem);
+}
+
+.tagline {
+  max-width: 30ch;
+  font-size: clamp(1.6rem, 2.5vw, 2.7rem);
+  color: var(--rv-gold);
+}
+
+.section[data-chapter] .tagline {
+  font-size: clamp(1.4rem, 2.1vw, 2.2rem);
+}
+
+.status-chip {
+  min-height: 34px;
+  margin-bottom: 0.9rem;
+  border-color: var(--rv-gold-soft);
+  background: rgba(73, 32, 18, 0.82);
+  font-size: 0.76rem;
+  color: var(--rv-cream);
+}
+
+.lead {
+  max-width: 70ch;
+  margin-bottom: clamp(1.2rem, 2.6vh, 2rem);
+  font-size: clamp(1.65rem, 2vw, 2.1rem);
+  line-height: 1.42;
+  color: var(--rv-cream);
+}
+
+.points {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.8rem;
+  margin-bottom: clamp(1.1rem, 2.4vh, 1.8rem);
+}
+
+.point {
+  padding-left: 1.45rem;
+  font-size: clamp(1.35rem, 1.55vw, 1.55rem);
+  line-height: 1.38;
+  color: var(--rv-cream);
+}
+
+.point::before {
+  top: 0.62em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--rv-cream);
+  background: var(--rv-gold);
+}
+
+.rv-mark,
+.point mark,
+.card mark,
+.lead mark {
+  padding: 0 0.16em;
+  border-bottom: 1px solid rgba(255, 210, 138, 0.7);
+  background: rgba(182, 147, 106, 0.2);
+  color: #ffd28a;
+}
+
+.card mark,
+.lead mark,
+.objective-item mark,
+.risk-panel mark,
+.timeline-panel mark {
+  color: var(--rv-oxblood);
+  background: rgba(123, 35, 24, 0.1);
+  border-color: var(--rv-oxblood);
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.objective-general,
+.output-shelf,
+.objective-item,
+.timeline-panel,
+.risk-panel,
+.criteria-panel,
+.still-panel,
+.handover-panel {
+  border: 1px solid var(--rv-gold-soft);
+  border-radius: 10px;
+  background: var(--rv-panel);
+  color: var(--rv-ink);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: none;
+}
+
+.card-label,
+.mini-label,
+.timeline-group-label {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--rv-oxblood);
+}
+
+.card-body,
+.objective-general p:last-child,
+.objective-item span,
+.output-list,
+.timeline-title,
+.risk-text,
+.risk-solution,
+.criteria-station,
+.still-list,
+.handover-list {
+  font-size: 1.35rem;
+  line-height: 1.38;
+  color: var(--rv-ink);
+}
+
+.objective-item strong,
+.criteria-station strong {
+  font-size: 1.05rem;
+  color: var(--rv-oxblood);
+}
+
+.card-action {
+  font-size: 0.82rem;
+  color: var(--rv-oxblood);
+  border-color: var(--rv-oxblood);
+}
+
+.card-source {
+  font-size: 0.88rem;
+  color: var(--rv-ink-soft);
+  border-color: var(--rv-oxblood);
+}
+
+.timeline-weeks,
+.timeline-state,
+.risk-headings,
+.stage-fallback {
+  color: var(--rv-oxblood);
+}
+
+.timeline-item.is-pending .timeline-state,
+.timeline-item.is-pending .timeline-weeks {
+  color: var(--rv-ink-soft);
+}
+
+.progress {
+  border-color: var(--rv-gold-soft);
+  background: rgba(29, 15, 13, 0.94);
+  color: var(--rv-cream);
+}
+
+.progress-label,
+.progress-count {
+  color: var(--rv-gold);
+}
+
+.progress-track {
+  background: rgba(255, 253, 244, 0.16);
+}
+
+.progress-fill {
+  background: var(--rv-gold);
+}
+
+.overlay-panel {
+  border-color: var(--rv-gold-soft);
+  background: var(--rv-panel);
+  color: var(--rv-ink);
+}
+
+.overlay-title,
+.theme-group-title {
+  color: var(--rv-oxblood);
+}
+
+.section[data-layout="visual"] .section-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-rows: auto auto auto auto auto auto;
+  align-items: center;
+  gap: 0.35rem 2.2rem;
+}
+
+.section[data-layout="visual"] .eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.section[data-layout="visual"] .heading-row {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.section[data-layout="visual"] .status-chip {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.section[data-layout="visual"] .lead {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.section[data-layout="visual"] .points {
+  grid-column: 1;
+  grid-row: 5;
+  grid-template-columns: 1fr;
+}
+
+.section[data-layout="visual"] .app-shot-preview {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  margin: 0;
+  align-self: center;
+}
+
+.section[data-layout="visual"] .cards,
+.section[data-layout="visual"] .objective-general,
+.section[data-layout="visual"] .output-shelf,
+.section[data-layout="visual"] .timeline-panel,
+.section[data-layout="visual"] .risk-panel,
+.section[data-layout="visual"] .criteria-panel,
+.section[data-layout="visual"] .still-panel,
+.section[data-layout="visual"] .handover-panel {
+  grid-column: 1 / -1;
+}
+
+.app-shot-preview {
+  margin: 1rem 0;
+  padding: 0.6rem;
+  border-color: var(--rv-gold-soft);
+  border-radius: 12px;
+  background: var(--rv-panel);
+  cursor: zoom-in;
+}
+
+.app-shot-preview img {
+  max-height: 62vh;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: top center;
+  transition: filter 240ms ease;
+}
+
+.app-shot-preview:hover {
+  transform: none;
+  border-color: var(--rv-gold);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+.app-shot-preview:hover img {
+  transform: none;
+  filter: saturate(1.06);
+}
+
+.app-shot-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--rv-oxblood);
+}
+
+.shot-hint {
+  color: var(--rv-ink-soft);
+}
+
+body.shot-open {
+  overflow: hidden;
+}
+
+.app-shot-preview.is-expanded {
+  position: fixed;
+  inset: 2rem;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  background: rgba(18, 10, 9, 0.98);
+  border-color: var(--rv-gold);
+  cursor: zoom-out;
+}
+
+.app-shot-preview.is-expanded img {
+  width: auto;
+  max-width: calc(100vw - 5rem);
+  max-height: calc(100vh - 7rem);
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.app-shot-preview.is-expanded figcaption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0.75rem;
+  left: 1.5rem;
+  color: var(--rv-gold);
+}
+
+.app-shot-preview.is-expanded .shot-hint {
+  color: var(--rv-cream);
+}
+
+.loading-title {
+  color: var(--rv-cream);
+}
+
+.loading-text,
+.loading-eyebrow {
+  color: var(--rv-gold);
+}
+
+.status-pill {
+  border-color: var(--rv-gold-soft);
+  background: rgba(29, 15, 13, 0.94);
+  color: var(--rv-cream);
+}
+
+@media (max-width: 1100px) {
+  .section[data-layout="visual"] .section-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .section[data-layout="visual"] .eyebrow,
+  .section[data-layout="visual"] .heading-row,
+  .section[data-layout="visual"] .status-chip,
+  .section[data-layout="visual"] .lead,
+  .section[data-layout="visual"] .points,
+  .section[data-layout="visual"] .app-shot-preview,
+  .section[data-layout="visual"] .cards,
+  .section[data-layout="visual"] .objective-general,
+  .section[data-layout="visual"] .output-shelf,
+  .section[data-layout="visual"] .timeline-panel,
+  .section[data-layout="visual"] .risk-panel,
+  .section[data-layout="visual"] .criteria-panel,
+  .section[data-layout="visual"] .still-panel,
+  .section[data-layout="visual"] .handover-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .section[data-layout="visual"] .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-left: calc(var(--rv-edge) + 1rem);
+    padding-right: calc(var(--rv-edge) + 1rem);
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 11vw, 4rem);
+  }
+
+  .section[data-chapter] .title,
+  #section-objectives .title,
+  #section-methodology .title,
+  #section-evaluation .title,
+  #section-sustainability .title {
+    font-size: clamp(2.1rem, 9vw, 3.4rem);
+  }
+
+  .points,
+  .section[data-layout="visual"] .points {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shot-preview.is-expanded {
+    inset: 0.75rem;
+  }
+
+  .app-shot-preview.is-expanded img {
+    max-width: calc(100vw - 3rem);
+    max-height: calc(100vh - 6rem);
+  }
 }

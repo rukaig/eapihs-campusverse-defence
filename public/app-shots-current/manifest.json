@@ -1,0 +1,182 @@
+[
+  {
+    "name": "portal",
+    "route": "eap-portal.html",
+    "title": "EAP Portal · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "today",
+    "route": "index.html?demo=1",
+    "title": "EAPIHS CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "library",
+    "route": "library.html?demo=1",
+    "title": "Library · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "article",
+    "route": "article.html?id=retrieval-beats-rereading&demo=1",
+    "title": "Article · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "solver",
+    "route": "solver.html?demo=1",
+    "title": "Solver · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "emergency",
+    "route": "emergency.html?demo=1",
+    "title": "Crisis and support contacts · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "strands",
+    "route": "strands.html?demo=1",
+    "title": "Strands & Well-being · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "arcade",
+    "route": "arcade.html?demo=1",
+    "title": "Arcade · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "chess",
+    "route": "games/chess.html?demo=1",
+    "title": "Campus Chess · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "canteen-crew",
+    "route": "games/canteen-crew.html?demo=1",
+    "title": "Canteen Crew · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "css-atelier",
+    "route": "games/css.html?demo=1",
+    "title": "CSS Atelier · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "word",
+    "route": "games/word.html?demo=1",
+    "title": "Word Forge · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "equation",
+    "route": "games/equation.html?demo=1",
+    "title": "Equation Forge · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "mystery",
+    "route": "games/mystery.html?demo=1",
+    "title": "The Missing Margin · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "pattern",
+    "route": "games/pattern.html?demo=1",
+    "title": "Pattern Pursuit · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "memory",
+    "route": "games/memory.html?demo=1",
+    "title": "Study Shelf · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "focus",
+    "route": "games/focus.html?demo=1",
+    "title": "Signal Garden · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "code",
+    "route": "games/code.html?demo=1",
+    "title": "Cipher Desk · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "cortex-run",
+    "route": "games/cortex-run.html?demo=1",
+    "title": "Cortex Run · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "planner",
+    "route": "planner.html?demo=1",
+    "title": "Planner · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "groups",
+    "route": "groups.html?demo=1",
+    "title": "Study groups · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "group-chat",
+    "route": "group-chat.html?demo=1",
+    "title": "Group chat · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "calculator",
+    "route": "calculator.html?demo=1",
+    "title": "Calculator · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "companions",
+    "route": "companions.html?demo=1",
+    "title": "Companions · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "assistant",
+    "route": "assistant.html?demo=1",
+    "title": "AI Assistant · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "references",
+    "route": "references.html?demo=1",
+    "title": "References & citations · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "profile",
+    "route": "profile.html?demo=1",
+    "title": "Your profile · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "install",
+    "route": "install.html?demo=1",
+    "title": "Install CampusVerse · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "admin-portal",
+    "route": "admin-portal.html",
+    "title": "Demo Admin Portal · CampusVerse",
+    "errors": []
+  },
+  {
+    "name": "records-lab",
+    "route": "records-lab.html?code=LAB-2026-DEMO",
+    "title": "School Forms Records Lab · CampusVerse",
+    "errors": []
+  }
+]

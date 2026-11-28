@@ -113,10 +113,10 @@ function createScreen(engine, config, isPhone) {
   let disposed = false;
 
   if (config.screenshot) {
-    const url = new URL(
-      `${import.meta.env.BASE_URL}app-shots/${config.screenshot}`,
-      document.baseURI
-    ).href;
+    const screenshotPath = config.screenshot.startsWith("app-shots-current/")
+      ? `${import.meta.env.BASE_URL}${config.screenshot}`
+      : `${import.meta.env.BASE_URL}app-shots/${config.screenshot}`;
+    const url = new URL(screenshotPath, document.baseURI).href;
     new THREE.TextureLoader().load(url, texture => {
       if (disposed) {
         texture.dispose();

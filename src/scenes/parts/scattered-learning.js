@@ -32,8 +32,9 @@ export function createScatteredLearning({ engine, kit, section }) {
   engine.registerLayer(grid, 0.1);
   engine.registerLowGraphics(grid);
 
-  config.scattered.forEach((text, index) => {
-    const angle = (index / config.scattered.length) * Math.PI * 2 + 0.35;
+  const scattered = Array.isArray(config.scattered) ? config.scattered : [];
+  scattered.forEach((text, index) => {
+    const angle = (index / scattered.length) * Math.PI * 2 + 0.35;
     const start = new THREE.Vector3(
       Math.cos(angle) * 5.0,
       -0.25 + Math.sin(index * 1.7) * 1.15,

@@ -118,6 +118,14 @@ export function createStageEngine({ container, count }) {
 
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
+  const fitViewport = (w, h) => {
+    const aspect = (w || 1) / (h || 1);
+    return {
+      scale: Math.min(1, Math.max(0.78, (w || 1440) / 1440)),
+      fovBoost: aspect < 1.25 ? Math.min(15, (1.25 - aspect) * 20) : 0
+    };
+  };
+  const initialFit = fitViewport(width, height);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height);
@@ -164,7 +172,9 @@ export function createStageEngine({ container, count }) {
     time: 0,
     lastFrame: 0,
     transitionFrom: null,
-    transitionAmount: 1
+    transitionAmount: 1,
+    viewportScale: initialFit.scale,
+    viewportFovBoost: initialFit.fovBoost
   };
 
   const cameraRig = {
@@ -262,7 +272,11 @@ export function createStageEngine({ container, count }) {
     state.activeIndex = index;
     if (resetLocal && state.explicitLocal) state.local = 0;
     sections.forEach((group, current) => {
-      if (group) group.userData.active = current === index;
+      const isActive = current === index;
+      if (group) {
+        group.userData.active = isActive;
+        group.visible = isActive;
+      }
     });
   }
 
@@ -367,8 +381,9 @@ export function createStageEngine({ container, count }) {
         cameraRig[key] = lerp(cameraRig[key], sectionTarget[key], cameraEase);
       }
     }
-    if (Math.abs(camera.fov - cameraRig.fov) > 0.01) {
-      camera.fov = cameraRig.fov;
+    const fittedFov = Math.min(76, cameraRig.fov + state.viewportFovBoost);
+    if (Math.abs(camera.fov - fittedFov) > 0.01) {
+      camera.fov = fittedFov;
       camera.updateProjectionMatrix();
     }
     camera.position.set(
@@ -393,7 +408,7 @@ export function createStageEngine({ container, count }) {
     for (const group of sections) {
       if (!group) continue;
       group.visible = group.userData.active;
-      const targetScale = group.userData.active ? 1.06 : 0.99;
+      const targetScale = (group.userData.active ? 1.02 : 0.96) * state.viewportScale;
       const scale = lerp(group.scale.x, targetScale, state.reducedMotion ? 1 : 1 - Math.exp(-delta * 3.4));
       group.scale.setScalar(scale);
     }
@@ -431,7 +446,11 @@ export function createStageEngine({ container, count }) {
   function resize() {
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
+    const fit = fitViewport(w, h);
+    state.viewportScale = fit.scale;
+    state.viewportFovBoost = fit.fovBoost;
     camera.aspect = w / h;
+    camera.fov = Math.min(76, cameraRig.fov + fit.fovBoost);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   }

@@ -51,11 +51,12 @@ export function initScenes(sections, stageElement, initialPalette = {}) {
   let currentLocal = 0;
 
   return {
-    setActive(index, section) {
+    setActive(index, options = {}) {
+      if (index < 0 || index >= sections.length) return;
       currentIndex = index;
-      currentLocal = 0;
+      if (options.resetLocal !== false) currentLocal = 0;
       scenes.forEach((scene, current) => scene.setActive(current === index));
-      engine.setActive(index);
+      engine.setActive(index, options);
     },
     setHold(value) {
       engine.setHold(value);

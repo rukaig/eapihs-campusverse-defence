@@ -32,7 +32,8 @@ export function createTeamDesk({ engine, kit, section }) {
 
   const tags = [];
 
-  config.desk.forEach((person, index) => {
+  const desk = Array.isArray(config.desk) ? config.desk : [];
+  desk.forEach((person, index) => {
     const column = index % COLUMN_X.length;
     const row = Math.floor(index / COLUMN_X.length);
     const x = COLUMN_X[column];

@@ -39,7 +39,8 @@ export function createHandoverLibrary({ engine, kit, section }) {
       [3.1, y, -2.7], [6.1, 0.12, 2.9]);
   }
 
-  section.handover.slice(0, 3).forEach((_, index) => {
+  const handover = Array.isArray(section.handover) ? section.handover : [];
+  handover.slice(0, 3).forEach((_, index) => {
     const x = 1.3 + index * 1.75;
     addShape(kit, group, kit.geometry.box,
       surface(engine, BOX_ROLES[index], { roughness: 0.66 }),
@@ -104,7 +105,7 @@ export function createHandoverLibrary({ engine, kit, section }) {
       return {
         stage: "handover-library",
         handoverProgress: Number(progress.toFixed(3)),
-        recordCount: section.handover.length,
+        recordCount: handover.length,
         moods: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getMood()])),
         bubbles: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getState().bubbleVisible]))
       };

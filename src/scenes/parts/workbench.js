@@ -41,8 +41,10 @@ export function createWorkbench({ engine, kit, section }) {
     [0, -0.78, -1.55], [0.05, 11.6, 0.05], [0, 0, Math.PI / 2]);
   engine.registerLayer(rail, 0.2);
 
-  const nodes = section.timeline.map((item, index) => {
-    const x = -5.3 + index * (10.6 / Math.max(1, section.timeline.length - 1));
+  const timeline = Array.isArray(section.timeline) ? section.timeline : [];
+  const risks = Array.isArray(section.risks) ? section.risks : [];
+  const nodes = timeline.map((item, index) => {
+    const x = -5.3 + index * (10.6 / Math.max(1, timeline.length - 1));
     const y = -0.4 + (index % 2) * 0.28;
     const mesh = addShape(kit, group, kit.geometry.sphere,
       surface(engine, item.state === "done" ? "sage600" : "gold600", { roughness: 0.46 }),
@@ -51,16 +53,17 @@ export function createWorkbench({ engine, kit, section }) {
     return { mesh, x, y, index };
   });
 
+  const firstNode = nodes[0] || { x: 0, y: -0.4 };
   const cursor = addShape(kit, group, kit.geometry.icosa,
     surface(engine, "accentStrong", { roughness: 0.4, metalness: 0.12 }),
-    [nodes[0].x, nodes[0].y + 0.28, -1.45], [0.34, 0.34, 0.34]);
+    [firstNode.x, firstNode.y + 0.28, -1.45], [0.34, 0.34, 0.34]);
   engine.registerLayer(cursor, 0.32);
 
   const riskStack = new THREE.Group();
   riskStack.position.set(3.7, -0.62, 0.4);
   riskStack.visible = false;
   group.add(riskStack);
-  for (let index = 0; index < section.risks.length; index += 1) {
+  for (let index = 0; index < risks.length; index += 1) {
     const column = index % 4;
     const row = Math.floor(index / 4);
     addShape(kit, riskStack, kit.geometry.box,
@@ -79,6 +82,7 @@ export function createWorkbench({ engine, kit, section }) {
   let progress = 0;
   const unregister = engine.registerUpdatable(() => {
     const amount = active ? progress : 0;
+    if (!nodes.length) return;
     const cursorIndex = amount * Math.max(0, nodes.length - 1);
     const low = Math.floor(cursorIndex);
     const high = Math.min(nodes.length - 1, low + 1);
@@ -116,8 +120,8 @@ export function createWorkbench({ engine, kit, section }) {
       return {
         stage: "workbench",
         cursor: Number(progress.toFixed(3)),
-        doneCount: section.timeline.filter(item => item.state === "done").length,
-        pendingCount: section.timeline.filter(item => item.state === "pending").length,
+        doneCount: timeline.filter(item => item.state === "done").length,
+        pendingCount: timeline.filter(item => item.state === "pending").length,
         riskVisible: riskStack.visible,
         moods: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getMood()])),
         bubbles: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getState().bubbleVisible]))

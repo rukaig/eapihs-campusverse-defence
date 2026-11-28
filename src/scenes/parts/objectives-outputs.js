@@ -23,7 +23,9 @@ export function createObjectivesOutputs({ engine, kit, section }) {
   grid.position.set(0, 0, 5);
   group.add(grid);
 
-  const cards = section.objectives.map((objective, index) => {
+  const objectives = Array.isArray(section.objectives) ? section.objectives : [];
+  const outputs = Array.isArray(section.outputs) ? section.outputs : [];
+  const cards = objectives.map((objective, index) => {
     const column = index % 3;
     const row = Math.floor(index / 3);
     const x = (column - 1) * 2.6;
@@ -54,7 +56,7 @@ export function createObjectivesOutputs({ engine, kit, section }) {
   tags.push(addLabel(kit, shelf, config.shelfLabel, section.eyebrow,
     [0, 0.78, -0.4], [3.6, 0.8, 1]));
 
-  const shelfItems = section.outputs.map((text, index) => {
+  const shelfItems = outputs.map((text, index) => {
     const column = index % 4;
     const row = Math.floor(index / 4);
     const x = (column - 1.5) * 1.55;
@@ -78,7 +80,7 @@ export function createObjectivesOutputs({ engine, kit, section }) {
   let progress = 0;
   const unregister = engine.registerUpdatable(() => {
     const amount = active ? progress : 0;
-    const highlight = Math.floor(amount * section.objectives.length) % section.objectives.length;
+    const highlight = objectives.length ? Math.floor(amount * objectives.length) % objectives.length : -1;
     cards.forEach((item, index) => {
       const phase = amount * Math.PI * 2 - index * 0.28;
       item.card.rotation.y = item.baseRotation + Math.sin(phase) * 0.14;
@@ -114,7 +116,7 @@ export function createObjectivesOutputs({ engine, kit, section }) {
     getState() {
       return {
         stage: "objectives-outputs",
-        cardCount: section.objectives.length,
+        cardCount: objectives.length,
         shelfVisible: shelf.visible,
         moods: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getMood()])),
         bubbles: Object.fromEntries(Object.entries(companions).map(([id, api]) => [id, api.getState().bubbleVisible]))

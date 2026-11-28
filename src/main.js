@@ -31,11 +31,13 @@ function renderTimelineGroup(label, items, config) {
 function renderSectionExtras(section) {
   const blocks = [];
   if (section.scene?.screenshot) {
-    const shot = `${import.meta.env.BASE_URL}app-shots/${section.scene.screenshot}`;
+    const shot = section.scene.screenshot.startsWith("app-shots-current/")
+      ? `${import.meta.env.BASE_URL}${section.scene.screenshot}`
+      : `${import.meta.env.BASE_URL}app-shots/${section.scene.screenshot}`;
     blocks.push(`
-      <figure class="app-shot-preview" data-app-shot>
-        <img src="${escapeHtml(shot)}" alt="${escapeHtml(section.title)} interface preview" loading="lazy" />
-        <figcaption>App screen preview - click or hover to enlarge</figcaption>
+      <figure class="app-shot-preview" data-app-shot tabindex="0" role="button" aria-pressed="false" aria-label="Enlarge ${escapeHtml(section.title)} interface preview">
+        <img src="${escapeHtml(shot)}" alt="${escapeHtml(section.title)} interface preview" width="1280" height="800" loading="lazy" />
+        <figcaption><span>${escapeHtml(section.scene.screenNote || "Current app screen")}</span><span class="shot-hint">Click or press Enter to enlarge · Escape to close</span></figcaption>
       </figure>
     `);
   }
@@ -202,20 +204,34 @@ const sideIndex = document.createElement("nav");
 sideIndex.className = "chrome side-index";
 sideIndex.setAttribute("aria-label", ui.sectionIndexLabel);
 const chapterLabels = ui.chapterLabels || { IX: ui.appTourLabel };
-let lastChapter = "";
-const indexButtons = sections.map((section, index) => {
-  const divider = section.chapter && section.chapter !== lastChapter
-    ? `<p class="index-divider">${escapeHtml(chapterLabels[section.chapter] || section.chapter)}</p>`
-    : "";
-  lastChapter = section.chapter || "";
-  return `
-    ${divider}
-    <button class="index-button${section.chapter ? " is-tour" : ""}" type="button" data-index="${index}" aria-current="false">
-      <span class="numeral">${escapeHtml(section.numeral)}</span>
-      <span class="index-name">${escapeHtml(section.title)}</span>
-    </button>
-  `;
-}).join("");
+const navEntries = sections.reduce((entries, section, index) => {
+  if (!section.chapter) {
+    entries.push({ index, numeral: section.numeral, title: section.title });
+  } else if (!entries.some(entry => entry.chapter === section.chapter)) {
+    const label = chapterLabels[section.chapter] || section.chapter;
+    const [numeral, ...titleParts] = label.split(" · ");
+    entries.push({
+      index,
+      chapter: section.chapter,
+      numeral,
+      title: titleParts.join(" · ") || label
+    });
+  }
+  return entries;
+}, []);
+
+const navIndexFor = index => {
+  const chapter = sections[index]?.chapter;
+  if (!chapter) return index;
+  return navEntries.find(entry => entry.chapter === chapter)?.index ?? index;
+};
+
+const indexButtons = navEntries.map(entry => `
+  <button class="index-button${entry.chapter ? " is-chapter" : ""}" type="button" data-index="${entry.index}" aria-current="false">
+    <span class="numeral">${escapeHtml(entry.numeral)}</span>
+    <span class="index-name">${escapeHtml(entry.title)}</span>
+  </button>
+`).join("");
 sideIndex.innerHTML = `
   <p class="side-index-label">${escapeHtml(ui.sectionIndexLabel)}</p>
   ${indexButtons}
@@ -223,13 +239,36 @@ sideIndex.innerHTML = `
 
 const deck = document.createElement("main");
 deck.className = "deck";
+
+function toggleShot(preview, expanded = !preview.classList.contains("is-expanded")) {
+  deck.querySelectorAll("[data-app-shot].is-expanded").forEach(item => {
+    if (item !== preview) item.classList.remove("is-expanded");
+  });
+  preview.classList.toggle("is-expanded", expanded);
+  preview.setAttribute("aria-pressed", String(expanded));
+  document.body.classList.toggle("shot-open", Boolean(deck.querySelector("[data-app-shot].is-expanded")));
+}
+
 deck.addEventListener("click", event => {
   const preview = event.target.closest("[data-app-shot]");
   if (!preview) return;
-  preview.classList.toggle("is-expanded");
+  toggleShot(preview);
+});
+
+deck.addEventListener("keydown", event => {
+  const preview = event.target.closest("[data-app-shot]");
+  if (!preview || (event.key !== "Enter" && event.key !== " ")) return;
+  event.preventDefault();
+  toggleShot(preview);
+});
+
+window.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const open = deck.querySelector("[data-app-shot].is-expanded");
+  if (open) toggleShot(open, false);
 });
 deck.innerHTML = sections.map((section, index) => `
-  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}">
+  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}">
     <div class="section-inner">
       <p class="eyebrow">${escapeHtml(section.eyebrow)}</p>
       <div class="heading-row">
@@ -317,24 +356,28 @@ function updateStatus() {
   statusPill.textContent = holding ? ui.holdButton : (lowGraphics ? ui.lowGraphicsOn : "");
 }
 
-function setActive(index) {
-  if (index < 0 || index >= sections.length || index === activeIndex) return;
+function setActive(index, options = {}) {
+  if (index < 0 || index >= sections.length || (index === activeIndex && !options.force)) return;
   activeIndex = index;
   updateProgress(scrollRatio);
+  const navIndex = navIndexFor(index);
   sideIndex.querySelectorAll("[data-index]").forEach(button => {
-    button.setAttribute("aria-current", String(Number(button.dataset.index) === index));
+    button.setAttribute("aria-current", String(Number(button.dataset.index) === navIndex));
   });
   overlays.setNotes(sections[index]);
-  sceneApi.setActive(index, sections[index]);
+  sceneApi.setActive(index, options);
 }
 
 function goTo(index) {
   if (index < 0 || index >= sections.length) return;
-  sectionElements[index].scrollIntoView({
-    behavior: reduced ? "auto" : "smooth",
-    block: "start"
-  });
-  setActive(index);
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  sectionElements[index].scrollIntoView({ behavior: "auto", block: "start" });
+  root.style.scrollBehavior = previousBehavior;
+  ScrollTrigger.update();
+  sceneApi.setScrollProgress(index / Math.max(1, sections.length - 1));
+  setActive(index, { resetLocal: false, force: true });
 }
 
 sideIndex.querySelectorAll("[data-index]").forEach(button => {

@@ -28,8 +28,10 @@ export function createEvidenceObservatory({ engine, kit, section }) {
   tags.push(addLabel(kit, group, config.tally, "", [0, 0.38, -3.5], [3.4, 0.72, 1]));
   tags.push(addLabel(kit, group, config.stationCount, "", [-3.9, 0.62, -2.1], [1.9, 0.46, 1]));
 
-  const stations = section.criteria.map((item, index) => {
-    const x = (index - (section.criteria.length - 1) / 2) * 2.0;
+  const criteria = Array.isArray(section.criteria) ? section.criteria : [];
+  const stillToProve = Array.isArray(section.stillToProve) ? section.stillToProve : [];
+  const stations = criteria.map((item, index) => {
+    const x = (index - (criteria.length - 1) / 2) * 2.0;
     const z = -2.45 + Math.abs(index - 2.5) * 0.18;
     const plinth = addShape(kit, group, kit.geometry.box,
       surface(engine, STATION_ROLES[index], { roughness: 0.64 }),
@@ -49,7 +51,7 @@ export function createEvidenceObservatory({ engine, kit, section }) {
   addShape(kit, stillShelf, kit.geometry.box,
     surface(engine, "surface2", { roughness: 0.82 }),
     [0, -0.52, 0], [3.0, 0.16, 1.5]);
-  for (let index = 0; index < section.stillToProve.length; index += 1) {
+  for (let index = 0; index < stillToProve.length; index += 1) {
     addShape(kit, stillShelf, kit.geometry.box,
       surface(engine, "warning", { roughness: 0.7, transparent: true, opacity: 0.9 }),
       [(index % 3 - 1) * 0.86, -0.15 - Math.floor(index / 3) * 0.32, 0],

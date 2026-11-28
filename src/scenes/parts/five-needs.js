@@ -36,8 +36,9 @@ export function createFiveNeeds({ engine, kit, section }) {
   tags.push(addLabel(kit, group, config.hub, section.eyebrow, [0, 0.25, -2.35], [3.1, 0.78, 1]));
 
   const hubPoint = new THREE.Vector3(0, -0.35, -2.6);
-  config.needs.forEach((name, index) => {
-    const angle = (index / config.needs.length) * Math.PI * 2 - Math.PI / 2;
+  const needs = Array.isArray(config.needs) ? config.needs : [];
+  needs.forEach((name, index) => {
+    const angle = (index / needs.length) * Math.PI * 2 - Math.PI / 2;
     const outer = new THREE.Vector3(
       Math.cos(angle) * 4.8,
       0.5 + Math.sin(index * 1.8) * 1.15,
