@@ -27,8 +27,10 @@ keeps paths relative, so a subfolder works too. No CDN, runtime internet,
 account, API key or paid service is used to view the deck. Firebase and sign-in
 are described only as part of the proposed app in the paper; this repository is
 the presentation, not an app that requires a user account. The built extra
-routes are `/characters/` for the character lab and `/presenter/` for the
-printable presenter kit.
+routes are `/characters/` for the retained character lab and `/presenter/` for the
+printable presenter kit. The main defence deck no longer links to the character lab:
+mascots, speech bubbles and humanoid props are removed from the scroll stage so the
+formal copy stays readable.
 
 On a fresh machine with no `node_modules/`, `npm install` normally needs network
 access or a pre-filled npm cache. To build with no internet, copy `node_modules/`
@@ -39,7 +41,7 @@ from the network; `npm run preview` also needs the locally installed Vite.
 
 - All visible words, speaker notes, Q&A answers and unverified items live in
   `src/content.js`: `ui` holds chrome, overlay and presenter labels; `sections`
-  holds the 38 slides; `qaMap` and `unverified` feed the presenter kit.
+  holds the 52 sections; `qaMap` and `unverified` feed the presenter kit.
   `src/main.js`, `src/pages/presenter.js` and the scene modules only read these
   values. Add copy there, not in markup.
 - Presenter kit: `src/pages/presenter.js` and `src/pages/presenter.css`; its
@@ -208,6 +210,25 @@ at runtime.
   zero AA failures. Six settled screenshots in `reference/phase7/` were reviewed
   with the free `opencode/nemotron-3.5-super-vl-free` vision model; it found a
   cramped 375px chrome row, which was fixed and re-reviewed clean.
+- Final formal pass: the scroll stage now uses inert character stubs, so no mascots,
+  speech bubbles or humanoid props zoom near the body copy. A one-time enchanted
+  opening card flies in from far away, reveals the title, then hands off to the
+  scroll-driven camera rail; reduced motion skips it. Click, wheel, touch or any key
+  also skips it. The contents rail is bounded below the brand and the progress bar
+  is now a thin top rule, so neither chrome element sits on top of the copy. Screenshot
+  sections use the two-column visual layout. Automated checks at 1920×1080 and
+  1366×768 report 52 sections, 19 contents buttons, 30 current screenshots, zero
+  broken images, zero console/page errors, zero failed or external requests, zero
+  horizontal overflow, and consistent `goTo(19)` / ArrowRight navigation. A
+  four-viewport DOM geometry sweep (`scripts/check-overlaps.mjs`) reports zero chrome
+  or card collisions. A separate intro check confirms the animation starts, finishes,
+  unlocks scrolling, and leaves zero non-formal characters or speech bubbles.
+- Advertisement: `advertisement/eapihs-campusverse-advertisement.mp4` is a narrated
+  text-and-visual overview built from the current app screenshots. Its exact wording
+  is in `advertisement/TRANSCRIPT.md`, and `advertisement/build_video.py` rebuilds it.
+  It does not add approval, security, outcome or superiority claims. The rendered
+  file is 1280×720 at 12 fps, 4:23 long, with a 44.1 kHz stereo narration track;
+  `ffprobe` and a full decode both pass.
 - Still unverified: no claim of screen-reader or physical-device testing, Safari,
   Edge or Firefox coverage, live Firebase or two independent clients, student or
   teacher trials, learning impact, school approval, or professional review of

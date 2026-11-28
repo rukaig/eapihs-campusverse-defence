@@ -158,6 +158,26 @@ loading.innerHTML = `
 `;
 document.body.prepend(loading);
 
+const intro = document.createElement("div");
+intro.id = "intro-veil";
+intro.className = "intro-veil";
+intro.setAttribute("aria-label", "Opening presentation animation");
+intro.innerHTML = `
+  <div class="intro-stars" aria-hidden="true"></div>
+  <div class="intro-card">
+    <p class="intro-eyebrow">${escapeHtml(ui.brand)}</p>
+    <h2 class="intro-title">${escapeHtml(sections[0].title)}</h2>
+    <p class="intro-tagline">${escapeHtml(sections[0].tagline)}</p>
+    <div class="intro-rule" aria-hidden="true"><span></span></div>
+    <p class="intro-hint">The presentation begins in a moment</p>
+  </div>
+`;
+document.body.prepend(intro);
+document.body.classList.add("intro-running");
+document.documentElement.classList.add("intro-running");
+
+let introTimeline = null;
+
 const app = document.getElementById("app");
 
 const skipLink = document.createElement("a");
@@ -193,9 +213,6 @@ actions.innerHTML = `
   </button>
   <a class="chrome-button" href="./presenter/" aria-label="${escapeHtml(ui.presenterButton)}">
     <span class="action-long">${escapeHtml(ui.presenterButton)}</span><span class="action-short">${escapeHtml(ui.presenterButtonShort)}</span>
-  </a>
-  <a class="chrome-button" href="./characters/" aria-label="${escapeHtml(ui.charactersButton)}">
-    <span class="action-long">${escapeHtml(ui.charactersButton)}</span><span class="action-short">${escapeHtml(ui.charactersButtonShort)}</span>
   </a>
   <button class="chrome-button" type="button" data-open-help aria-label="${escapeHtml(ui.helpButton)}">${escapeHtml(ui.helpButton)}</button>
 `;
@@ -268,7 +285,7 @@ window.addEventListener("keydown", event => {
   if (open) toggleShot(open, false);
 });
 deck.innerHTML = sections.map((section, index) => `
-  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}">
+  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}" data-layout="${section.scene?.screenshot ? "visual" : "document"}">
     <div class="section-inner">
       <p class="eyebrow">${escapeHtml(section.eyebrow)}</p>
       <div class="heading-row">
@@ -370,6 +387,7 @@ function setActive(index, options = {}) {
 
 function goTo(index) {
   if (index < 0 || index >= sections.length) return;
+  if (document.body.classList.contains("intro-running")) skipIntro();
   const root = document.documentElement;
   const previousBehavior = root.style.scrollBehavior;
   root.style.scrollBehavior = "auto";
@@ -525,6 +543,66 @@ sideIndex.querySelector('[data-index="0"]').setAttribute("aria-current", "true")
 document.body.classList.toggle("reduced-motion", reduced);
 updateProgress(0);
 
+function finishIntro() {
+  if (!document.body.classList.contains("intro-running")) return;
+  introTimeline?.kill();
+  sceneApi.setIntroProgress(1);
+  document.body.classList.remove("intro-running");
+  document.documentElement.classList.remove("intro-running");
+  intro.classList.add("is-gone");
+  window.setTimeout(() => intro.remove(), 1000);
+}
+
+function skipIntro() {
+  if (!document.body.classList.contains("intro-running")) return;
+  finishIntro();
+}
+
+function playIntro() {
+  if (!intro.isConnected || !document.body.classList.contains("intro-running")) return;
+  if (reduced) {
+    finishIntro();
+    return;
+  }
+  const card = intro.querySelector(".intro-card");
+  const title = intro.querySelector(".intro-title");
+  const tagline = intro.querySelector(".intro-tagline");
+  const rule = intro.querySelector(".intro-rule span");
+  const hint = intro.querySelector(".intro-hint");
+  const camera = { value: 0 };
+
+  sceneApi.beginIntro();
+  introTimeline = gsap.timeline({ onComplete: finishIntro });
+  introTimeline
+    .set(intro, { autoAlpha: 1 })
+    .fromTo(card,
+      { scale: 0.34, y: 70, opacity: 0, filter: "blur(16px)" },
+      { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", duration: 1.6, ease: "power3.out" }, 0)
+    .fromTo(title, { letterSpacing: "0.32em", opacity: 0 }, { letterSpacing: "0.04em", opacity: 1, duration: 1.8, ease: "power2.out" }, 0.12)
+    .fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 0.55)
+    .fromTo(tagline, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "power2.out" }, 0.8)
+    .fromTo(hint, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.25)
+    .to(camera, {
+      value: 1,
+      duration: 3.4,
+      ease: "power2.inOut",
+      onUpdate: () => sceneApi.setIntroProgress(camera.value)
+    }, 0)
+    .to(card, { scale: 1.06, y: -18, opacity: 0, filter: "blur(10px)", duration: 0.9, ease: "power2.in" }, 3.15)
+    .to(intro, { autoAlpha: 0, duration: 0.8, ease: "power2.inOut" }, 3.35);
+}
+
+intro.addEventListener("click", skipIntro);
+window.addEventListener("wheel", skipIntro, { passive: true, once: true });
+window.addEventListener("touchmove", skipIntro, { passive: true, once: true });
+window.addEventListener("keydown", event => {
+  if (document.body.classList.contains("intro-running")) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    skipIntro();
+  }
+}, true);
+
 function hideLoading() {
   loading.classList.add("is-hidden");
   window.setTimeout(() => loading.remove(), 650);
@@ -538,6 +616,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   ]).then(() => {
     ScrollTrigger.refresh();
     hideLoading();
+    playIntro();
   });
 }));
 
@@ -545,6 +624,7 @@ window.addEventListener("beforeunload", () => sceneApi.dispose());
 
 window.__campusversePresentation = {
   goTo,
+  skipIntro,
   getActive: () => ({ index: activeIndex, section: sections[activeIndex].id }),
   getActiveTheme,
   getStageState: () => sceneApi.getState(),

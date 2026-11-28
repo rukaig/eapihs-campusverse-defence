@@ -1,6 +1,6 @@
 import { chromium } from "file:///home/rukayl/Documents/appli.eap-main%20(2)/appli.eap-main/node_modules/playwright/index.mjs";
 
-const base = "http://127.0.0.1:4175";
+const base = process.env.DECK_BASE || "http://127.0.0.1:4175";
 const browser = await chromium.launch({
   headless: true,
   executablePath: "/usr/bin/chromium",
@@ -25,6 +25,7 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
     if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
   });
   await page.goto(`${base}/index.html`, { waitUntil: "networkidle" });
+  await page.evaluate(() => window.__campusversePresentation.skipIntro());
   await page.evaluate(() => {
     document.querySelectorAll("img[loading='lazy']").forEach(image => {
       image.loading = "eager";

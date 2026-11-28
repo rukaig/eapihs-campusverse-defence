@@ -1,6 +1,60 @@
 // Shared helpers for the paper-part 3D sets. All visible strings are supplied
 // by content.js; these helpers only place geometry and theme-aware materials.
-import { createCompanion, createProp } from "../../characters/index.js";
+// The defence presentation is deliberately formal: no mascot characters,
+// speech bubbles, or humanoid props are placed in the scroll stage. These
+// inert stubs keep the scene factories unchanged while removing the visuals.
+function inertGroup(engine, name) {
+  const group = engine?.THREE ? new engine.THREE.Group() : null;
+  if (group) group.name = name;
+  return group;
+}
+
+export function formalCompanion(id = "moss", engine = null) {
+  const group = inertGroup(engine, `formal-companion-${id}`);
+  return {
+    id,
+    name: id,
+    species: "",
+    tagline: "",
+    group,
+    head: null,
+    setMood() {},
+    getMood: () => "idle",
+    say() {},
+    walkTo() {},
+    update() {},
+    getState: () => ({
+      id,
+      mood: "idle",
+      position: group ? group.position.toArray().map(value => Number(value.toFixed(3))) : [],
+      bubbleVisible: false,
+      walking: false,
+      formal: true
+    }),
+    dispose() {
+      group?.removeFromParent();
+    }
+  };
+}
+
+export function formalProp(id = "pawn", engine = null) {
+  const group = inertGroup(engine, `formal-prop-${id}`);
+  return {
+    id,
+    name: id,
+    note: "",
+    group,
+    update() {},
+    getState: () => ({
+      id,
+      position: group ? group.position.toArray().map(value => Number(value.toFixed(3))) : [],
+      formal: true
+    }),
+    dispose() {
+      group?.removeFromParent();
+    }
+  };
+}
 
 export function surface(engine, role, options = {}) {
   const material = new engine.THREE.MeshStandardMaterial({
@@ -34,19 +88,22 @@ export function addLabel(kit, parent, title, subtitle, position, scale = [1.85, 
 }
 
 export function addCompanion(engine, kit, parent, id, position, scale = 1.0, mood = "idle") {
-  const companion = createCompanion(engine, kit, id);
-  companion.group.position.set(position[0], position[1], position[2]);
-  companion.group.scale.setScalar(scale);
-  companion.setMood(mood);
-  parent.add(companion.group);
+  const companion = formalCompanion(id, engine);
+  if (companion.group) {
+    companion.group.position.set(position[0], position[1], position[2]);
+    companion.group.scale.setScalar(scale);
+    parent.add(companion.group);
+  }
   return companion;
 }
 
 export function addProp(engine, kit, parent, id, position, scale = 0.7) {
-  const prop = createProp(engine, kit, id);
-  prop.group.position.set(position[0], position[1], position[2]);
-  prop.group.scale.setScalar(scale);
-  parent.add(prop.group);
+  const prop = formalProp(id, engine);
+  if (prop.group) {
+    prop.group.position.set(position[0], position[1], position[2]);
+    prop.group.scale.setScalar(scale);
+    parent.add(prop.group);
+  }
   return prop;
 }
 

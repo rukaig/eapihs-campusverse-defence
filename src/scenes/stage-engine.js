@@ -173,6 +173,7 @@ export function createStageEngine({ container, count }) {
     lastFrame: 0,
     transitionFrom: null,
     transitionAmount: 1,
+    intro: { active: false, progress: 0 },
     viewportScale: initialFit.scale,
     viewportFovBoost: initialFit.fovBoost
   };
@@ -327,6 +328,34 @@ export function createStageEngine({ container, count }) {
     }
   }
 
+  function introTarget(target, progress) {
+    const eased = Math.min(1, Math.max(0, progress));
+    const blend = eased * eased * (3 - 2 * eased);
+    const far = 1 - blend;
+    return {
+      x: target.x - 0.8 * far,
+      y: target.y + 8.5 * far,
+      z: target.z + 54 * far,
+      lookX: target.lookX,
+      lookY: target.lookY + 4.5 * far,
+      lookZ: target.lookZ - 26 * far,
+      fov: target.fov + 20 * far,
+      roll: target.roll - 0.045 * far
+    };
+  }
+
+  function beginIntro() {
+    Object.assign(cameraRig, introTarget(getCameraTarget(), 0));
+    state.intro.active = true;
+    state.intro.progress = 0;
+  }
+
+  function setIntroProgress(value) {
+    if (!state.intro.active) return;
+    state.intro.progress = Math.min(1, Math.max(0, Number(value) || 0));
+    if (state.intro.progress >= 1) state.intro.active = false;
+  }
+
   function getCameraTarget() {
     const floatIndex = state.progress * (count - 1);
     const index = state.explicitLocal
@@ -360,7 +389,8 @@ export function createStageEngine({ container, count }) {
     state.pointer.x = lerp(state.pointer.x, state.pointerTarget.x, pointerEase);
     state.pointer.y = lerp(state.pointer.y, state.pointerTarget.y, pointerEase);
 
-    const sectionTarget = getCameraTarget();
+    const baseTarget = getCameraTarget();
+    const sectionTarget = state.intro.active ? introTarget(baseTarget, state.intro.progress) : baseTarget;
     const cameraEase = state.reducedMotion ? 1 : 1 - Math.exp(-delta * 2.6);
     if (state.transitionFrom) {
       state.transitionAmount = state.reducedMotion
@@ -477,6 +507,8 @@ export function createStageEngine({ container, count }) {
     setHold,
     setLowGraphics,
     setReducedMotion,
+    beginIntro,
+    setIntroProgress,
     start() {
       renderer.setAnimationLoop(render);
     },

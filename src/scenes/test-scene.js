@@ -1,7 +1,7 @@
-import { companionDesigns, propDesigns, createCompanion, createProp } from "../characters/index.js";
+import { companionDesigns, propDesigns } from "../characters/index.js";
+import { formalCompanion, formalProp } from "./parts/shared.js";
 
 const SHARD_ROLES = ["coral600", "gold600", "lav600", "sage600", "blue700"];
-const MOOD_CYCLE = ["idle", "happy", "thinking", "cheering"];
 
 function standardMaterial(engine, role, options = {}) {
   const material = new engine.THREE.MeshStandardMaterial({
@@ -131,24 +131,9 @@ export function createTestScene({ engine, kit, index, section }) {
   }
 
   const design = companionDesigns[index % companionDesigns.length];
-  const companion = createCompanion(engine, kit, design.id);
-  companion.group.scale.setScalar(0.82);
-  companion.setMood(MOOD_CYCLE[index % MOOD_CYCLE.length]);
-  const companionHolder = new THREE.Group();
-  companionHolder.position.set(4.9, -1.35, 1.25);
-  companionHolder.add(companion.group);
-  companionHolder.userData.idleBob = { speed: 0.8, amount: 0.035, phase: index * 0.7 };
-  group.add(companionHolder);
-  engine.registerLayer(companionHolder, 0.8);
-
+  const companion = formalCompanion(design.id, engine);
   const propDesign = propDesigns[index % propDesigns.length];
-  const prop = createProp(engine, kit, propDesign.id);
-  prop.group.scale.setScalar(0.62);
-  const propHolder = new THREE.Group();
-  propHolder.position.set(-5.05, -1.7, 1.35);
-  propHolder.add(prop.group);
-  group.add(propHolder);
-  engine.registerLayer(propHolder, 0.66);
+  const prop = formalProp(propDesign.id, engine);
 
   return {
     group,
@@ -159,7 +144,6 @@ export function createTestScene({ engine, kit, index, section }) {
     propApi: prop,
     setActive(active) {
       group.userData.active = active;
-      if (active && index % 3 === 0) companion.say(design.tagline, { duration: 3.4 });
     },
     dispose() {
       companion.dispose();

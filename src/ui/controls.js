@@ -16,6 +16,7 @@ export function initControls({ getIndex, count, goTo, overlays, onToggleHold, on
   }
 
   window.addEventListener("keydown", event => {
+    if (document.body.classList.contains("intro-running")) return;
     const key = event.key;
     const lower = key.toLowerCase();
     const interactive = event.target instanceof Element && event.target.closest("button, a, input, textarea, select");

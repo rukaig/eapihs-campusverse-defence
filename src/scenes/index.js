@@ -70,6 +70,12 @@ export function initScenes(sections, stageElement, initialPalette = {}) {
     updateTheme(theme) {
       engine.setPalette(theme.palette || theme);
     },
+    beginIntro() {
+      engine.beginIntro();
+    },
+    setIntroProgress(progress) {
+      engine.setIntroProgress(progress);
+    },
     setScrollProgress(progress) {
       engine.setScrollProgress(progress);
       const floatIndex = progress * Math.max(1, sections.length - 1);
