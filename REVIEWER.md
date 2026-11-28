@@ -69,6 +69,7 @@ EAPIHS CampusVerse is a working integrated campus website built around three con
 2. **Gunawan, R. A., Prayudha, A. R., & Sartika, R. R. (2022).** Content analysis of vocational high school websites in the city of Padang. *Jurnal Ilmiah Pendidikan Teknik dan Kejuruan, 15*(2), 146. <https://doi.org/10.20961/jiptek.v15i2.67581>  
    - **Supports:** 27 school websites can have official domains but only standard-quality content and weaker industry or community links.  
    - **Does not prove:** Improved student outcomes, engagement, or that CampusVerse would outperform those websites.
+   - **Venue note:** DOAJ lists JIPTEK with double-anonymous peer review; this is venue status, not outcome evidence.
 
 3. **Johari, S., Wan Noordin, W. N., & Tengku Mahamad, T. E. (2022).** WhatsApp conversations and relationships: A focus on digital communication between parent–teacher engagement in a secondary school in Putrajaya. *Jurnal Komunikasi: Malaysian Journal of Communication, 38*(2), 280–296. <https://doi.org/10.17576/jkmjc-2022-3802-17>  
    - **Supports:** Parents and teachers value speed, convenience, and cost-effectiveness, while teachers also report stress, distraction, and working-time concerns.  
@@ -81,6 +82,7 @@ EAPIHS CampusVerse is a working integrated campus website built around three con
 5. **Fithriyaningrum, D., Kusumawardani, S. S., & Wibirama, S. (2022).** Accessibility analysis of learning management system websites. *International Journal on Informatics for Development, 11*(1), 162–171. <https://doi.org/10.14421/ijid.2022.3485>  
    - **Supports:** WCAG 2.1 issues such as low contrast, missing image alternatives, unclear link text, missing form labels, and undescribed buttons.  
    - **Does not prove:** That CampusVerse passed a full WCAG audit, screen-reader test, or cross-browser audit.
+   - **Venue note:** DOAJ lists IJID with single-anonymous peer review; this is venue status, not outcome evidence.
 
 6. **Piller, I., Bruzon, A. S., & Torsh, H. (2023).** Monolingual school websites as barriers to parent engagement. *Language and Education, 37*(3), 328–345. <https://doi.org/10.1080/09500782.2021.2010744>  
    - **Supports:** School websites can exclude families when enrollment information is available in only one language.  
