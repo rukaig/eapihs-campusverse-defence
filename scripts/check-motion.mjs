@@ -1,11 +1,12 @@
-import { chromium } from "file:///home/rukayl/Documents/appli.eap-main%20(2)/appli.eap-main/node_modules/playwright/index.mjs";
+import { chromium } from "playwright";
 
 const base = process.env.DECK_BASE || "http://127.0.0.1:4175";
-const browser = await chromium.launch({
+const launchOptions = {
   headless: true,
-  executablePath: "/usr/bin/chromium",
   args: ["--no-sandbox"]
-});
+};
+if (process.env.CHROMIUM_PATH) launchOptions.executablePath = process.env.CHROMIUM_PATH;
+const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({
   viewport: { width: 1366, height: 768 },
   deviceScaleFactor: 1,

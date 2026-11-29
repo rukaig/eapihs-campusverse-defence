@@ -188,12 +188,18 @@ intro.innerHTML = `
     <h2 class="intro-title">${escapeHtml(sections[0].title)}</h2>
     <p class="intro-tagline">${escapeHtml(sections[0].tagline)}</p>
     <div class="intro-rule" aria-hidden="true"><span></span></div>
-    <p class="intro-hint">The presentation begins in a moment</p>
+    <p class="intro-hint">Scroll, tap or press a key to continue</p>
   </div>
 `;
 document.body.prepend(intro);
 document.body.classList.add("intro-running");
 document.documentElement.classList.add("intro-running");
+
+const scrollCue = document.createElement("div");
+scrollCue.className = "scroll-cue";
+scrollCue.setAttribute("aria-hidden", "true");
+scrollCue.textContent = ui.scrollCue;
+document.body.appendChild(scrollCue);
 
 let introTimeline = null;
 

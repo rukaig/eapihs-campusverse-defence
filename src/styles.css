@@ -598,14 +598,12 @@ a.chrome-button {
 }
 
 #section-methodology,
-#section-evaluation,
 #section-sustainability {
   align-content: start;
   padding-top: clamp(7rem, 12vh, 10rem);
 }
 
 #section-methodology .title,
-#section-evaluation .title,
 #section-sustainability .title {
   max-width: none;
   font-size: clamp(2.3rem, 5vw, 4.6rem);
@@ -701,7 +699,7 @@ a.chrome-button {
 }
 
 .timeline-state {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -716,10 +714,10 @@ a.chrome-button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
-  margin-bottom: 0.4rem;
-  font-size: 0.58rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cv-text-muted);
 }
@@ -727,13 +725,13 @@ a.chrome-button {
 .risk-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem 0.8rem;
+  gap: 0.2rem 0.7rem;
 }
 
 .risk-pair {
   display: grid;
-  gap: 0.16rem;
-  padding: 0.45rem 0.55rem;
+  gap: 0.12rem;
+  padding: 0.3rem 0.5rem;
   border-radius: 8px;
   background: color-mix(in srgb, var(--cv-surface2) 88%, transparent);
   font-size: 0.72rem;
@@ -1184,6 +1182,10 @@ body.intro-running {
   display: none;
 }
 
+.scroll-cue {
+  display: none;
+}
+
 .low-graphics .stage,
 .reduced-motion .stage {
   background: linear-gradient(135deg, var(--cv-bg), var(--cv-bg-deep));
@@ -1244,7 +1246,6 @@ body.intro-running {
   .section,
   #section-objectives,
   #section-methodology,
-  #section-evaluation,
   #section-sustainability,
   #section-closing {
     padding-top: clamp(8.5rem, 19vh, 11rem);
@@ -1347,6 +1348,25 @@ body.intro-running {
 
   .timeline-weeks {
     grid-column: 1 / -1;
+  }
+
+  .scroll-cue {
+    display: block;
+    position: fixed;
+    left: 1rem;
+    bottom: 5.9rem;
+    z-index: 45;
+    max-width: calc(100vw - 2rem);
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--rv-green-soft);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--rv-panel) 92%, transparent);
+    color: var(--rv-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
   }
 }
 
@@ -1613,7 +1633,6 @@ body::before {
 .section[data-chapter] .title,
 #section-objectives .title,
 #section-methodology .title,
-#section-evaluation .title,
 #section-sustainability .title {
   max-width: 19ch;
   font-size: clamp(2.9rem, 5vw, 5.6rem);
@@ -1882,10 +1901,15 @@ body::before {
 }
 
 .app-shot-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
   max-height: 62vh;
+  aspect-ratio: 16 / 10;
   border-radius: 6px;
-  object-fit: cover;
-  object-position: top center;
+  background: var(--rv-panel-alt);
+  object-fit: contain;
+  object-position: center;
   transition: filter 240ms ease;
 }
 
@@ -1933,9 +1957,12 @@ body.shot-open {
 
 .app-shot-preview.is-expanded img {
   width: auto;
+  height: auto;
   max-width: calc(100vw - 5rem);
   max-height: calc(100vh - 7rem);
+  aspect-ratio: auto;
   border-radius: 4px;
+  background: transparent;
   object-fit: contain;
 }
 
@@ -2082,7 +2109,6 @@ body.shot-open {
   .section[data-chapter] .title,
   #section-objectives .title,
   #section-methodology .title,
-  #section-evaluation .title,
   #section-sustainability .title {
     font-size: clamp(2.1rem, 9vw, 3.4rem);
   }
@@ -2134,7 +2160,6 @@ body.shot-open {
   .section[data-density="dense"][data-chapter] .title,
   .section[data-density="dense"][id="section-objectives"] .title,
   .section[data-density="dense"][id="section-methodology"] .title,
-  .section[data-density="dense"][id="section-evaluation"] .title,
   .section[data-density="dense"][id="section-sustainability"] .title {
     max-width: none;
     font-size: clamp(2.1rem, 3.5vw, 3.4rem);
@@ -2290,7 +2315,6 @@ body.shot-open {
   .section[data-density="dense"][data-chapter] .title,
   .section[data-density="dense"][id="section-objectives"] .title,
   .section[data-density="dense"][id="section-methodology"] .title,
-  .section[data-density="dense"][id="section-evaluation"] .title,
   .section[data-density="dense"][id="section-sustainability"] .title {
     font-size: clamp(2rem, 3.5vw, 3rem);
   }
@@ -2350,6 +2374,22 @@ body.shot-open {
   .section[data-density="dense"] .card {
     padding: 0.4rem 0.55rem;
     margin-bottom: 0.4rem;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) and (max-height: 800px) {
+  .section[data-density="dense"] .risk-panel {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .section[data-density="dense"] .risk-headings {
+    margin-bottom: 0.1rem;
+  }
+
+  .section[data-density="dense"] .risk-pair {
+    padding: 0.2rem 0.38rem;
   }
 }
 
@@ -2434,7 +2474,6 @@ body.shot-open {
 /* Keep the dense paper headings compact so enlarged summary copy stays on one stage. */
 .section[data-density="dense"][id="section-objectives"] .title,
 .section[data-density="dense"][id="section-methodology"] .title,
-.section[data-density="dense"][id="section-evaluation"] .title,
 .section[data-density="dense"][id="section-sustainability"] .title {
   font-size: clamp(2.1rem, 3.5vw, 3.4rem) !important;
 }
@@ -2442,7 +2481,6 @@ body.shot-open {
 @media (min-width: 901px) and (max-height: 900px) {
   .section[data-density="dense"][id="section-objectives"] .title,
   .section[data-density="dense"][id="section-methodology"] .title,
-  .section[data-density="dense"][id="section-evaluation"] .title,
   .section[data-density="dense"][id="section-sustainability"] .title {
     font-size: clamp(2rem, 3.5vw, 3rem) !important;
   }
@@ -2458,7 +2496,6 @@ body.shot-open {
   .section[data-summary-heavy="true"] .title,
   .section[data-summary-heavy="true"][id="section-objectives"] .title,
   .section[data-summary-heavy="true"][id="section-methodology"] .title,
-  .section[data-summary-heavy="true"][id="section-evaluation"] .title,
   .section[data-summary-heavy="true"][id="section-sustainability"] .title {
     font-size: 2rem !important;
   }
@@ -2535,7 +2572,6 @@ body.shot-open {
   .section[data-summary-heavy="true"] .title,
   .section[data-summary-heavy="true"][id="section-objectives"] .title,
   .section[data-summary-heavy="true"][id="section-methodology"] .title,
-  .section[data-summary-heavy="true"][id="section-evaluation"] .title,
   .section[data-summary-heavy="true"][id="section-sustainability"] .title {
     font-size: 1.8rem !important;
   }
@@ -2599,5 +2635,25 @@ body.shot-open {
   .section[data-summary="true"][data-summary-solo="true"] .summary-copy {
     grid-column: 1 / -1;
     max-width: 110ch;
+  }
+}
+
+/* Small landscape tablets: keep the ten risk pairs inside the stage after the
+   label floor is raised to 12px. */
+@media (min-width: 901px) and (max-width: 1100px) and (max-height: 800px) {
+  .section[data-summary-heavy="true"] .risk-panel {
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .section[data-summary-heavy="true"] .risk-headings {
+    margin-bottom: 0.05rem;
+  }
+
+  .section[data-summary-heavy="true"] .risk-pair {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding: 0.1rem 0.22rem;
   }
 }
