@@ -3,7 +3,7 @@
 **Project:** *EAPIHS CampusVerse: An Integrated Campus Website and Learning Portal*  
 **Tagline:** *Learn Something New Every Day*  
 **Submitting class:** Grade 12 TVL-ICT, Windows section · 3I's: Inquiries, Investigation and Immersion  
-**Research adviser:** Cherry Lyn D. Norcio  
+**Research adviser:** Cherry Ly D. Norcio  
 **Local design recommendation:** Sir Yvan Marco A. Reyes — two users (students and an admin-side school forms view) and a school forms repository. This is local design guidance, not published evidence.  
 **Submission:** November 2026
 
@@ -46,15 +46,15 @@ EAPIHS CampusVerse is a working integrated campus website built around three con
 
 | Part | What to remember |
 | --- | --- |
-| I. Project Contacts | Four proponents, Research Adviser Cherry Lyn D. Norcio, ICT Coordinator Sir Yvan Marco A. Reyes, assistant principal, and principal. Approving signatures remain blank. |
+| I. Project Contact | Four proponents, Research Adviser Cherry Ly D. Norcio, ICT Coordinator Sir Yvan Marco A. Reyes, assistant principal, and principal. Approving signatures remain blank. |
 | II. Project Summary | One website for public information, learning support, and a bounded school-process demonstration. Two intended evaluation users: student and admin-side forms view. |
-| III. Background and Rationale | Five proposed problems: scattered information, everyday tech problems, staying engaged, organising tasks, and studying together. Sources justify the design; they do not measure EAPIHS outcomes. |
-| IV. Objectives and Outputs | Seven objectives, including a sample-only centralized teacher coordination view, sample forms, source-based materials, and honest status labels. |
+| III. Project Background | Five proposed problems: scattered information, everyday tech problems, staying engaged, organising tasks, and studying together. Sources justify the design; they do not measure EAPIHS outcomes. |
+| IV. Project Objectives and Outputs | Seven objectives, including a sample-only centralized teacher coordination view, sample forms, source-based materials, and honest status labels. |
 | V. Project Methodology | Three layers: campus portal, student workspace, school-process demonstration. Uses sample information and local demo roles only. |
 | VI. Project Cost | No cent spent for implementation. No paid platform committed. Final formal amount remains to be confirmed. |
-| VII. Monitoring and Evaluation | Prototype condition checks only. No student survey, named reviewer, or learning-outcome study. Positioned to compete in scope, not proven better. |
+| VII. Project Monitoring and Evaluation | Prototype condition checks only. No student survey, named reviewer, or learning-outcome study. Positioned to compete in scope, not proven better. |
 | VIII. Project Sustainability | After approval: share the site, gather feedback, revise labels, and maintain it each term. Portal is a preserved copy; demonstration stays sample-only. |
-| IX. References | Six verified 2020–2026 research sources, one unnumbered local design reference, and a claim-to-source fit table. Appendix A gives the nine-step demonstration flow; CV is a placeholder. |
+| IX. References | Six verified 2020–2026 research sources, two unnumbered local design references, and a claim-to-source fit table. Appendix A gives the nine-step demonstration flow; CV is a placeholder. |
 
 ---
 
@@ -97,16 +97,18 @@ EAPIHS CampusVerse is a working integrated campus website built around three con
 | Digital communication | Johari et al. (2022) supports useful but workload-aware communication design | That messaging is automatically effective or burden-free |
 | School forms | Grepon et al. (2022) supports centralized records as a staff process | That this project handles real learner records or has staff authority |
 | Accessibility and inclusion | Fithriyaningrum et al. (2022); Piller et al. (2023) justify contrast, labels, and inclusive language | That CampusVerse passed a full accessibility audit |
-| Centralized teacher view | Lo et al. (2023) supports teacher-informed resources; DOQLE is local format only | Live accounts, real submissions, automatic reminders, or approval |
+| Centralized teacher view | Lo et al. (2023) supports teacher-informed resources; DOQLE and the Digital Direction Map are local format only | Live accounts, real submissions, automatic reminders, or approval |
 | Competitive position | The sources justify intended design, not a comparison result | Measured superiority over another website or app |
 
-### Local design reference
+### Local design references
 
 DOQLE Innovation Presentation (2026). *Online Module Submission and Reminder Platform for Enhancing Student Accountability.* Reviewed 29 November 2026.
 
-- **Supports only:** The local design direction of a centralized teacher coordination view with sample activities, deadlines, and status.
-- **Do not say:** That DOQLE proves CampusVerse improves accountability, has secure login, cloud storage, real submissions, automatic reminders, or school approval.
-- **Bibliography status:** Unnumbered format note. It is not one of the six research sources.
+EAPIHS Digital Direction Map Presentation (2026). *Digital Direction Map.* Reviewed 29 November 2026.
+
+- **Supports only:** Local slide sequencing, contact/summary/background/objectives-outputs/methodology/risk/cost/monitoring/sustainability layout, and the centralized teacher coordination design direction.
+- **Do not say:** That either presentation proves CampusVerse improves accountability, has secure login, cloud storage, real submissions, automatic reminders, QR-map wayfinding, evaluator scores, paid cost, approval, or measured outcomes.
+- **Bibliography status:** Unnumbered format notes. They are not among the six research sources.
 
 ---
 
@@ -132,7 +134,7 @@ Memorize these lines:
 
 Memorize:
 
-1. “Six verified research sources support the design; the DOQLE presentation is an unnumbered local design reference.”
+1. “Six verified research sources support the design; the DOQLE and Digital Direction Map presentations are unnumbered local design references.”
 2. “Grepon gives school-records context; Gunawan and Piller give website-content context.”
 3. “Lo gives learning-resource design; Fithriyaningrum gives accessibility duties; Johari gives communication and workload balance.”
 4. “A checked link is not a fact check, and an editorial draft is not a verified article.”
@@ -188,7 +190,7 @@ Memorize:
 
 - Say **prepared**, **sample-only**, **local demo**, **no cent spent**, **positioned to compete**.
 - Do not say **verified**, **approved**, **secure**, **production**, **proven better**, or **measured learning improvement**.
-- Keep the adviser line as **Cherry Lyn D. Norcio**.
+- Keep the adviser line as **Cherry Ly D. Norcio**.
 - Attribute the two-user/repository recommendation to **Sir Yvan Marco A. Reyes** only as local design guidance.
-- Keep the DOQLE reference out of the numbered research bibliography.
+- Keep the DOQLE and Digital Direction Map references out of the numbered research bibliography.
 - If asked about cost, say **we don't spend even a cent for implementing this project, and all the work is done**; do not invent a total.

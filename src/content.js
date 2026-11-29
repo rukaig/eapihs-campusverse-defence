@@ -101,7 +101,7 @@ export const content = {
       lead: "Learn Something New Every Day — (1) the CampusVerse campus/student website prototype and (2) the embedded EAP Portal, the school's LMS/portal front door inside CampusVerse.",
       points: [
         "Emilia Ambalada Poblete Integrated High School",
-        "Research Adviser: Cherry Lyn D. Norcio",
+        "Research Adviser: Cherry Ly D. Norcio",
         "Compoto · Blanco · Ogatis · Bangero",
         "November 2026 · built prototype components, not a school approval"
       ],
@@ -111,7 +111,7 @@ export const content = {
       ],
       notes: [
         "Open with the two components in one deliverable, then the three visible areas inside the experience, not with a feature list.",
-        "Name the adviser as Cherry Lyn D. Norcio.",
+        "Name the adviser as Cherry Ly D. Norcio.",
         "State immediately that both are built prototype components prepared for review, not an approved school system or live school CMS/LMS."
       ]
     },
@@ -119,14 +119,14 @@ export const content = {
       id: "contacts",
       numeral: "I",
       eyebrow: "Paper part one",
-      title: "Project Contacts",
+      title: "Project Contact",
       tagline: "The people named in the revised paper",
       lead: "The paper names four proponents, the research adviser, the ICT Coordinator and the approving school authorities.",
       points: [
         "Kyle Compoto — project coordination and website development",
         "Johndy Jade Joel L. Blanco — research and documentation",
         "Rihana Ogatis and Daniella Pauleen Bangero — researchers",
-        "Cherry Lyn D. Norcio — Research Adviser; Sir Yvan Marco A. Reyes — ICT Coordinator"
+        "Cherry Ly D. Norcio — Research Adviser; Sir Yvan Marco A. Reyes — ICT Coordinator"
       ],
       cards: [
         card("Local design guidance", "Sir Yvan Marco A. Reyes recommended two users and a school forms repository.", "Paper §III", "This is local design guidance, not published evidence and not a reviewer verdict."),
@@ -139,7 +139,7 @@ export const content = {
           { name: "Johndy Jade Joel L. Blanco", role: "Research and documentation" },
           { name: "Rihana Ogatis", role: "Researcher" },
           { name: "Daniella Pauleen Bangero", role: "Researcher" },
-          { name: "Cherry Lyn D. Norcio", role: "Research Adviser" },
+          { name: "Cherry Ly D. Norcio", role: "Research Adviser" },
           { name: "Sir Yvan Marco A. Reyes", role: "ICT Coordinator" },
           { name: "Mrs. Marivic C. Canillo", role: "Assistant Principal" },
           { name: "Mrs. Gina Marie G. Pinza", role: "Principal IV" }
@@ -185,7 +185,7 @@ export const content = {
       id: "background",
       numeral: "III",
       eyebrow: "Paper part three",
-      title: "Background and Rationale",
+      title: "Project Background",
       tagline: "Proposed problems, justified by recent research",
       lead: "The problem is proposed from literature and local design guidance, not measured as an EAPIHS finding.",
       points: [
@@ -251,7 +251,7 @@ export const content = {
       id: "objectives",
       numeral: "IV",
       eyebrow: "Paper part four",
-      title: "Objectives and Outputs",
+      title: "Project Objectives and Outputs",
       tagline: "Seven specific objectives and visible deliverables",
       lead: "The general objective is an accessible one-deliverable build that keeps two built components and built, draft and unverified claims separate.",
       points: [
@@ -300,7 +300,7 @@ export const content = {
       id: "methodology",
       numeral: "V",
       eyebrow: "Paper part five",
-      title: "Two Components, Three Areas",
+      title: "Project Methodology",
       tagline: "CampusVerse website · EAP Portal · school-process demonstration",
       lead: "Each area keeps its own layout while sharing navigation, source rules, safety rules and status labels.",
       points: [
@@ -508,7 +508,7 @@ export const content = {
       id: "monitoring",
       numeral: "VII",
       eyebrow: "Paper part seven",
-      title: "Monitoring and Evaluation",
+      title: "Project Monitoring and Evaluation",
       tagline: "App condition is not student learning",
       lead: "The evaluation plan asks whether the site is clear, useful, reachable and honest about limits; recorded checks describe the prototype only.",
       points: [
@@ -604,7 +604,7 @@ export const content = {
         "Gunawan and Piller show thin learning and parent-facing information",
         "Lo supports teacher-informed resources; Fithriyaningrum supports accessibility duties",
         "Every annotation states what the source does not prove",
-        "DOQLE stays unnumbered; no source evaluated CampusVerse"
+        "DOQLE and the EAPIHS Digital Direction Map stay unnumbered; no source evaluated CampusVerse"
       ],
       criteria: [
         { station: "Records", status: "Grepon et al. (2022)" },
@@ -615,7 +615,7 @@ export const content = {
       stillToProve: ["School approval", "Student feedback", "Superiority or learning gain"],
       cards: [
         card("Claim-to-source fit", "Each claim is paired with a source and a boundary statement.", "Paper §IX", "The full six-source annotated bibliography is in the paper and reviewer pack."),
-        card("Do not import claims", "Do not borrow paid-cost, secure-login or outcome claims from other presentations.", "Local note", "DOQLE is an unnumbered format and design reference only.")
+        card("Do not import claims", "Do not borrow paid-cost, secure-login or outcome claims from other presentations.", "Local note", "DOQLE and the EAPIHS Digital Direction Map are unnumbered local format and design references only.")
       ],
       scene: {
         id: "evidence-observatory",
@@ -627,7 +627,7 @@ export const content = {
       notes: [
         "Kyle and Johndy own this section. Use the exact six-source bibliography from the paper.",
         "Name the fit: Grepon for records; Gunawan and Piller for school-web content; Johari for communication; Lo for resources; Fithriyaningrum for accessibility.",
-        "Keep DOQLE unnumbered and local; do not say any source proves approval, security, learning gains or superiority."
+        "Keep DOQLE and the EAPIHS Digital Direction Map unnumbered and local; do not say any source proves approval, security, learning gains or superiority."
       ]
     },
     {
@@ -920,7 +920,7 @@ export const content = {
         "Lo gives learning-resource design; Fithriyaningrum gives accessibility duties",
         "Johari balances communication value against teacher workload",
         "Every annotation says what the source does not prove",
-        "DOQLE is an unnumbered local design reference only"
+        "DOQLE and the EAPIHS Digital Direction Map are unnumbered local design references only"
       ],
       criteria: [
         { station: "Fit", status: "Six sources" },
@@ -928,7 +928,7 @@ export const content = {
         { station: "Limits", status: "Stated per source" }
       ],
       stillToProve: ["Named reviewer", "School approval", "Learning outcomes"],
-      cards: [card("Memorize", "“A working link is a working link, not verification, endorsement or approval.”", "Paper §IX", "Keep editorial draft, candidate and verified statuses distinct; DOQLE stays out of the numbering.")],
+      cards: [card("Memorize", "“A working link is a working link, not verification, endorsement or approval.”", "Paper §IX", "Keep editorial draft, candidate and verified statuses distinct; DOQLE and the EAPIHS Digital Direction Map stay out of the numbering.")],
       scene: { id: "evidence-observatory", tally: "2020–2026", stationCount: "Six sources", stillLabel: "Local note excluded", reactions: reactions("Keep the bibliography clean.") }
     },
     {
@@ -984,7 +984,7 @@ export const content = {
     { question: "Is it production secure?", answer: "No. Demo mode is local-only; the forms area uses sample data, no live staff permissions and no real learner records.", evidence: "AGENTS.md and Paper §V", status: "Sample-only" },
     { question: "What did Sir Yvan recommend?", answer: "Two users — students and an admin-side school forms view — plus a school forms repository. We treat this as local design guidance, not published evidence.", evidence: "Paper §III", status: "Local guidance" },
     { question: "How much did it cost?", answer: "We don't spend even a cent for implementing this project, and all the work is done. No fund source is claimed and no amount is invented. If a public domain name is needed for the EAP Portal later, buy it only after a real quotation and school approval.", evidence: "Paper §VI", status: "No-cent build" },
-    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority. DOQLE is an unnumbered local design reference.", evidence: "Paper §IX", status: "Six sources" },
+    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority. DOQLE and the EAPIHS Digital Direction Map are unnumbered local design references.", evidence: "Paper §IX", status: "Six sources" },
     { question: "Does it handle real student records?", answer: "No. The Records Lab uses sample information and a demo code. No names, LRNs, grades, attendance or scanned forms are accepted.", evidence: "Paper §V", status: "Sample-only" },
     { question: "Is the teacher view live?", answer: "No. It is a sample-only design direction for activities, deadlines and status. There are no live teacher accounts or real submissions.", evidence: "Paper §IV", status: "Sample-only" },
     { question: "Is it better than another app?", answer: "We do not claim that. CampusVerse is positioned to compete in scope and presentation; no comparison study was run.", evidence: "Paper §VII", status: "Not measured" }

@@ -53,13 +53,8 @@ body::before {
   height: 4.5rem;
   z-index: 19;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    var(--cv-bg) 0%,
-    var(--cv-bg) 58%,
-    color-mix(in srgb, var(--cv-bg) 70%, transparent) 82%,
-    transparent 100%
-  );
+  display: none;
+  background: none;
 }
 
 button {
@@ -140,34 +135,13 @@ a:focus-visible {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--cv-accent) 20%, transparent), transparent 36%),
-    radial-gradient(circle at 12% 82%, color-mix(in srgb, var(--cv-bg-deep) 90%, var(--cv-accent) 10%), transparent 42%),
-    linear-gradient(135deg, var(--cv-bg), var(--cv-bg-deep));
-  transition: background 720ms ease;
+  background: transparent;
 }
 
 .stage::before,
 .stage::after {
   content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--cv-accent) 35%, transparent);
-  opacity: 0.35;
-}
-
-.stage::before {
-  width: 42vw;
-  height: 42vw;
-  right: -8vw;
-  top: 12vh;
-}
-
-.stage::after {
-  width: 26vw;
-  height: 26vw;
-  left: 38vw;
-  bottom: -10vw;
+  display: none;
 }
 
 .stage-canvas {
@@ -176,17 +150,11 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   display: block;
+  visibility: hidden;
 }
 
 .stage-fallback {
-  position: absolute;
-  right: var(--cv-edge);
-  bottom: 4.5rem;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cv-text-muted);
+  display: none;
 }
 
 .chrome {
@@ -502,15 +470,7 @@ a.chrome-button {
 
 .card::after {
   content: "";
-  position: absolute;
-  right: -24px;
-  bottom: -30px;
-  width: 78px;
-  height: 78px;
-  border: 1px solid var(--cv-accent);
-  border-radius: 50%;
-  opacity: 0.16;
-  pointer-events: none;
+  display: none;
 }
 
 .card-label {
@@ -927,18 +887,7 @@ body.intro-running {
 }
 
 .intro-stars {
-  position: absolute;
-  inset: -20%;
-  opacity: 0.34;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgba(149, 191, 71, 0.75) 0 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(47, 107, 79, 0.6) 0 1.5px, transparent 2.2px),
-    radial-gradient(circle, rgba(11, 32, 30, 0.35) 0 1px, transparent 1.8px);
-  background-size: 160px 140px, 220px 190px, 300px 260px;
-  background-position: 0 0, 60px 40px, 120px 90px;
-  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
-  animation: intro-drift 20s linear infinite;
+  display: none;
 }
 
 @keyframes intro-drift {
@@ -1485,6 +1434,7 @@ body.intro-running {
   --rv-terracotta: #8a3d2e;
   --rv-terracotta-dark: #5c2a20;
   --rv-edge: clamp(1.25rem, 3vw, 3.75rem);
+  color-scheme: light;
 }
 
 html,
@@ -1493,21 +1443,18 @@ body {
   color: var(--rv-ink);
 }
 
+.deck,
+.section {
+  background: var(--rv-bg);
+}
+
 body::before {
-  background: linear-gradient(
-    to bottom,
-    var(--rv-bg) 0%,
-    var(--rv-bg) 58%,
-    color-mix(in srgb, var(--rv-bg) 72%, transparent) 82%,
-    transparent 100%
-  );
+  display: none;
+  background: none;
 }
 
 .stage {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(149, 191, 71, 0.22), transparent 36%),
-    radial-gradient(circle at 14% 84%, rgba(55, 86, 79, 0.18), transparent 42%),
-    linear-gradient(135deg, var(--rv-bg), var(--rv-bg-deep));
+  background: transparent;
 }
 
 .stage::before,
@@ -1628,18 +1575,7 @@ body::before {
 }
 
 .section::before {
-  content: attr(data-numeral);
-  position: absolute;
-  right: 5%;
-  top: 8%;
-  z-index: -1;
-  font-family: var(--cv-serif);
-  font-size: clamp(8rem, 22vw, 22rem);
-  font-style: italic;
-  line-height: 0.8;
-  color: var(--rv-green);
-  opacity: 0.075;
-  pointer-events: none;
+  display: none;
 }
 
 .section-inner {
@@ -1665,7 +1601,7 @@ body::before {
   line-height: 0.9;
   letter-spacing: -0.045em;
   color: var(--rv-ink);
-  text-shadow: 0 2px 18px rgba(249, 249, 237, 0.7);
+  text-shadow: none;
 }
 
 .section[data-chapter] .title,
