@@ -303,7 +303,7 @@ export const content = {
         { weeks: "Week 2", title: "Gather observations and plan website structure", state: "done", group: "pre" },
         { weeks: "Week 3", title: "Prepare EAP Portal copy, resources and cost notes", state: "done", group: "pre" },
         { weeks: "Weeks 4–5", title: "Prepare bundled portal and shared presentation", state: "done", group: "build" },
-        { weeks: "Week 6", title: "Prepare cited materials and safety guidance", state: "ongoing", group: "build" },
+        { weeks: "Week 6", title: "Prepare cited materials and safety guidance", state: "done", group: "build" },
         { weeks: "Weeks 7–8", title: "Develop practice activities and planning tools", state: "done", group: "build" },
         { weeks: "Week 9", title: "Connect Firebase sign-in and study groups", state: "done", group: "build" },
         { weeks: "Week 10", title: "Review both components and correct work", state: "done", group: "build" },
@@ -432,7 +432,7 @@ export const content = {
       ],
       timeline: [
         { weeks: "Weeks 4–5", title: "Prepare bundled portal and shared presentation", state: "done", group: "build" },
-        { weeks: "Week 6", title: "Prepare cited materials and safety guidance", state: "ongoing", group: "build" },
+        { weeks: "Week 6", title: "Prepare cited materials and safety guidance", state: "done", group: "build" },
         { weeks: "Weeks 7–8", title: "Develop practice activities and planning tools", state: "done", group: "build" },
         { weeks: "Week 9", title: "Connect Firebase sign-in and study groups", state: "done", group: "build" },
         { weeks: "Week 10", title: "Review both components and correct work", state: "done", group: "build" },
