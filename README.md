@@ -219,7 +219,7 @@ at runtime.
   sections use the two-column visual layout. Automated checks at 1920×1080 and
   1366×768 report 52 sections, 19 contents buttons, 30 current screenshots, zero
   broken images, zero console/page errors, zero failed or external requests, zero
-  horizontal overflow, and consistent `goTo(19)` / ArrowRight navigation. A
+  horizontal overflow, and consistent `goTo(18)` / ArrowRight navigation; the EAP Portal now closes the app tour at index 33. A
   four-viewport DOM geometry sweep (`scripts/check-overlaps.mjs`) reports zero chrome
   or card collisions. A separate intro check confirms the animation starts, finishes,
   unlocks scrolling, and leaves zero non-formal characters or speech bubbles.

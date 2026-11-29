@@ -147,7 +147,7 @@ Memorize:
 
 Memorize:
 
-1. “A visitor meets the portal first, then the learning workspace, then the school-process demonstration.”
+1. “A visitor meets the CampusVerse workspace, then the school-process demonstration, and the embedded EAP Portal closes the app tour.”
 2. “The two evaluation users are students and an admin-side school forms view. They are navigation labels, not live accounts.”
 3. “The forms repository is a sample SF1–SF10 catalogue, not an official DepEd store.”
 4. “The demonstration includes a checklist, handoff view, export view, and sample summary.”

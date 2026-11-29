@@ -55,7 +55,7 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
   });
 
   await page.screenshot({ path: `/tmp/opencode/deck-${viewport.width}-opening.png` });
-  await page.evaluate(() => window.__campusversePresentation.goTo(19));
+  await page.evaluate(() => window.__campusversePresentation.goTo(18));
   await page.waitForTimeout(700);
   const afterGoTo = await page.evaluate(() => ({
     active: window.__campusversePresentation.getActive(),
@@ -66,11 +66,23 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
   await page.waitForTimeout(500);
   const afterKey = await page.evaluate(() => window.__campusversePresentation.getActive());
 
+  await page.evaluate(() => window.__campusversePresentation.goTo(33));
+  await page.waitForTimeout(700);
+  const portalActive = await page.evaluate(() => window.__campusversePresentation.getActive());
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(500);
+  const afterPortalKey = await page.evaluate(() => window.__campusversePresentation.getActive());
+
   results.push({ viewport, errors, failed, external: [...new Set(external)], metrics, afterGoTo: {
     active: afterGoTo.active,
     activeIndex: afterGoTo.stage.activeIndex,
     localProgress: afterGoTo.stage.localProgress
-  }, afterKey, navigationConsistent: afterGoTo.active.index === 19 && afterGoTo.stage.activeIndex === 19 && afterKey.index === 20 });
+  }, afterKey,
+    portalActive,
+    afterPortalKey,
+    navigationConsistent: afterGoTo.active.index === 18 && afterGoTo.stage.activeIndex === 18 && afterKey.index === 19,
+    portalClosesTour: portalActive.index === 33 && portalActive.section === "tour-portal" && afterPortalKey.index === 34 && afterPortalKey.section === "game-chess"
+  });
   await context.close();
 }
 

@@ -660,139 +660,140 @@ export const content = {
       ]
     },
 
-    // IX — current app tour. Each stop carries a current app screenshot beside the wording.
+    // IX — current app tour. The embedded EAP Portal closes the workspace walkthrough after Records Lab.
     {
-      id: "tour-portal", chapter: "IX", numeral: "01", eyebrow: "App tour · embedded EAP Portal", title: "EAP Portal",
-      tagline: "The bundled LMS/portal front door", lead: "The EAP Portal opens inside CampusVerse as a preserved campus site with a prospectus-style structure, directories, contacts and downloadable material.",
-      points: ["Component 2: bundled copy inside CampusVerse", "Presented as the school's LMS/portal front door", "Faculty details remain placeholders; opened from Today and the More menu"],
-      cards: [card("Boundary", "A bundled static copy, not the official live CMS, a deployed LMS or an approved publication.", "Paper §V", "Official content must be confirmed and published deliberately.")],
-      scene: appScene("portal", "portal", "desk", "desktop", "Current EAP Portal landing page (LMS/portal front door)")
-    },
-    {
-      id: "tour-today", chapter: "IX", numeral: "02", eyebrow: "App tour · dashboard", title: "Today",
+      id: "tour-today", chapter: "IX", numeral: "01", eyebrow: "App tour · dashboard", title: "Today",
       tagline: "The daily starting dashboard", lead: "Today gathers navigation, the Philippine-time clock, greeting, daily entry points and shortcuts into one calm dashboard.",
       points: ["PHT clock and greeting", "Direct routes to library, tools and portal", "Install and More menu are reachable here"],
       cards: [card("Local-first", "Reading and planning work without a network call.", "Paper §V", "Shared rooms and demo admin views are separate, labelled areas.")],
       scene: appScene("today", "home", "desk", "desktop", "Current Today dashboard")
     },
     {
-      id: "tour-library", chapter: "IX", numeral: "03", eyebrow: "App tour · learning library", title: "Learning Library",
+      id: "tour-library", chapter: "IX", numeral: "02", eyebrow: "App tour · learning library", title: "Learning Library",
       tagline: "Cited reading with visible status", lead: "The library holds 22 original explainers, five guided study paths, source links and explicit draft labels.",
       points: ["22 explainers in editorial-draft status", "45 public source links checked 2026-10-27", "10 hidden candidate entries checked 2026-11-12"],
       cards: [card("Status rule", "A working link is not fact checking.", "Paper §VII", "A verified badge needs a named reviewer and review date.")],
       scene: appScene("library", "library", "shelf", "desktop", "Current Learning Library")
     },
     {
-      id: "tour-article", chapter: "IX", numeral: "04", eyebrow: "App tour · article reader", title: "Article Reader",
+      id: "tour-article", chapter: "IX", numeral: "03", eyebrow: "App tour · article reader", title: "Article Reader",
       tagline: "Reading, sources and citation tools", lead: "An article page shows the explanation, source list, draft status, related reading and citation copying in one reader.",
       points: ["APA formatting from the source registry", "Related explainers and study paths", "Status stays editorial draft until named review"],
       cards: [card("Evidence boundary", "Source visibility is not specialist approval.", "Paper §IX", "The reader never upgrades a draft by itself.")],
       scene: appScene("article", "article", "shelf", "desktop", "Current article reader with source panel")
     },
     {
-      id: "tour-solver", chapter: "IX", numeral: "05", eyebrow: "App tour · safety", title: "School Problem Solver",
+      id: "tour-solver", chapter: "IX", numeral: "04", eyebrow: "App tour · safety", title: "School Problem Solver",
       tagline: "Urgent guidance before study tips", lead: "The solver handles everyday school problems with 13 safety-first guides and Philippine contact wording.",
       points: ["Emergency-first ordering", "Keyword-based and deliberately limited", "No diagnosis, repair of hazards or crisis monitoring"],
       cards: [card("Safety first", "Urgent language suppresses ordinary troubleshooting.", "Paper §III", "It does not replace a teacher, counsellor, technician or emergency service.")],
       scene: appScene("solver", "solver", "kiosk", "phone", "Current safety-first solver")
     },
     {
-      id: "tour-emergency", chapter: "IX", numeral: "06", eyebrow: "App tour · contacts", title: "Crisis Contacts",
+      id: "tour-emergency", chapter: "IX", numeral: "05", eyebrow: "App tour · contacts", title: "Crisis Contacts",
       tagline: "Philippine-first support routes", lead: "A dedicated contacts page keeps emergency and support routes close to the solver without pretending to be a crisis service.",
       points: ["911, NCMH and Hopeline wording", "Responsible-adult escalation", "Contact details still need school confirmation"],
       cards: [card("Clear boundary", "No automatic dialling and no complete emergency detection.", "Paper §III", "Official PH source records remain separate from the article source registry.")],
       scene: appScene("emergency", "emergency", "kiosk", "phone", "Current crisis and support contacts page")
     },
     {
-      id: "tour-arcade", chapter: "IX", numeral: "07", eyebrow: "App tour · practice", title: "Practice Arcade",
+      id: "tour-arcade", chapter: "IX", numeral: "06", eyebrow: "App tour · practice", title: "Practice Arcade",
       tagline: "Eleven games, no rankings", lead: "The arcade gathers eleven distinct practice games with local progress and no ranks, ratings or leaderboards.",
       points: ["Ten practice games plus Canteen Crew", "Playable solo and through study rooms", "Scores stay practice-only"],
       cards: [card("Design rule", "No public player pages or measured improvement.", "AGENTS.md", "Chess levels are practice descriptions, not Elo or FIDE ratings.")],
       scene: appScene("arcade", "arcade", "kiosk", "desktop", "Current Practice Arcade")
     },
     {
-      id: "tour-planner", chapter: "IX", numeral: "08", eyebrow: "App tour · planning", title: "Planner, Budget and Notes",
+      id: "tour-planner", chapter: "IX", numeral: "07", eyebrow: "App tour · planning", title: "Planner, Budget and Notes",
       tagline: "Local organisation tools", lead: "The planner page holds Tasks, Budget and Notes tabs for local planning, a source-linked ledger and a sanitised notes studio.",
       points: ["Tasks use Philippine calendar dates", "Budget is a planning ledger, not financial advice", "Notes stay in this browser with export options"],
       cards: [card("Privacy", "No CDN, analytics or third-party script.", "AGENTS.md", "Budget and notes use localStorage; no bank or wallet connection exists.")],
       scene: appScene("planner", "planner", "desk", "desktop", "Current Planner with Tasks, Budget and Notes")
     },
     {
-      id: "tour-groups", chapter: "IX", numeral: "09", eyebrow: "App tour · study groups", title: "Study Groups",
+      id: "tour-groups", chapter: "IX", numeral: "08", eyebrow: "App tour · study groups", title: "Study Groups",
       tagline: "Channel-style rooms", lead: "Study groups are Discord-inspired text rooms with join codes, study channels and a Play together flow.",
       points: ["Rooms are text-only; no video call", "Local demo mirrors same-browser tabs only", "Recall cards stay in this browser"],
       cards: [card("Boundary", "No live two-client proof here.", "AGENTS.md", "Firestore rules and indexes still need deployment and testing.")],
       scene: appScene("groups", "groups", "bridge", "desktop", "Current Study Groups page")
     },
     {
-      id: "tour-chat", chapter: "IX", numeral: "10", eyebrow: "App tour · chat", title: "Room Chat",
+      id: "tour-chat", chapter: "IX", numeral: "09", eyebrow: "App tour · chat", title: "Room Chat",
       tagline: "Study channels, not social feeds", lead: "Full-screen chat uses the same room channels, with keyboard-operable controls and shared play activities.",
       points: ["Messages belong under room messages", "No rankings, ratings or public profiles", "Recall cards are local and never shared"],
       cards: [card("Moderation boundary", "Demo mode is local-only and unsecured.", "AGENTS.md", "Do not describe it as production authentication or backup.")],
       scene: appScene("group-chat", "group-chat", "bridge", "phone", "Current channel-style room chat")
     },
     {
-      id: "tour-calculator", chapter: "IX", numeral: "11", eyebrow: "App tour · tool", title: "Calculator",
+      id: "tour-calculator", chapter: "IX", numeral: "10", eyebrow: "App tour · tool", title: "Calculator",
       tagline: "A safe expression tool", lead: "The calculator uses a tokenizer and parser rather than dynamic code execution for user input.",
       points: ["No eval or Function for expressions", "Keyboard-operable controls", "Part of the student workspace"],
       cards: [card("Security rule", "User-controlled expressions never become code.", "AGENTS.md", "This is a browser security invariant, not a security audit claim.")],
       scene: appScene("calculator", "calculator", "desk", "phone", "Current calculator page")
     },
     {
-      id: "tour-companions", chapter: "IX", numeral: "12", eyebrow: "App tour · companions", title: "Animated Companions",
+      id: "tour-companions", chapter: "IX", numeral: "11", eyebrow: "App tour · companions", title: "Animated Companions",
       tagline: "Scripted study illustrations", lead: "Four companions react to presentation progress and app moments with scripted hints, never live advice.",
       points: ["Moss, Pip, Lumen and Juniper", "No therapy, diagnosis or live AI", "Hints do not give away answers"],
       cards: [card("Clear role", "Characters make the interface legible.", "Paper §IV", "They are not helpers, counsellors or automated graders.")],
       scene: appScene("companions", "companions", "table", "desktop", "Current companions page")
     },
     {
-      id: "tour-strands", chapter: "IX", numeral: "13", eyebrow: "App tour · strands", title: "Strands and Well-being",
+      id: "tour-strands", chapter: "IX", numeral: "12", eyebrow: "App tour · strands", title: "Strands and Well-being",
       tagline: "Four separate tabs", lead: "The hub separates Well-being, ICT help, Citizenship and Strand tools, with emergency-first gating inside ICT help.",
       points: ["Generic strand list, not an approved EAPIHS list", "Official health videos are links, not embeds", "Well-being prompts are study aids, not counselling"],
       cards: [card("Hazard rule", "Hazard flows are terminal and emergency-first.", "AGENTS.md", "No repair, disassembly or unsafe troubleshooting instruction is given.")],
       scene: appScene("strands", "strands", "shelf", "desktop", "Current Strands and Well-being hub")
     },
     {
-      id: "tour-assistant", chapter: "IX", numeral: "14", eyebrow: "App tour · assistant", title: "Study Assistant",
+      id: "tour-assistant", chapter: "IX", numeral: "13", eyebrow: "App tour · assistant", title: "Study Assistant",
       tagline: "Retrieval-augmented prompting", lead: "The assistant page explains provider-backed help behind a server route, with urgent safety guidance before any model call.",
       points: ["Provider keys stay server-side", "Approved notes are keyword-retrieved", "English or Filipino answers are possible"],
       cards: [card("No live claim", "Live Gemini verification depends on a configured key.", "AGENTS.md", "Do not claim fine-tuning, browsing, full localisation or a verified policy database.")],
       scene: appScene("assistant", "assistant", "desk", "desktop", "Current Study Assistant page")
     },
     {
-      id: "tour-references", chapter: "IX", numeral: "15", eyebrow: "App tour · references", title: "References",
+      id: "tour-references", chapter: "IX", numeral: "14", eyebrow: "App tour · references", title: "References",
       tagline: "Source list and citation help", lead: "The references page mirrors the registered source list and explains how to cite the app without collecting data.",
       points: ["Uses the existing source registry", "Copy buttons only use the clipboard", "No network request and no personal data"],
       cards: [card("Status rule", "“Link checked” stays distinct from fact checking.", "AGENTS.md", "No author, date, DOI or reviewer is invented.")],
       scene: appScene("references", "references", "shelf", "desktop", "Current References and citations page")
     },
     {
-      id: "tour-profile", chapter: "IX", numeral: "16", eyebrow: "App tour · profile", title: "Private Profile",
+      id: "tour-profile", chapter: "IX", numeral: "15", eyebrow: "App tour · profile", title: "Private Profile",
       tagline: "Owner-only profile view", lead: "The profile page shows the student's local or signed-in identity and progress without public player pages.",
       points: ["Avatar upload is the only Storage path", "Demo profile is local-only", "No public reports or rankings"],
       cards: [card("Live-status boundary", "Firebase rules still need deployment and testing.", "AGENTS.md", "Do not claim production security or verified two-client behaviour.")],
       scene: appScene("profile", "profile", "desk", "phone", "Current private profile page")
     },
     {
-      id: "tour-install", chapter: "IX", numeral: "17", eyebrow: "App tour · install", title: "Install Guide",
+      id: "tour-install", chapter: "IX", numeral: "16", eyebrow: "App tour · install", title: "Install Guide",
       tagline: "Return visits without a paid platform", lead: "The install guide explains how to add CampusVerse to a phone or computer and what works offline after first load.",
       points: ["PWA metadata and service worker", "Local reading after first load", "Official app listing is not claimed"],
       cards: [card("Cache boundary", "Only same-origin assets are cached.", "AGENTS.md", "The service worker does not cache Firebase or cross-origin responses.")],
       scene: appScene("install", "install", "kiosk", "desktop", "Current Install Guide")
     },
     {
-      id: "tour-admin", chapter: "IX", numeral: "18", eyebrow: "App tour · demo admin", title: "Demo Admin Portal",
+      id: "tour-admin", chapter: "IX", numeral: "17", eyebrow: "App tour · demo admin", title: "Demo Admin Portal",
       tagline: "A clearly labelled school-process entrance", lead: "The Admin Portal is the sole route to the demo Records Lab, with four ready tools and three unready cards that state what is not implemented.",
       points: ["Reached from the shared More menu", "Opens the forms catalogue and checklist", "No live staff account or permission"],
       cards: [card("Unready cards", "Accounts, official cloud storage and learner records are not implemented.", "Prototype", "The code is public and accepts only dummy demo codes.")],
       scene: appScene("admin-portal", "admin-portal", "desk", "desktop", "Current Demo Admin Portal")
     },
     {
-      id: "tour-records", chapter: "IX", numeral: "19", eyebrow: "App tour · school forms", title: "Records Lab and Forms",
+      id: "tour-records", chapter: "IX", numeral: "18", eyebrow: "App tour · school forms", title: "Records Lab and Forms",
       tagline: "Sample SF1–SF10 repository", lead: "The Records Lab demonstrates a forms catalogue, yearly checklist, simulated handoff, export view and sample admin summary.",
       points: ["Demo code LAB-2026-DEMO", "Sample SF1–SF10 catalogue", "No names, LRNs, grades or scanned forms accepted"],
       cards: [card("Repository boundary", "A sample catalogue, not an official DepEd store.", "Paper §V", "No real learner records, staff permissions, approval or production security is claimed.")],
       scene: appScene("records-lab", "records-lab", "shelf", "desktop", "Current Records Lab with sample forms")
+    },
+
+    {
+      id: "tour-portal", chapter: "IX", numeral: "19", eyebrow: "App tour · embedded EAP Portal", title: "EAP Portal",
+      tagline: "The bundled LMS/portal front door", lead: "The EAP Portal opens inside CampusVerse as a preserved campus site with a prospectus-style structure, directories, contacts and downloadable material.",
+      points: ["Component 2: bundled copy inside CampusVerse", "Presented as the school's LMS/portal front door", "Faculty details remain placeholders; opened from Today and the More menu"],
+      cards: [card("Boundary", "A bundled static copy, not the official live CMS, a deployed LMS or an approved publication.", "Paper §V", "Official content must be confirmed and published deliberately.")],
+      scene: appScene("portal", "portal", "desk", "desktop", "Current EAP Portal landing page (LMS/portal front door)")
     },
 
     // X — practice games. Screenshots come from the current published build.
