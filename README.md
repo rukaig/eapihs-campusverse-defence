@@ -3,6 +3,22 @@
 Offline Vite presentation for the innovation-paper defence. All slide copy and
 speaker notes live in `src/content.js`.
 
+## Current defence status (authoritative)
+
+The built deck has 48 sections: Parts I–VIII as sentence-form summaries,
+References/Appendices/CV, 21 app-tour stops, five EAP Portal stops before the
+eleven games, and the close. Current app figures are 324/324 tests, 325 published
+files, 20 root pages, 11 game pages, and `campusverse-v3.10.26` with 321 `CORE`
+entries. Firebase is implemented in the configured prototype for sign-in,
+profiles and cloud study groups; rules, indexes and deployment testing remain
+unverified. The signed `WEB/APPLICATION DEVELOPMENT INNOVATION EVALUATION` form
+dated 11/27, evaluated by Sir Yvan Marco A. Reyes, covers basic privacy and
+security considerations. It is not a formal audit, DepEd approval, or
+live-deployment approval.
+
+The phase notes below are historical build history. Do not quote their older
+counts in the defence.
+
 ## Run
 
 With dependencies already installed (`node_modules/` present, as in this workspace):
@@ -25,8 +41,8 @@ Open `http://127.0.0.1:8080/`. `dist/` is self-contained; copy that folder to a
 USB drive or school machine and serve it with any static server. `base: "./"`
 keeps paths relative, so a subfolder works too. No CDN, runtime internet,
 account, API key or paid service is used to view the deck. Firebase and sign-in
-are described only as part of the proposed app in the paper; this repository is
-the presentation, not an app that requires a user account. The built extra
+are shown as implemented prototype functions, not as verified deployment; this
+repository is the presentation, not an app that requires a user account. The built extra
 routes are `/characters/` for the retained character lab and `/presenter/` for the
 printable presenter kit. The main defence deck no longer links to the character lab:
 mascots, speech bubbles and humanoid props are removed from the scroll stage so the
@@ -257,12 +273,8 @@ the end of this list, which describes the current 50-section build.
   upper-left brand card is now a slim chip that no longer overlaps the copy.
   Rebuild and all four check scripts still pass with zero collisions and zero
   clipped elements.
-- Advertisement: `advertisement/eapihs-campusverse-advertisement.mp4` is a narrated
-  text-and-visual overview built from the current app screenshots. Its exact wording
-  is in `advertisement/TRANSCRIPT.md`, and `advertisement/build_video.py` rebuilds it.
-  It does not add approval, security, outcome or superiority claims. The rendered
-  file is 1280×720 at 12 fps, 4:23 long, with a 44.1 kHz stereo narration track;
-  `ffprobe` and a full decode both pass.
+- Advertisement materials were removed. The defence uses the live deck and the
+  speaker scripts; no separate narrated video is part of the handoff.
 - Sage-and-ivory palette: the final stage now uses the sampled Renaissance
   later-frame colours — `#e7e4d0` sage cream, `#d6d2bf` deeper sage,
   `#f9f9ed` near-white parchment, `#0b201e` deep teal ink and `#95bf47`

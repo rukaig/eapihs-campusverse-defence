@@ -3,6 +3,10 @@
 Recon only. No presentation code was written in this phase. Source of truth for
 all words, numbers and claims: `../eap-paper-revised.md`.
 
+> Historical Phase 0 recon snapshot. Current verified figures and signed-form
+> wording are in `REVIEWER.md` and `src/content.js`. Do not quote the older
+> counts or removed one-to-one video claims below in the defence.
+
 ---
 
 ## 1. Revised paper — the eight parts, key points only
@@ -10,16 +14,16 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 ### I. Project Contacts
 
 - Four student proponents with named roles: Kyle Compoto (Innovator / Project Web Developer), Johndy Jade Joel L. Blanco (Researcher / Data Engineer), Rihana Ogatis and Daniella Pauleen Bangero (Researchers; both roles still `[Role to be assigned]`).
-- Innovation Adviser is `[Name of Innovation Adviser]`; several email fields are `[Email to be added]`.
-- School contacts: Sir Yvan A. Reyes (ICT Coordinator / Project Evaluator), Mrs. Marivic C. Canillo and Mrs. Gina Marie G. Pinza (Approving Authorities).
+- Research adviser is Cherry Lyn D. Norcio; several email fields are `[Email to be added]`.
+- School contacts: Sir Yvan Marco A. Reyes (ICT Coordinator and evaluator of the signed school form), Mrs. Marivic C. Canillo and Ms. Gina Marie Pinza (approving authorities).
 - Anything unresolved stays bracketed; no name, role, or email is invented.
 
 ### II. Project Summary
 
 - Five linked needs: finding trustworthy information, handling everyday technical problems, staying engaged in independent study, organising tasks and study schedules, and studying with classmates online.
 - CampusVerse answers them with one accessible place instead of five disconnected habits.
-- Working prototype: 17 main pages and 10 game pages.
-- On 22 November 2026 the app passed 117 separate checks; those checks describe app condition, not student learning.
+- Current rebuilt prototype: 20 root pages and 11 game pages.
+- Current local checks are 324/324 passing tests across a 325-file build; they describe app condition, not student learning.
 - Work stays on the student's device unless they choose to sign in; dates, greetings, daily practice and streaks use Philippine time.
 - Present stage: checking the prototype and preparing it for handover; any paid service must be approved first.
 
@@ -34,16 +38,16 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 
 ### IV. Objectives and Outputs
 
-- Nine objectives rewritten against the November 2026 prototype; each says what a student can do, what supports it, and what is still open.
-- Library: 17 short explainers, 11 subjects, 4 guided study paths, research-help panel, verification conditions, 45 links checked 27 Oct 2026, 10 newer entries checked 12 Nov 2026; all remain editorial drafts.
+- Seven specific objectives align with the November 2026 paper; each says what a student can do, what supports it, and what is still open.
+- Library: 22 short explainers, 11 categories, 5 guided study paths, research-help panel, verification conditions, 45 links checked 27 Oct 2026, 10 newer entries checked 12 Nov 2026; all remain editorial drafts.
 - Solver: 12 situations; 8 of 10 listed crisis numbers checked 14 Nov 2026; professional review outstanding.
-- Games: ten named practice-only games; no rating, rank, leaderboard, ranked mode, or cheating claim.
+- Games: eleven practice-only games; no rating, rank, leaderboard, ranked mode, or cheating claim.
 - Tools: calculator; Planner with Tasks, Budget and Notes Studio; Firebase sign-in and cloud study-group views.
-- Study rooms and one-to-one video are prepared but not tried with two real accounts; no recording, moderation or group support.
+- Study rooms are text-only Discord-inspired channels; no one-to-one video, recording, moderation or group support is built.
 - Four companions: Moss, Pip, Lumen, Juniper — scripted drawings, not live helpers or crisis support.
-- 17 main pages, 10 game pages, 12 colour themes, 16 subject looks; earlier sweep evidence is baseline only.
+- 20 root pages, 11 game pages, 12 colour themes, 16 subject looks; earlier sweep evidence is baseline only.
 - Profiles are owner-only; no public player page, ranking, leaderboard or report.
-- Open work: real sign-in, two-person video, clean install/offline trial, student and teacher trials, expert article review, other browsers, screen readers.
+- Open work: Firebase rule deployment and testing, clean install/offline trial, student and teacher trials, expert article review, other browsers, screen readers.
 - No claim of better grades, stronger engagement, or improved learning.
 
 ### V. Project Methodology
@@ -52,7 +56,7 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 - Features: Knowledge Library, School Problem Solver, Game Area, companions, calculator, planner, study rooms, study assistant, private profiles, install guide.
 - Main users are EAPIHS students; teacher and wider-school access depends on final scope and permissions. No teacher dashboard, parent page, or administrator area has been built.
 - Proposed twelve-week schedule for S.Y. 2026–2027 is subject to school approval and available resources.
-- Risks: sign-in/shared data, privacy, traceability, calls, layout, companion shortcuts, time, missing expert or school review.
+- Risks: sign-in/shared data, privacy, traceability, layout, companion shortcuts, time, missing expert or school review.
 - Hosted services and keys are kept server-side; none is treated as proven until used with real accounts.
 
 ### VI. Project Cost
@@ -60,19 +64,19 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 - Development and checking happened locally; the app is shared through a small published set of pages.
 - **Total cost to implement this prototype: PHP 0.**
 - Free-tier web hosting and shared data services; existing school devices and internet connection.
-- No paid service has been committed. A better video connection would be considered only if the one-to-one check-in proves useful and the school approves the expense.
+- No paid service has been committed. Future hosting, domain or printing costs need a real quotation and school approval.
 - Real figures would be entered only after quotations and school approval; bracketed planning prices are not actual amounts.
 
 ### VII. Monitoring and Evaluation
 
-- Monitoring with the ICT Coordinator, Sir Yvan A. Reyes; purpose is to check function, usability, accessibility, saving, content accuracy, and usefulness.
-- 117 checks cover library panels, safety guidance, calculator, games, tasks, budget, notes, themes, profiles, service-worker exclusions and page reopening.
-- Not covered: real sign-in, shared data, profile photos and the two-person video check-in.
-- Earlier baseline: 13 interaction scenarios, 19 pages at 12 themes, and 6 screen sizes; predates the current 17-page build, so it is not a current full-app certificate.
+- Monitoring uses the signed school evaluation form dated 11/27, evaluated by Sir Yvan Marco A. Reyes; purpose is to check function, usability, accessibility, saving, content accuracy, and usefulness.
+- 324/324 local tests cover library panels, safety guidance, calculator, games, tasks, budget, notes, themes, profiles, service-worker exclusions and page reopening.
+- Not covered: verified Firebase rules, signed-in multi-client behaviour, live deployment, physical devices, screen readers and real learner records.
+- Earlier baseline: 13 interaction scenarios, 19 pages at 12 themes, and 6 screen sizes; predates the current 20-page build, so it is not a current full-app certificate.
 - Tasks, budget entries, notes and practice records save sensibly; failed saves warn instead of disappearing.
-- No student survey has been given; none of the 17 explainers has been reviewed by a subject specialist.
+- No student survey has been given; none of the 22 explainers has been reviewed by a subject specialist.
 - A verified badge needs a named reviewer, review date, HTTPS and allowlisted publisher; no entry qualifies yet.
-- 117 checks describe app condition, not student learning, grades, engagement or performance.
+- 324/324 local tests describe app condition, not student learning, grades, engagement or performance.
 
 ### VIII. Project Sustainability
 
@@ -80,7 +84,7 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 - After approval, researchers and teachers should make the app available to EAPIHS students.
 - Assigned teachers and members keep articles and guides current, correct mistakes, record changes, and use a named review before any status change.
 - Privacy and account management are reviewed every term by the ICT Coordinator and assigned members.
-- Sharing during school events hands records to the next group; a verification handover records sign-in, video, install and review results.
+- Sharing during school events hands the prototype to the next group; a verification handover records sign-in, install and review results.
 - Defence approach: show each feature as a student would meet it, demonstrate what works, and state plainly what awaits approval, review or real-world trial.
 
 ---
@@ -151,13 +155,12 @@ All paths in this section are relative to the app repository root
 current source, not from the paper. The paper is still the source of truth for
 presentation words; this section records where it is stale.
 
-### 3.1 Main pages — 18 root HTML shells (paper says 17)
+### 3.1 Main pages — current rebuilt app has 20 root HTML shells
 
-`build.js:9-28` publishes 18 root pages. `docs/status.md:61-62` confirms 18 root
-HTML pages and 11 game pages. The paper count of 17 cannot be reconciled exactly:
-`404.html` and `offline.html` are utility shells with no feature module, while
-`strands.html` is a current feature page absent from the paper. Excluding both
-utility shells would give 16, not 17.
+The rebuilt `build.js` publishes 20 root pages and 11 game pages. `404.html`
+and `offline.html` are utility shells with no feature module, while
+`strands.html` is a current feature page. This recon table is historical; use
+the current build counts for defence.
 
 | Route | Page module | Purpose / one-line description |
 | --- | --- | --- |
@@ -171,7 +174,7 @@ utility shells would give 16, not 17.
 | `calculator.html` | `src/pages/calculator.js` | Calculator using a safe tokenizer/parser, with memory and history. |
 | `planner.html` | `src/pages/planner.js` | Planner with hash-routed Tasks, Budget and Notes Studio tabs. |
 | `groups.html` | `src/pages/groups.js` | Study-room list, creation and joining via room codes. |
-| `group-chat.html` | `src/pages/group-chat-full.js` | Room chat, in-page call notices/lounge, and activity invitations. |
+| `group-chat.html` | `src/pages/group-chat-full.js` | Text-only room chat and activity invitations; no call notices or lounge. |
 | `assistant.html` | `src/pages/assistant-full.js` | Full-page study assistant behind `/api/assistant`, with safety checked first. |
 | `profile.html` | `src/pages/profile.js` | Owner-only profile and private avatar upload. |
 | `login.html` | `src/pages/login.js` | Firebase sign-in and the local-only demo gate. |
@@ -180,7 +183,7 @@ utility shells would give 16, not 17.
 | `offline.html` | none | Offline fallback shell. |
 | `404.html` | none | Friendly page-not-found shell. |
 
-### 3.2 Games — 11 in source (paper names 10)
+### 3.2 Games — 11 in source
 
 Registry: `src/data/games.js`. How each game plays is taken from each entry's
 `description` and `controls` fields.
