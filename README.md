@@ -74,6 +74,10 @@ at runtime.
 
 ## Phase status
 
+The Phase 0–7 entries below are the historical build log. They record the deck at
+each earlier stage and are superseded by the **Final consolidated pass** entry at
+the end of this list, which describes the current 50-section build.
+
 - Phase 0: recon in `RECON.md` (paper summary, video style analysis, scene plan,
   full app-source inventory and paper-vs-source differences).
 - Phase 1 foundation: offline Vite scaffold, persistent three.js stage, scroll
