@@ -38,7 +38,7 @@ all words, numbers and claims: `../eap-paper-revised.md`.
 - Library: 17 short explainers, 11 subjects, 4 guided study paths, research-help panel, verification conditions, 45 links checked 27 Oct 2026, 10 newer entries checked 12 Nov 2026; all remain editorial drafts.
 - Solver: 12 situations; 8 of 10 listed crisis numbers checked 14 Nov 2026; professional review outstanding.
 - Games: ten named practice-only games; no rating, rank, leaderboard, ranked mode, or cheating claim.
-- Tools: calculator; Planner with Tasks, Budget and Notes Studio; student/teacher views change layout only.
+- Tools: calculator; Planner with Tasks, Budget and Notes Studio; Firebase sign-in and cloud study-group views.
 - Study rooms and one-to-one video are prepared but not tried with two real accounts; no recording, moderation or group support.
 - Four companions: Moss, Pip, Lumen, Juniper — scripted drawings, not live helpers or crisis support.
 - 17 main pages, 10 game pages, 12 colour themes, 16 subject looks; earlier sweep evidence is baseline only.

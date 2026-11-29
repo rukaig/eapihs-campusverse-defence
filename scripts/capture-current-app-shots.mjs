@@ -34,9 +34,7 @@ const targets = [
   ["assistant", "assistant.html?demo=1"],
   ["references", "references.html?demo=1"],
   ["profile", "profile.html?demo=1"],
-  ["install", "install.html?demo=1"],
-  ["admin-portal", "admin-portal.html"],
-  ["records-lab", "records-lab.html?code=LAB-2026-DEMO"]
+  ["install", "install.html?demo=1"]
 ];
 
 const browser = await chromium.launch({

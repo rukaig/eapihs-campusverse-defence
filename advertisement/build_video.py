@@ -7,7 +7,7 @@ Run with the prepared gTTS environment:
 The script creates narration clips with gTTS, measures them with ffprobe,
 renders one formal parchment card per screenshot with ffmpeg, and concatenates
 the result into a single MP4. All claims stay inside the project's evidence
-boundaries: sample forms, no approval, no production security, no outcomes.
+boundaries: Firebase-backed prototype functions, signed school evaluation, no deployment approval, no outcomes.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ FONT_SERIF_ITALIC = "/usr/share/fonts/noto/NotoSerif-Italic.ttf"
 FONT_SERIF_REGULAR = "/usr/share/fonts/noto/NotoSerif-Regular.ttf"
 
 # (image, eyebrow, title, subtitle, narration)
-# The 30 screenshots follow the presentation's app-tour order, then the arcade.
+# The 28 screenshots follow the presentation's app-tour order, then the arcade.
 SCENES = [
     (None, "EAPIHS · NOVEMBER 2026", "EAPIHS\nCAMPUSVERSE", "An Integrated Campus Website and Learning Portal\nLearn Something New Every Day",
      "EAPIHS CampusVerse. An integrated campus website and learning portal. Learn Something New Every Day."),
@@ -72,10 +72,6 @@ SCENES = [
      "The profile is an owner-only view of local identity and progress, with no public player pages."),
     ("install-1280.png", "17 · RETURN VISITS", "INSTALL GUIDE", "Return visits without a paid platform",
      "The Install Guide explains how to add CampusVerse to a phone or computer and what works after first load."),
-    ("admin-portal-1280.png", "18 · DEMO ENTRANCE", "DEMO ADMIN\nPORTAL", "Clearly labelled school-process entrance",
-     "The Demo Admin Portal is the sole route to the Records Lab, with ready tools and clearly unready cards."),
-    ("records-lab-1280.png", "19 · SAMPLE FORMS", "RECORDS LAB", "Sample SF1–SF10 forms repository",
-     "The Records Lab demonstrates a forms catalogue, yearly checklist, simulated handoff, export view and sample summary."),
     ("chess-1280.png", "G1 · PRACTICE", "CAMPUS CHESS", "Rules-first practice · no rating",
      "Campus Chess uses a tested local engine with five practice levels and no rating."),
     ("canteen-crew-1280.png", "G2 · PRACTICE", "CANTEEN CREW", "Two-role cooperative play",
@@ -98,8 +94,8 @@ SCENES = [
      "CSS Atelier uses a fixed task bank, and only bank declarations reach the live preview."),
     ("cortex-run-1280.png", "G11 · PRACTICE", "CORTEX RUN", "Timed recall practice",
      "Cortex Run closes the arcade with timed recall practice under the same no-ranking rule."),
-    (None, "EAPIHS · NOVEMBER 2026", "EVIDENCE,\nNOT CLAIMS", "Portal · workspace · sample forms\nQuestions are welcome",
-     "CampusVerse presents evidence, not overclaims. Portal, workspace and sample forms, together in one honest demonstration."),
+    (None, "EAPIHS · NOVEMBER 2026", "EVIDENCE,\nNOT CLAIMS", "Portal · workspace · Firebase\nQuestions are welcome",
+     "CampusVerse presents evidence, not overclaims. Portal, workspace and Firebase-backed study groups, together in one honest prototype."),
 ]
 
 

@@ -124,10 +124,10 @@ export const content = {
       summary: [
         "Part I identifies Kyle Compoto, Johndy Jade Joel L. Blanco, Rihana Ogatis and Daniella Pauleen Bangero as the proponents, with Cherry Lyn D. Norcio as research adviser and Sir Yvan Marco A. Reyes as ICT Coordinator.",
         "It records the school authorities for the proposal path while leaving approval and signature lines blank, so no school endorsement is claimed.",
-        "It also records Sir Yvan's local recommendation for two users and a school forms repository, which the paper treats as design guidance rather than published evidence.",
+        "It records the signed WEB/APPLICATION DEVELOPMENT INNOVATION EVALUATION form dated 11/27, evaluated by Sir Yvan Marco A. Reyes.",
       ],
       cards: [
-        card("Local design guidance", "Sir Yvan Marco A. Reyes recommended two users and a school forms repository.", "Paper §III", "This is local design guidance, not published evidence and not a reviewer verdict."),
+        card("Signed school evaluation", "Sir Yvan Marco A. Reyes evaluated the innovation form dated 11/27.", "Paper §I", "School evaluation evidence, not DepEd approval or a formal audit."),
         card("Approval path", "Assistant Principal Mrs. Marivic C. Canillo; Principal IV Mrs. Gina Marie G. Pinza.", "Proposal letter", "Approval and signature lines remain blank placeholders in the paper.")
       ],
       scene: {
@@ -138,7 +138,7 @@ export const content = {
           { name: "Rihana Ogatis", role: "Researcher" },
           { name: "Daniella Pauleen Bangero", role: "Researcher" },
           { name: "Cherry Lyn D. Norcio", role: "Research Adviser" },
-          { name: "Sir Yvan Marco A. Reyes", role: "ICT Coordinator" },
+          { name: "Sir Yvan Marco A. Reyes", role: "ICT Coordinator and evaluator" },
           { name: "Mrs. Marivic C. Canillo", role: "Assistant Principal" },
           { name: "Mrs. Gina Marie G. Pinza", role: "Principal IV" }
         ],
@@ -146,7 +146,7 @@ export const content = {
       },
       notes: [
         "Read the desk from left to right: proponents, adviser, ICT Coordinator, approving authorities.",
-        "Use the full name Sir Yvan Marco A. Reyes when attributing the local recommendation.",
+        "Use the full name Sir Yvan Marco A. Reyes when naming the ICT Coordinator and evaluator.",
         "Do not present any signature or school approval as complete."
       ]
     },
@@ -156,11 +156,11 @@ export const content = {
       eyebrow: "Paper part two",
       title: "Project Summary",
       tagline: "One deliverable, two built components",
-      lead: "One deliverable contains the CampusVerse campus/student website prototype and the embedded EAP Portal, the school's LMS/portal front door; the website holds the learning workspace and the bounded school-process demonstration.",
+      lead: "One deliverable contains the CampusVerse campus/student website prototype and the embedded EAP Portal, the school's LMS/portal front door; the website holds the learning workspace and Firebase-backed study-group features.",
       summary: [
         "Part II summarises one deliverable with two built prototype components: the CampusVerse campus and student website, and the embedded EAP Portal presented as the school's LMS/portal front door.",
-        "The website carries the learning workspace and a bounded school-process demonstration, while the portal keeps school pages, contacts, directories and downloads in a bundled static copy.",
-        "The two intended evaluation labels are a student view and an admin-side school forms view; neither is a live account, and no EAPIHS-wide survey was completed.",
+        "The website carries the learning workspace, planning tools and Firebase-backed study groups, while the portal keeps school pages, contacts, directories and downloads in a bundled static copy.",
+        "Firebase is used for supported sign-in and cloud study groups in the configured prototype; no EAPIHS-wide survey was completed.",
       ],
       cards: [
         card("Why", "Students, families and visitors currently have to check several separate places.", "Paper §II", "The project proposes one dependable first place; no EAPIHS-wide survey has been completed."),
@@ -168,13 +168,13 @@ export const content = {
       ],
       scene: {
         id: "five-needs",
-        needs: ["Portal", "Learning", "Practice", "Planning", "Demonstration"],
+        needs: ["Portal", "Learning", "Practice", "Planning", "Collaboration"],
         hub: "CampusVerse",
         reactions: reactions("Five routes, one campus website.")
       },
       notes: [
-        "Use the two-component frame first: CampusVerse website and EAP Portal, then the workspace and demonstration areas.",
-        "The two roles are evaluation labels, not login accounts.",
+        "Use the two-component frame first: CampusVerse website and EAP Portal, then the workspace and Firebase-backed collaboration.",
+        "Firebase supports sign-in and cloud study groups in the configured prototype; no live deployment is claimed.",
         "Do not claim that the school has adopted the site."
       ]
     },
@@ -187,26 +187,26 @@ export const content = {
       lead: "The paper proposes the need from recent literature and local guidance, not from a survey measured at EAPIHS.",
       summary: [
         "Part III describes the need for one dependable school front door and explains why CampusVerse pairs the campus and student website with the embedded EAP Portal.",
-        "Gunawan and Piller describe thin school-web and parent-facing content, Grepon treats school forms as a staff records process, Johari balances communication value with workload, Lo supports teacher-informed resources, and Fithriyaningrum makes accessibility duties concrete.",
+        "Gunawan and Piller describe thin school-web and parent-facing content, Grepon supports organised school information systems, Johari balances communication value with workload, Lo supports teacher-informed resources, and Fithriyaningrum makes accessibility duties concrete.",
         "These sources justify the design direction; they do not prove school approval, better grades, stronger engagement or superior performance.",
       ],
       cards: [
-        card("What the paper proposes", "One campus/student website carries the learning workspace and a clearly labelled school-process demonstration.", "Paper §III", "The EAP Portal is a bundled static copy presented as the school's LMS/portal front door."),
+        card("What the paper proposes", "One campus/student website carries the learning workspace and Firebase-backed study groups.", "Paper §III", "The EAP Portal is a bundled static copy presented as the school's LMS/portal front door."),
         card("What the paper does not claim", "No school approval, measured learning gain or proven superiority follows from these sources.", "Paper · References", "None of the six numbered sources evaluated CampusVerse or EAPIHS.")
       ],
       scene: {
         id: "scattered-learning",
-        scattered: ["Notice", "Chat tip", "Search result", "Form", "Task list"],
+        scattered: ["Notice", "Chat tip", "Search result", "Task list", "Study room"],
         stamp: "PROPOSED",
         mergeLabel: "CampusVerse",
-        safetyLabel: "Sample-only",
-        safetyDetail: "The reviewed sources do not describe one student-facing site with all three layers",
+        safetyLabel: "Prototype boundaries",
+        safetyDetail: "The reviewed sources do not describe this built student-facing site",
         reactions: reactions("Proposed is not the same as proven.")
       },
       notes: [
         "Say “proposed problem” because no student survey or interview has been gathered here.",
         "Use research to justify the design, not to claim measured success.",
-        "Keep the school-process boundary clear before showing any forms screen."
+        "Keep the prototype boundary clear before showing Firebase features."
       ]
     },
     {
@@ -215,29 +215,29 @@ export const content = {
       eyebrow: "Paper part three · continued",
       title: "Background and Rationale",
       tagline: "How the response follows the need",
-      lead: "The proposed response joins school information, learning support and a bounded school-process demonstration without moving real records into the prototype.",
+      lead: "The proposed response joins school information, learning support and Firebase-backed collaboration without moving real learner records into the prototype.",
       summary: [
-        "Part III continues by explaining the response: one campus and student website carries the learning workspace and a clearly labelled school-process demonstration, with the EAP Portal bundled as the school's LMS/portal front door.",
-        "Sir Yvan Marco A. Reyes recommended two users and a school forms repository; the paper treats that recommendation as local design guidance, not as published evidence or a reviewer verdict.",
+        "Part III continues by explaining the response: one campus and student website carries the learning workspace and Firebase-backed study groups, with the EAP Portal bundled as the school's LMS/portal front door.",
+        "Sir Yvan Marco A. Reyes gave local design guidance and evaluated the signed school form; the paper treats the form as school evaluation evidence, not published evidence or a formal audit.",
         "The deliverable is positioned to compete in scope and presentation, but no comparison study was run and no superiority claim is made.",
       ],
       cards: [
-        card("Local guidance", "Two users and a school forms repository, attributed to Sir Yvan Marco A. Reyes.", "Paper §III", "This is design guidance, not a published study or a reviewer verdict."),
+        card("Signed evaluation", "Sir Yvan Marco A. Reyes evaluated the innovation form dated 11/27.", "Paper §III", "This is school evaluation evidence, not a published study or a formal audit."),
         card("Claim boundary", "The design answer is two built components in one website with visible status labels.", "Paper §VII", "Say “positioned to compete in scope and presentation,” never “proven better.”")
       ],
       scene: {
         id: "scattered-learning",
-        scattered: ["Notice", "Learning pages", "Forms", "Two users", "Response"],
+        scattered: ["Notice", "Learning pages", "Firebase", "Study groups", "Response"],
         stamp: "PROPOSED",
         mergeLabel: "One deliverable",
-        safetyLabel: "Real records excluded",
-        safetyDetail: "The two users are evaluation labels, not live accounts",
+        safetyLabel: "Prototype evidence",
+        safetyDetail: "The signed form covers basic privacy and security considerations",
         reactions: reactions("A design response, not a measured result.")
       },
       notes: [
         "Treat this as the second page of Part III, not as a separate research-gap section.",
         "Keep literature, local guidance and evidence distinct; never turn them into a first-or-best claim.",
-        "The centralized teacher view is sample-only: activities, deadlines and status."
+        "The signed form is school evaluation evidence, not a formal audit."
       ]
     },
     {
@@ -248,8 +248,8 @@ export const content = {
       tagline: "Seven specific objectives and visible deliverables",
       lead: "The general objective is an accessible one-deliverable build that keeps two built components and built, draft and unverified claims separate.",
       summary: [
-        "Part IV sets one general objective: an accessible, no-cent deliverable that joins the CampusVerse website, the bundled EAP Portal front door, learning resources, practice tools and a clearly labelled demonstration.",
-        "Seven specific objectives cover one front door, the preserved portal copy, cited reading, unranked practice and planning, a sample centralized view, a sample forms workflow and honest reporting.",
+        "Part IV sets one general objective: an accessible, no-cent deliverable that joins the CampusVerse website, the bundled EAP Portal front door, learning resources, practice tools and Firebase-backed collaboration.",
+        "Seven specific objectives cover one front door, the preserved portal copy, cited reading, unranked practice and planning, Firebase sign-in and cloud groups, documented privacy and security considerations, and honest reporting.",
         "The outputs are prototype artefacts and documented local checks; they are not evidence of school approval or learning improvement.",
       ],
       objectives: [
@@ -257,8 +257,8 @@ export const content = {
         { title: "2. Portal copy", line: "The EAPIHS prospectus style is preserved with placeholders marked." },
         { title: "3. Cited reading", line: "Explainers show sources and draft status, with room for teacher review." },
         { title: "4. Practice and tools", line: "Games, calculator, planner, budget and notes stay unranked." },
-        { title: "5. Teacher view", line: "Sample activities, deadlines and submission status in one place." },
-        { title: "6. Forms demo", line: "Checklist, handoff, export and summary use sample information only." },
+        { title: "5. Firebase", line: "Sign-in, profiles and cloud study groups in the configured prototype." },
+        { title: "6. Evaluation", line: "The signed school form covers basic privacy and security considerations." },
         { title: "7. Honest reporting", line: "Ready, draft and unverified parts are named plainly." }
       ],
       outputs: [
@@ -267,7 +267,7 @@ export const content = {
         "22 cited learning explainers in draft status",
         "11 practice games and 13 safety guides",
         "Planner, budget, notes and calculator",
-        "Sample forms catalogue and demo Admin Portal",
+        "Firebase sign-in, profiles and cloud study groups",
         "Paper, annotations and speaking scripts"
       ],
       cards: [
@@ -277,13 +277,13 @@ export const content = {
       scene: {
         id: "objectives-outputs",
         general: "General objective",
-        generalText: "An accessible, no-cent deliverable that joins the CampusVerse website, the EAP Portal front door, learning resources, tools and a clearly labelled demonstration.",
+        generalText: "An accessible, no-cent deliverable that joins the CampusVerse website, the EAP Portal front door, learning resources, tools and Firebase-backed collaboration.",
         shelfLabel: "Expected outputs",
         reactions: reactions("Seven objectives, all visible.")
       },
       notes: [
         "Do not read all seven objectives aloud; point to the pattern and name the two that matter most.",
-        "The teacher view is a sample design direction, not a live staff workspace.",
+        "Firebase functions are implemented in the configured prototype; rules and deployment still need testing.",
         "Use the exact output counts from the current app source."
       ]
     },
@@ -302,14 +302,14 @@ export const content = {
       timeline: [
         { weeks: "Weeks 1–4", title: "Problem, plan and portal structure", state: "done", group: "pre" },
         { weeks: "Weeks 5–8", title: "Learning pages, games and tools", state: "done", group: "build" },
-        { weeks: "Weeks 9–10", title: "Sample forms demonstration", state: "done", group: "build" },
+        { weeks: "Weeks 9–10", title: "Firebase sign-in and study groups", state: "done", group: "build" },
         { weeks: "Weeks 11–12", title: "Paper, checks and speaking scripts", state: "done", group: "build" },
         { weeks: "After approval", title: "School review and user feedback", state: "pending", group: "build" }
       ],
       risks: [
         { risk: "Portal copy mistaken for official", solution: "Label as bundled prototype." },
         { risk: "Article treated as verified", solution: "Keep draft labels and sources visible." },
-        { risk: "Demo mistaken for records system", solution: "Sample data only." },
+        { risk: "Firebase mistaken for deployment approval", solution: "Prototype label and evidence boundary." },
         { risk: "Feedback not yet collected", solution: "Plan survey after approval." }
       ],
       cards: [
@@ -329,9 +329,9 @@ export const content = {
         reactions: reactions("Build the layers. Label the limits.")
       },
       notes: [
-        "Describe the two components in deck order: the website workspace, the school-process demonstration, and the EAP Portal pages that close the tour.",
+        "Describe the two components in deck order: the website workspace, the EAP Portal pages, then the games.",
         "Use the twelve-week rail to show completed build work and pending approval.",
-        "Do not imply a parent dashboard, live teacher account or official records system."
+        "Do not imply official school deployment or verified Firebase rules."
       ]
     },
     {
@@ -340,29 +340,29 @@ export const content = {
       eyebrow: "Paper part five · pre-implementation",
       title: "Pre-Implementation Stage",
       tagline: "Problem, local guidance and plan",
-      lead: "Weeks 1–4 identify the need, record local guidance and set the structure for the two built components.",
+      lead: "Weeks 1–4 identify the need, plan the two built components and prepare the cost position.",
       summary: [
-        "Part V begins with pre-implementation work: defining the problem, recording Sir Yvan's two-user and forms-repository guidance, and planning the campus website and EAP Portal structure.",
-        "The intended users are students for the portal, reading, practice and planning tools, and an admin-side forms view for the sample school-process demonstration; families, visitors and teachers benefit as readers.",
-        "These are evaluation labels, not live accounts; no parent dashboard, live teacher workspace or official records system was built.",
+        "Part V begins with pre-implementation work: defining the problem, planning the campus website and EAP Portal structure, and preparing cost notes.",
+        "The intended readers are students, families, visitors and teachers; Firebase supports study-group collaboration in the configured prototype.",
+        "These are prototype functions, not school-wide accounts; no parent dashboard, live teacher workspace or official records system was built.",
       ],
       cards: [
-        card("Student path", "Read, practise, plan, check sources and install the site.", "Paper §V", "School-form tools stay off the landing page and dashboard."),
-        card("Forms-demo path", "Open the labelled demonstration entrance to see sample forms work.", "Paper §V", "The demo code and sample data grant no permission over real records.")
+        card("Student path", "Read, practise, plan, check sources and install the site.", "Paper §V", "The EAP Portal remains a bundled prototype front door."),
+        card("Firebase path", "Use supported sign-in and cloud study groups in the configured prototype.", "Paper §V", "Rules, indexes and deployment still need testing.")
       ],
       scene: {
         id: "team-desk",
         desk: [
           { name: "Problem", role: "Defined from sources" },
-          { name: "Local guidance", role: "Two users and forms repository" },
+          { name: "Signed evaluation", role: "Basic privacy and security criteria" },
           { name: "Structure", role: "Website and portal plan" },
-          { name: "User labels", role: "Student and admin-side view" }
+          { name: "Collaboration", role: "Firebase-backed study groups" }
         ],
         reactions: reactions("Plan first, then label the limits.")
       },
       notes: [
-        "Use “evaluation label” exactly; do not say “two logged-in accounts.”",
-        "The forms repository is a sample SF1–SF10 catalogue, not an official DepEd store.",
+        "Use “configured prototype” rather than “deployed system.”",
+        "The signed form is school evaluation evidence, not a formal audit.",
         "Families benefit as readers; no parent-only area was built."
       ]
     },
@@ -375,21 +375,21 @@ export const content = {
       lead: "The largest risks are mistaken identity and mistaken authority: a prototype can look official before it is reviewed.",
       summary: [
         "Part V names mistaken identity and mistaken authority as the largest risks because a prototype can look official before it has been reviewed.",
-        "The EAP Portal is labelled as a bundled copy, faculty details stay placeholders, learning pages keep draft labels and sources, and the forms area uses sample information only.",
-        "Practice tools carry local practice results with no ranking, and unready admin cards state plainly that accounts, official storage and learner records are not implemented.",
+        "The EAP Portal is labelled as a bundled copy, faculty details stay placeholders, learning pages keep draft labels and sources, and Firebase use is labelled as prototype-level implementation.",
+        "Practice tools carry local practice results with no ranking, and the signed form records basic privacy and security considerations.",
       ],
       risks: [
         { risk: "EAP Portal mistaken for live CMS/LMS", solution: "Bundled-prototype label." },
         { risk: "Faculty details treated as real", solution: "Placeholders until consent." },
         { risk: "Articles treated as verified", solution: "Draft status and sources." },
-        { risk: "Forms demo treated as official", solution: "Sample data and demo code." },
-        { risk: "Teacher view treated as live", solution: "Sample tasks and status only." },
+        { risk: "Firebase mistaken for approval", solution: "Prototype label; form is not an audit." },
+        { risk: "Role labels mistaken for accounts", solution: "Prototype roles only." },
         { risk: "Safety advice treated as complete", solution: "Urgent help first, official services." },
         { risk: "Games treated as rankings", solution: "No ranks, ratings or leaderboards." },
         { risk: "Too many features delay work", solution: "Core layers first; gaps stated." }
       ],
       cards: [
-        card("Highest-risk boundary", "The forms area uses sample information and no real learner records.", "Paper §V", "No names, LRNs, grades, attendance or scanned forms are accepted."),
+        card("Evaluation boundary", "The signed form records basic privacy and security considerations.", "Paper §V", "It does not certify an absolute security claim or deployment approval."),
         card("Safety boundary", "Emergency guidance comes before ordinary troubleshooting.", "Paper §III", "The solver is keyword-based and limited; it is not a crisis monitor.")
       ],
       scene: {
@@ -406,8 +406,8 @@ export const content = {
       },
       notes: [
         "Lead with mistaken authority, not with technical bugs.",
-        "Do not claim production security; the demo is local and sample-only.",
-        "Mention that unready cards in the Admin Portal say accounts, storage and records are not implemented."
+        "Do not claim absolute security; name the signed form’s basic privacy and security scope.",
+        "Mention that Firebase rules, indexes and deployment testing remain outside recorded evidence."
       ]
     },
     {
@@ -416,10 +416,10 @@ export const content = {
       eyebrow: "Paper part five · implementation and post-implementation",
       title: "Implementation and Post-Implementation",
       tagline: "Twelve-week build, review still pending",
-      lead: "Weeks 5–12 build the two components, the sample forms demonstration and the documentation; post-implementation review awaits approval.",
+      lead: "Weeks 5–12 build the two components, connect Firebase and prepare the documentation; post-implementation review awaits approval.",
       summary: [
         "Part V continues with implementation: weeks 5–8 build the portal, learning pages, games, planner, notes and safety guidance.",
-        "Weeks 9–12 add the labelled sample forms demonstration, revision and documentation; the deliverable is prepared, not school approved.",
+        "Weeks 9–12 connect Firebase, revise the work and prepare documentation; the deliverable is prepared, not school approved.",
         "Post-implementation review, official content confirmation and voluntary user feedback remain planned after approval.",
       ],
       timeline: [
@@ -429,7 +429,7 @@ export const content = {
         { weeks: "Weeks 5–6", title: "Portal and learning pages", state: "done", group: "build" },
         { weeks: "Week 7", title: "Cited materials and safety guidance", state: "done", group: "build" },
         { weeks: "Week 8", title: "Games, planner, budget, notes", state: "done", group: "build" },
-        { weeks: "Week 9", title: "Sample forms demonstration", state: "done", group: "build" },
+        { weeks: "Week 9", title: "Firebase sign-in and study groups", state: "done", group: "build" },
         { weeks: "Weeks 10–12", title: "Review and documentation", state: "done", group: "build" },
         { weeks: "After approval", title: "Student and teacher feedback", state: "pending", group: "build" }
       ],
@@ -492,26 +492,26 @@ export const content = {
       lead: "The evaluation plan asks whether the site is clear, useful, reachable and honest about limits; recorded checks describe the prototype only.",
       summary: [
         "Part VII asks whether the site is clear, useful, reachable and honest about its limits.",
-        "Local checks record app condition only: 341 tests, 336 published files, 22 root pages and 11 game pages, across function, usability, access, reliability, information quality and feedback.",
-        "No completed student survey, named reviewer signature or learning-outcome study exists, so the prototype is positioned to compete in scope and presentation rather than proven better.",
+        "Local checks record app condition only: 324 tests, 325 published files, 20 root pages and 11 game pages, across function, usability, access, reliability, information quality and feedback.",
+        "A signed school evaluation form exists, but no completed student survey or learning-outcome study exists, so the prototype is positioned to compete in scope and presentation rather than proven better.",
       ],
       criteria: [
         { station: "Functionality", status: "Local checks" },
         { station: "Usability", status: "Trial planned" },
         { station: "Accessibility and responsiveness", status: "Baseline checks" },
         { station: "Reliability", status: "Local prototype" },
-        { station: "Information quality", status: "Named review pending" },
+        { station: "Information quality", status: "Signed school evaluation" },
         { station: "Student feedback", status: "After approval" }
       ],
       stillToProve: [
         "Student survey and interview",
         "Named content reviewer",
         "School approval of official content",
-        "Live staff permissions and real records",
-        "Production security and classroom outcomes"
+        "Firebase rules and deployment testing",
+        "Formal audit and classroom outcomes"
       ],
       cards: [
-        card("What checks mean", "They describe app condition in this workspace.", "Paper §VII", "They do not prove learning, acceptance, safety certification or deployment readiness."),
+        card("What checks mean", "They describe app condition in this workspace.", "Paper §VII", "They do not prove learning, acceptance, a formal audit or deployment approval."),
         card("What comes next", "Ask about clarity, usefulness and navigation after approval.", "Paper §VII", "Negative findings must be reported honestly; no success standard has been measured.")
       ],
       scene: {
@@ -523,7 +523,7 @@ export const content = {
       },
       notes: [
         "Separate the app check counts from any human evaluation every time they are mentioned.",
-        "Never say the app is proven secure, approved or better.",
+        "Never turn the signed form’s basic privacy and security criteria into a formal audit claim.",
         "The planned survey asks about clarity, usefulness and navigation only."
       ]
     },
@@ -537,7 +537,7 @@ export const content = {
       summary: [
         "Part VIII makes sustainability depend on school ownership, accurate content, careful review and updates each term rather than a one-time launch.",
         "After approval, the group would share the website, gather short feedback with teacher and ICT guidance, and follow a confirm–update–review–publish–record cycle.",
-        "The EAP Portal copy, faculty details and forms content remain sample-only until the school confirms official information and named reviewers complete a review.",
+        "The EAP Portal copy and faculty details remain placeholders until the school confirms official information; Firebase labels stay prototype-level.",
       ],
       handover: [
         "School ownership",
@@ -548,7 +548,7 @@ export const content = {
       ],
       cards: [
         card("EAP Portal copy", "Official changes must be copied and published deliberately.", "Paper §VIII", "Faculty names, positions, departments and photos stay placeholders until confirmed with consent."),
-        card("Demonstration", "Teacher view and forms remain sample-only.", "Paper §VIII", "A real data policy, named review and school approval would be required first.")
+        card("Firebase-backed groups", "Shown as configured prototype functions.", "Paper §VIII", "Rules, indexes and deployment testing remain outside recorded evidence.")
       ],
       scene: {
         id: "handover-library",
@@ -562,7 +562,7 @@ export const content = {
       },
       notes: [
         "End on ownership and repeatable review, not a promise of future grades.",
-        "Say plainly that no testing has happened yet; feedback is planned after approval.",
+        "Say plainly that learner feedback has not happened yet; feedback is planned after approval.",
         "Ask for review and approval rather than assuming implementation has begun."
       ]
     },
@@ -574,7 +574,7 @@ export const content = {
       tagline: "Six verified 2020–2026 sources",
       lead: "The paper cites six recent sources to justify the design direction and names the limits of what they support.",
       points: [
-        "Grepon et al. for school forms as a staff records process",
+        "Grepon et al. for organised school information systems",
         "Gunawan and Piller for thin school-web and parent-facing content",
         "Johari for communication value and workload",
         "Lo for teacher-informed learning resources",
@@ -594,7 +594,7 @@ export const content = {
       },
       notes: [
         "Use the exact six-source bibliography from the paper.",
-        "Name the fit: Grepon for records; Gunawan and Piller for school-web content; Johari for communication; Lo for resources; Fithriyaningrum for accessibility.",
+        "Name the fit: Grepon for school information systems; Gunawan and Piller for school-web content; Johari for communication; Lo for resources; Fithriyaningrum for accessibility.",
         "Do not say any source proves approval, security, learning gains or superiority."
       ]
     },
@@ -609,11 +609,11 @@ export const content = {
         "Appendix A holds the nine-step bundled demonstration flow",
         "Appendix B holds the reviewer and key-points pack",
         "Curriculum vitae entries remain to be supplied by the proponents",
-        "No appendix adds school approval, signatures or evaluation results"
+        "No appendix adds deployment approval, signatures or a formal audit"
       ],
       cards: [
         card("Demonstration flow", "The walkthrough ends at bundled accessibility-statement.html.", "Appendix A", "This is a local prototype path, not an official school policy or deployment."),
-        card("Reviewer pack", "Speaker scripts, reviewer split and boundary notes stay separate from the deck.", "Appendix B", "No named reviewer verdict or evaluator score is included.")
+        card("Reviewer pack", "Signed school evaluation and speaker scripts stay separate from the deck.", "Appendix B", "No evaluator score or formal audit is included.")
       ],
       scene: {
         id: "thank-you",
@@ -624,16 +624,16 @@ export const content = {
       notes: [
         "Use this slide only if the panel asks about appendices or supporting records.",
         "Keep the CV section as a placeholder until each proponent supplies a real entry.",
-        "Do not present the reviewer pack as a completed evaluation."
+        "Do not present the signed form as a formal audit."
       ]
     },
 
-    // IX — current app tour. The embedded EAP Portal closes the workspace walkthrough after Records Lab.
+    // IX — current app tour. The embedded EAP Portal closes the workspace walkthrough before the games.
     {
       id: "tour-today", chapter: "IX", numeral: "01", eyebrow: "App tour · dashboard", title: "Today",
       tagline: "The daily starting dashboard", lead: "Today gathers navigation, the Philippine-time clock, greeting, daily entry points and shortcuts into one calm dashboard.",
       points: ["PHT clock and greeting", "Direct routes to library, tools and portal", "Install and More menu are reachable here"],
-      cards: [card("Local-first", "Reading and planning work without a network call.", "Paper §V", "Shared rooms and demo admin views are separate, labelled areas.")],
+      cards: [card("Local-first", "Reading and planning work without a network call.", "Paper §V", "Shared rooms use Firebase when configured; local work stays in this browser.")],
       scene: appScene("today", "home", "desk", "desktop", "Current Today dashboard")
     },
     {
@@ -731,7 +731,7 @@ export const content = {
       id: "tour-profile", chapter: "IX", numeral: "15", eyebrow: "App tour · profile", title: "Private Profile",
       tagline: "Owner-only profile view", lead: "The profile page shows the student's local or signed-in identity and progress without public player pages.",
       points: ["Avatar upload is the only Storage path", "Demo profile is local-only", "No public reports or rankings"],
-      cards: [card("Live-status boundary", "Firebase rules still need deployment and testing.", "AGENTS.md", "Do not claim production security or verified two-client behaviour.")],
+      cards: [card("Live-status boundary", "Firebase rules still need deployment and testing.", "AGENTS.md", "Do not claim verified two-client behaviour or a formal audit.")],
       scene: appScene("profile", "profile", "desk", "phone", "Current private profile page")
     },
     {
@@ -742,50 +742,35 @@ export const content = {
       scene: appScene("install", "install", "kiosk", "desktop", "Current Install Guide")
     },
     {
-      id: "tour-admin", chapter: "IX", numeral: "17", eyebrow: "App tour · demo admin", title: "Demo Admin Portal",
-      tagline: "A clearly labelled school-process entrance", lead: "The Admin Portal is the sole route to the demo Records Lab, with four ready tools and three unready cards that state what is not implemented.",
-      points: ["Reached from the shared More menu", "Opens the forms catalogue and checklist", "No live staff account or permission"],
-      cards: [card("Unready cards", "Accounts, official cloud storage and learner records are not implemented.", "Prototype", "The code is public and accepts only dummy demo codes.")],
-      scene: appScene("admin-portal", "admin-portal", "desk", "desktop", "Current Demo Admin Portal")
-    },
-    {
-      id: "tour-records", chapter: "IX", numeral: "18", eyebrow: "App tour · school forms", title: "Records Lab and Forms",
-      tagline: "Sample SF1–SF10 repository", lead: "The Records Lab demonstrates a forms catalogue, yearly checklist, simulated handoff, export view and sample admin summary.",
-      points: ["Demo code LAB-2026-DEMO", "Sample SF1–SF10 catalogue", "No names, LRNs, grades or scanned forms accepted"],
-      cards: [card("Repository boundary", "A sample catalogue, not an official DepEd store.", "Paper §V", "No real learner records, staff permissions, approval or production security is claimed.")],
-      scene: appScene("records-lab", "records-lab", "shelf", "desktop", "Current Records Lab with sample forms")
-    },
-
-    {
-      id: "tour-portal", chapter: "IX", numeral: "19", eyebrow: "App tour · EAP Portal front door", title: "EAP Portal",
+      id: "tour-portal", chapter: "IX", numeral: "17", eyebrow: "App tour · EAP Portal front door", title: "EAP Portal",
       tagline: "The bundled LMS/portal front door", lead: "The EAP Portal opens inside CampusVerse as a preserved campus site with prospectus-style pages, school directories, contacts and downloads, all in a bundled 59-page static copy.",
       points: ["Component 2: bundled copy inside CampusVerse", "Presented as the school's LMS/portal front door", "Opened from Today and the More menu; details remain placeholders"],
       cards: [card("Boundary", "A bundled static copy, not the official live CMS, a deployed LMS or an approved publication.", "Paper §V", "Official content must be confirmed and published deliberately.")],
       scene: appScene("portal", "portal", "desk", "desktop", "Current EAP Portal landing page (LMS/portal front door)")
     },
     {
-      id: "tour-portal-admissions", chapter: "IX", numeral: "20", eyebrow: "App tour · EAP Portal admissions", title: "Portal Admissions",
+      id: "tour-portal-admissions", chapter: "IX", numeral: "18", eyebrow: "App tour · EAP Portal admissions", title: "Portal Admissions",
       tagline: "Enrolment steps with placeholders", lead: "The bundled admissions page explains the order of enrolment steps, requirements, dates and links to forms, while keeping official school details as bracketed placeholders.",
       points: ["Four published enrolment steps", "Requirements and dates remain placeholders", "Links to Forms and Downloads and the FAQ"],
       cards: [card("Portal content", "This is a bundled static copy of the school prospectus page, not a live application or approved admissions notice.", "Paper §V", "No phone number, email, office hour or school date is invented.")],
       scene: appScene("portal-admissions", "portal-admissions", "desk", "desktop", "Current bundled EAP Portal admissions page")
     },
     {
-      id: "tour-portal-learning", chapter: "IX", numeral: "21", eyebrow: "App tour · EAP Portal learning", title: "Portal Academics",
+      id: "tour-portal-learning", chapter: "IX", numeral: "19", eyebrow: "App tour · EAP Portal learning", title: "Portal Academics",
       tagline: "School learning information pages", lead: "The academics page shows how the portal presents school learning information, while learner links and the directory keep families and visitors oriented without creating accounts.",
       points: ["Academics and learner-link pages are bundled", "Directory groups sample subject departments", "No login, analytics or live school database is attached"],
       cards: [card("Prototype front door", "These pages show the school information layer, not a deployed learning-management system.", "Paper §V", "Faculty names, positions and photographs remain placeholders until confirmed with consent.")],
       scene: appScene("portal-academics", "portal-academics", "shelf", "desktop", "Current bundled EAP Portal academics page")
     },
     {
-      id: "tour-portal-directory", chapter: "IX", numeral: "22", eyebrow: "App tour · EAP Portal directory", title: "Portal Directory",
+      id: "tour-portal-directory", chapter: "IX", numeral: "20", eyebrow: "App tour · EAP Portal directory", title: "Portal Directory",
       tagline: "Contacts and downloads in one place", lead: "The directory and downloads pages bring sample departments, contact routes and downloadable school material into the same bundled portal structure.",
       points: ["Departments shown as sample groups", "Contact fields stay bracketed placeholders", "Downloads are local bundled files"],
       cards: [card("Confirm before publication", "The school must confirm official contacts, departments and documents before these pages are published.", "Paper §V", "No real staff directory, official document set or permission is claimed.")],
       scene: appScene("portal-directory", "portal-directory", "shelf", "desktop", "Current bundled EAP Portal directory page")
     },
     {
-      id: "tour-portal-accessibility", chapter: "IX", numeral: "23", eyebrow: "App tour · final EAP Portal section", title: "Portal Accessibility",
+      id: "tour-portal-accessibility", chapter: "IX", numeral: "21", eyebrow: "App tour · final EAP Portal section", title: "Portal Accessibility",
       tagline: "The final bundled page", lead: "The accessibility statement closes the portal tour with the site's aims, keyboard controls, text-size and contrast controls, and a feedback route.",
       points: ["Aims for WCAG 2.1 AA are stated", "Keyboard and display controls are described", "Known limits and contact fields remain school placeholders"],
       cards: [card("Final return", "The walkthrough ends at the bundled accessibility-statement.html page, not an official policy approval.", "Paper §V", "No completed WCAG audit or school accessibility approval is claimed.")],
@@ -873,7 +858,7 @@ export const content = {
       id: "final-thanks", chapter: "XII", numeral: "", eyebrow: "Closing", title: "Thank You",
       tagline: "Questions are welcome", lead: "Show the two components, name the evidence, invite questions, and keep every answer inside the paper.",
       points: ["Two built components", "Portal pages shown before the games", "No-cent implementation", "Evidence, not claims"],
-      cards: [card("Final line", "CampusVerse is prepared, sample-only and positioned to compete in scope and presentation.", "Paper §VII", "Approval, review and real classroom use remain future work.")],
+      cards: [card("Final line", "CampusVerse is prepared as a prototype and positioned to compete in scope and presentation.", "Paper §VII", "Approval, review and real classroom use remain future work.")],
       scene: { id: "thank-you", mark: "CampusVerse", line: "Evidence, not claims", reactions: reactions("Questions are welcome.") }
     }
   ],
@@ -881,23 +866,23 @@ export const content = {
   qaMap: [
     { question: "Did you test with students?", answer: "Not yet. The paper reports prototype checks only. A short survey or interview is planned after approval.", evidence: "Paper §VII–VIII", status: "Planned" },
     { question: "Is CampusVerse or the EAP Portal approved?", answer: "No. The paper is prepared for defence; the approval and signature lines remain blank, and the EAP Portal is a bundled copy, not the official live school CMS.", evidence: "Proposal letter, §I and §V", status: "Not approved" },
-    { question: "Is it production secure?", answer: "No. Demo mode is local-only; the forms area uses sample data, no live staff permissions and no real learner records.", evidence: "AGENTS.md and Paper §V", status: "Sample-only" },
-    { question: "What did Sir Yvan recommend?", answer: "Two users — students and an admin-side school forms view — plus a school forms repository. We treat this as local design guidance, not published evidence.", evidence: "Paper §III", status: "Local guidance" },
+    { question: "What does the signed evaluation say about security?", answer: "The signed school evaluation form includes basic privacy and security considerations. Firebase supports sign-in and cloud study groups in the configured prototype. This is school evaluation evidence, not a formal audit, DepEd approval or live-deployment approval.", evidence: "Signed form and Paper §VII", status: "School evaluation" },
+    { question: "What did Sir Yvan contribute?", answer: "He gave local design guidance and evaluated the signed WEB/APPLICATION DEVELOPMENT INNOVATION EVALUATION form dated 11/27.", evidence: "Signed form and Paper §I", status: "School evaluation" },
     { question: "How much did it cost?", answer: "We don't spend even a cent for implementing this project, and all the work is done. No fund source is claimed and no amount is invented. If a public domain name is needed for the EAP Portal later, buy it only after a real quotation and school approval.", evidence: "Paper §VI", status: "No-cent build" },
     { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority.", evidence: "Paper · References", status: "Six sources" },
-    { question: "Does it handle real student records?", answer: "No. The Records Lab uses sample information and a demo code. No names, LRNs, grades, attendance or scanned forms are accepted.", evidence: "Paper §V", status: "Sample-only" },
-    { question: "Is the teacher view live?", answer: "No. It is a sample-only design direction for activities, deadlines and status. There are no live teacher accounts or real submissions.", evidence: "Paper §IV", status: "Sample-only" },
+    { question: "Does it handle real student records?", answer: "No. The prototype keeps placeholder school details and does not accept real learner records.", evidence: "Paper §V", status: "Prototype boundary" },
+    { question: "Is Firebase fully deployed and tested here?", answer: "Firebase is configured and used in the prototype. The deck does not claim rules, indexes, emulator tests or signed-in multi-client behaviour were verified.", evidence: "AGENTS.md and Paper §VII", status: "Configured prototype" },
     { question: "Is it better than another app?", answer: "We do not claim that. CampusVerse is positioned to compete in scope and presentation; no comparison study was run.", evidence: "Paper §VII", status: "Not measured" }
   ],
 
   unverified: [
     "School approval, official EAP Portal content and confirmation of faculty details and photographs.",
-    "Student survey, interview and named reviewer signature.",
-    "Live staff accounts, official cloud storage, real learner records and production security.",
+    "Student survey, interview and learner feedback.",
+    "Live-deployment approval, formal security audit and real learner records.",
     "Firebase rules, indexes, Storage and two-client behaviour under real accounts.",
     "Production authentication, physical-device, Safari/Firefox/Edge and screen-reader checks.",
     "Measured learning improvement, engagement gain or superiority over another tool.",
-    "DepEd or school endorsement of the SF1–SF10 catalogue and the forms demonstration.",
+    "Formal rule deployment and signed-in multi-client verification.",
     "Any future hosting, domain or printing cost, including a public domain name for the EAP Portal, until a real quotation and school approval exist."
   ]
 };

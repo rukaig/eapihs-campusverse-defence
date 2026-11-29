@@ -166,17 +166,5 @@
     "route": "install.html?demo=1",
     "title": "Install CampusVerse · CampusVerse",
     "errors": []
-  },
-  {
-    "name": "admin-portal",
-    "route": "admin-portal.html",
-    "title": "Demo Admin Portal · CampusVerse",
-    "errors": []
-  },
-  {
-    "name": "records-lab",
-    "route": "records-lab.html?code=LAB-2026-DEMO",
-    "title": "School Forms Records Lab · CampusVerse",
-    "errors": []
   }
 ]

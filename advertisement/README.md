@@ -24,7 +24,7 @@ Intermediate narration clips, text files, and per-scene videos are written under
 
 ## Evidence boundaries
 
-The script says only what the project can support: current app screens, sample forms,
-local progress, no rankings, and no implementation spending. It does not claim school
-or DepEd approval, live staff accounts, production security, measured learning gains,
-or verified superiority over other systems.
+The script says only what the project can support: current app screens, Firebase-backed
+prototype functions, local progress, no rankings, the signed school evaluation form,
+and no implementation spending. It does not claim school or DepEd deployment approval,
+a formal security audit, measured learning gains, or verified superiority over other systems.

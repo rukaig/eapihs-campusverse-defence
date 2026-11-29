@@ -113,84 +113,72 @@ All app visuals are current screenshots from `public/app-shots-current/`.
 
 ## 18
 
-**On screen:** 18 · DEMO ENTRANCE — DEMO ADMIN / PORTAL — Clearly labelled school-process entrance
-
-**Voice:** The Demo Admin Portal is the sole route to the Records Lab, with ready tools and clearly unready cards.
-
-## 19
-
-**On screen:** 19 · SAMPLE FORMS — RECORDS LAB — Sample SF1–SF10 forms repository
-
-**Voice:** The Records Lab demonstrates a forms catalogue, yearly checklist, simulated handoff, export view and sample summary.
-
-## 20
-
 **On screen:** G1 · PRACTICE — CAMPUS CHESS — Rules-first practice · no rating
 
 **Voice:** Campus Chess uses a tested local engine with five practice levels and no rating.
 
-## 21
+## 19
 
 **On screen:** G2 · PRACTICE — CANTEEN CREW — Two-role cooperative play
 
 **Voice:** Canteen Crew pairs a twelve-level local core with a shared two-role room board for chef and runner moves.
 
-## 22
+## 18
 
 **On screen:** G3 · PRACTICE — WORD FORGE — Language practice
 
 **Voice:** Word Forge brings language practice into a distinct room-score layout.
 
-## 23
+## 19
 
 **On screen:** G4 · PRACTICE — EQUATION FORGE — Number-pattern practice
 
 **Voice:** Equation Forge gives students number-pattern practice under the same local progress rules.
 
-## 24
+## 18
 
 **On screen:** G5 · PRACTICE — THE MISSING / MARGIN — Reading clues with evidence
 
 **Voice:** The Missing Margin turns close reading and clue checking into a practice mystery.
 
-## 25
+## 19
 
 **On screen:** G6 · PRACTICE — PATTERN PURSUIT — Notice and extend
 
 **Voice:** Pattern Pursuit asks students to notice and extend patterns in a fast, keyboard-aware interface.
 
-## 26
+## 18
 
 **On screen:** G7 · PRACTICE — STUDY SHELF — Recall practice · no public comparison
 
 **Voice:** Study Shelf gives memory practice with a shelf-style board and no public comparison.
 
-## 27
+## 19
 
 **On screen:** G8 · PRACTICE — SIGNAL GARDEN — Attention practice without ranking
 
 **Voice:** Signal Garden uses a calm visual field for attention practice without ranking students.
 
-## 28
+## 18
 
 **On screen:** G9 · PRACTICE — CIPHER DESK — Code and clue practice
 
 **Voice:** Cipher Desk turns symbol and clue work into short practice rounds.
 
-## 29
+## 19
 
 **On screen:** G10 · PRACTICE — CSS ATELIER — Safe, fixed-task practice
 
 **Voice:** CSS Atelier uses a fixed task bank, and only bank declarations reach the live preview.
 
-## 30
+## 18
 
 **On screen:** G11 · PRACTICE — CORTEX RUN — Timed recall practice
 
 **Voice:** Cortex Run closes the arcade with timed recall practice under the same no-ranking rule.
 
-## 31
+## 19
 
-**On screen:** EAPIHS · NOVEMBER 2026 — EVIDENCE, / NOT CLAIMS — Portal · workspace · sample forms / Questions are welcome
+**On screen:** EAPIHS · NOVEMBER 2026 — EVIDENCE, / NOT CLAIMS — Portal · workspace · Firebase / Questions are welcome
 
-**Voice:** CampusVerse presents evidence, not overclaims. Portal, workspace and sample forms, together in one honest demonstration.
+**Voice:** CampusVerse presents evidence, not overclaims. Portal, workspace and Firebase-backed study groups, together in one honest prototype.

@@ -2,9 +2,9 @@ import { chromium } from "file:///home/rukayl/Documents/appli.eap-main%20(2)/app
 
 const base = process.env.DECK_BASE || "http://127.0.0.1:4175";
 const expected = {
-  sections: 50,
+  sections: 48,
   indexButtons: 18,
-  screenshots: 34,
+  screenshots: 32,
   portalStops: [
     "tour-portal",
     "tour-portal-admissions",
@@ -83,14 +83,14 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
   await page.waitForTimeout(500);
   const afterKey = await page.evaluate(() => window.__campusversePresentation.getActive());
 
-  await page.evaluate(() => window.__campusversePresentation.goTo(33));
+  await page.evaluate(() => window.__campusversePresentation.goTo(31));
   await page.waitForTimeout(700);
   const portalActive = await page.evaluate(() => window.__campusversePresentation.getActive());
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(500);
   const afterPortalKey = await page.evaluate(() => window.__campusversePresentation.getActive());
 
-  await page.evaluate(() => window.__campusversePresentation.goTo(37));
+  await page.evaluate(() => window.__campusversePresentation.goTo(35));
   await page.waitForTimeout(700);
   const finalPortalActive = await page.evaluate(() => window.__campusversePresentation.getActive());
   await page.keyboard.press("ArrowRight");
@@ -107,8 +107,8 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
     finalPortalActive,
     afterFinalPortalKey,
     navigationConsistent: afterGoTo.active.index === 18 && afterGoTo.stage.activeIndex === 18 && afterKey.index === 19,
-    portalOpensContent: portalActive.index === 33 && portalActive.section === "tour-portal" && afterPortalKey.index === 34 && afterPortalKey.section === "tour-portal-admissions",
-    portalClosesTour: finalPortalActive.index === 37 && finalPortalActive.section === "tour-portal-accessibility" && afterFinalPortalKey.index === 38 && afterFinalPortalKey.section === "game-chess",
+    portalOpensContent: portalActive.index === 31 && portalActive.section === "tour-portal" && afterPortalKey.index === 32 && afterPortalKey.section === "tour-portal-admissions",
+    portalClosesTour: finalPortalActive.index === 35 && finalPortalActive.section === "tour-portal-accessibility" && afterFinalPortalKey.index === 36 && afterFinalPortalKey.section === "game-chess",
     structureMatches: metrics.sections === expected.sections && metrics.indexButtons === expected.indexButtons && metrics.screenshots === expected.screenshots,
     paperPartsUseSummaries: metrics.paperPartsUseSummaries,
     reviewerSlidesAbsent: metrics.reviewerSlides.length === 0,
