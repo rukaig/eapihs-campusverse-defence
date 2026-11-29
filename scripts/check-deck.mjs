@@ -1,6 +1,18 @@
 import { chromium } from "file:///home/rukayl/Documents/appli.eap-main%20(2)/appli.eap-main/node_modules/playwright/index.mjs";
 
 const base = process.env.DECK_BASE || "http://127.0.0.1:4175";
+const expected = {
+  sections: 50,
+  indexButtons: 18,
+  screenshots: 34,
+  portalStops: [
+    "tour-portal",
+    "tour-portal-admissions",
+    "tour-portal-learning",
+    "tour-portal-directory",
+    "tour-portal-accessibility"
+  ]
+};
 const browser = await chromium.launch({
   headless: true,
   executablePath: "/usr/bin/chromium",
@@ -39,9 +51,14 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
     const cardBody = document.querySelector(".card-body");
     const lead = document.querySelector(".lead");
     const images = [...document.querySelectorAll(".app-shot-preview img")];
+    const ids = [...document.querySelectorAll(".section")].map(section => section.id.replace(/^section-/, ""));
+    const paperParts = ["contacts", "summary", "background", "objectives", "methodology", "cost", "monitoring", "sustainability"];
     return {
       sections: document.querySelectorAll(".section").length,
       indexButtons: document.querySelectorAll(".side-index .index-button").length,
+      reviewerSlides: ids.filter(id => id.startsWith("reviewer-")),
+      portalStops: ids.filter(id => id.startsWith("tour-portal")),
+      paperPartsUseSummaries: paperParts.every(id => document.querySelector(`#section-${id} .summary-copy`) && !document.querySelector(`#section-${id} .points`)),
       bodyFont: getComputedStyle(document.querySelector(".point")).fontSize,
       pointFont: point && getComputedStyle(point).fontSize,
       cardFont: cardBody && getComputedStyle(cardBody).fontSize,
@@ -73,6 +90,13 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
   await page.waitForTimeout(500);
   const afterPortalKey = await page.evaluate(() => window.__campusversePresentation.getActive());
 
+  await page.evaluate(() => window.__campusversePresentation.goTo(37));
+  await page.waitForTimeout(700);
+  const finalPortalActive = await page.evaluate(() => window.__campusversePresentation.getActive());
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(500);
+  const afterFinalPortalKey = await page.evaluate(() => window.__campusversePresentation.getActive());
+
   results.push({ viewport, errors, failed, external: [...new Set(external)], metrics, afterGoTo: {
     active: afterGoTo.active,
     activeIndex: afterGoTo.stage.activeIndex,
@@ -80,11 +104,36 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
   }, afterKey,
     portalActive,
     afterPortalKey,
+    finalPortalActive,
+    afterFinalPortalKey,
     navigationConsistent: afterGoTo.active.index === 18 && afterGoTo.stage.activeIndex === 18 && afterKey.index === 19,
-    portalClosesTour: portalActive.index === 33 && portalActive.section === "tour-portal" && afterPortalKey.index === 34 && afterPortalKey.section === "game-chess"
+    portalOpensContent: portalActive.index === 33 && portalActive.section === "tour-portal" && afterPortalKey.index === 34 && afterPortalKey.section === "tour-portal-admissions",
+    portalClosesTour: finalPortalActive.index === 37 && finalPortalActive.section === "tour-portal-accessibility" && afterFinalPortalKey.index === 38 && afterFinalPortalKey.section === "game-chess",
+    structureMatches: metrics.sections === expected.sections && metrics.indexButtons === expected.indexButtons && metrics.screenshots === expected.screenshots,
+    paperPartsUseSummaries: metrics.paperPartsUseSummaries,
+    reviewerSlidesAbsent: metrics.reviewerSlides.length === 0,
+    portalStopsComplete: JSON.stringify(metrics.portalStops) === JSON.stringify(expected.portalStops),
+    noBrokenScreenshots: metrics.brokenScreenshots === 0,
+    noPageProblems: errors.length === 0 && failed.length === 0 && [...new Set(external)].length === 0 && metrics.overflowX === 0
   });
+  const last = results.at(-1);
+  last.allChecksPass = [
+    last.navigationConsistent,
+    last.portalOpensContent,
+    last.portalClosesTour,
+    last.structureMatches,
+    last.paperPartsUseSummaries,
+    last.reviewerSlidesAbsent,
+    last.portalStopsComplete,
+    last.noBrokenScreenshots,
+    last.noPageProblems
+  ].every(Boolean);
   await context.close();
 }
 
 console.log(JSON.stringify(results, null, 2));
+if (results.some(result => !result.allChecksPass)) {
+  console.error("Deck check failed: one or more structural or runtime checks did not pass.");
+  process.exitCode = 1;
+}
 await browser.close();

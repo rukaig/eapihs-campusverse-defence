@@ -25,7 +25,7 @@ for (const viewport of viewports) {
   const findings = [];
   const count = await page.evaluate(() => document.querySelectorAll(".section").length);
   for (let index = 0; index < count; index += 1) {
-    await page.evaluate(target => window.__campusversePresentation.goTo(target), index);
+    await page.evaluate(target => window.__campusversePresentation.goTo(target, { immediate: true }), index);
     await page.waitForTimeout(90);
     const sectionFindings = await page.evaluate(target => {
       const section = document.querySelector(`.section[data-section-index="${target}"]`);

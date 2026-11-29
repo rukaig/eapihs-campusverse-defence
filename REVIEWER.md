@@ -58,6 +58,25 @@ EAPIHS CampusVerse is a working integrated campus website built around three con
 
 ---
 
+## 3b. Deck map used in the defence
+
+The built deck has **50 sections**. Paper and opening sections occupy indices
+0–14: Parts I–VIII are sentence-form summaries of what is inside the paper,
+followed by References and the Conclusion. The app tour occupies indices 15–37
+with **23 stops**. The embedded EAP Portal is shown before the games in five
+stops — `tour-portal`, `tour-portal-admissions`, `tour-portal-learning`,
+`tour-portal-directory` and `tour-portal-accessibility` (numerals 19–23). The
+eleven practice games occupy indices 38–48, and `final-thanks` is index 49.
+
+Reviewer-pack slides have been **removed from the presentation**; the reviewer
+packet and four speaker folders remain separate handoff documents. Smooth
+scrolling is restored with locally bundled Lenis and GSAP ScrollTrigger while
+`prefers-reduced-motion` still disables it. The spoken walkthrough returns to
+the bundled `accessibility-statement.html` page as its final stop; that page is
+not an official policy or an approved school statement.
+
+---
+
 ## 4. Source armour for Kyle
 
 ### The six numbered research sources
@@ -147,7 +166,7 @@ Memorize:
 
 Memorize:
 
-1. “A visitor meets the CampusVerse workspace, then the school-process demonstration, and the embedded EAP Portal closes the app tour.”
+1. “A visitor meets the CampusVerse workspace, then the school-process demonstration, and five EAP Portal stops close the app tour before the games, ending at the bundled Accessibility Statement page.”
 2. “The two evaluation users are students and an admin-side school forms view. They are navigation labels, not live accounts.”
 3. “The forms repository is a sample SF1–SF10 catalogue, not an official DepEd store.”
 4. “The demonstration includes a checklist, handoff view, export view, and sample summary.”

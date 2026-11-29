@@ -9,6 +9,9 @@
     "preview": "vite preview",
     "themes:extract": "node scripts/extract-app-themes.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
+    "check:deck": "node scripts/check-deck.mjs",
+    "check:overlaps": "node scripts/check-overlaps.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
     "shots:current": "node scripts/capture-current-app-shots.mjs"
   },
   "dependencies": {

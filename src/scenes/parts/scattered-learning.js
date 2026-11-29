@@ -65,7 +65,8 @@ export function createScatteredLearning({ engine, kit, section }) {
   const safetyPlate = addShape(kit, group, kit.geometry.box,
     flat(engine, "danger", { transparent: true, opacity: 0.9 }),
     [-3.3, -0.85, 1.0], [2.3, 0.16, 1.3], [0, 0.14, 0.12]);
-  tags.push(addLabel(kit, group, config.safetyLabel, section.points[3], [-3.3, -0.28, 1.1], [2.2, 0.62, 1]));
+  const safetyDetail = config.safetyDetail || section.points?.[3] || config.safetyLabel;
+  tags.push(addLabel(kit, group, config.safetyLabel, safetyDetail, [-3.3, -0.28, 1.1], [2.2, 0.62, 1]));
 
   const companions = {
     pip: addCompanion(engine, kit, group, "pip", [-3.1, -0.9, 1.7], 0.74, "thinking"),

@@ -1,6 +1,8 @@
 import "./styles.css";
+import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import content from "./content.js";
 import { escapeHtml } from "./ui/dom.js";
 import { renderCards, wireCards } from "./ui/cards.js";
@@ -10,6 +12,25 @@ import { initTheme, subscribeToTheme, getActiveTheme } from "./themes/theme-mana
 import { initScenes } from "./scenes/index.js";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const reduced = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+document.documentElement.dataset.motion = reduced ? "reduced" : "full";
+
+// Smooth wheel and keyboard scrolling is restored with Lenis. GSAP drives the
+// RAF loop so scroll-linked stage and text reveals stay in sync with the page.
+const lenis = new Lenis({
+  autoRaf: false,
+  smoothWheel: !reduced,
+  duration: 1.05,
+  wheelMultiplier: 0.9,
+  touchMultiplier: 1.1,
+  respectReducedMotion: true,
+  allowNestedScroll: true,
+  prevent: node => Boolean(node.closest?.(".side-index, .overlay-surface, .presenter-kit"))
+});
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add(time => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
 
 function renderTimelineGroup(label, items, config) {
   return `
@@ -142,8 +163,6 @@ function renderSectionExtras(section) {
 }
 
 const { ui, sections } = content;
-const reduced = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-document.documentElement.dataset.motion = reduced ? "reduced" : "full";
 
 const loading = document.createElement("div");
 loading.id = "loading-screen";
@@ -285,7 +304,7 @@ window.addEventListener("keydown", event => {
   if (open) toggleShot(open, false);
 });
 deck.innerHTML = sections.map((section, index) => `
-  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}" data-layout="${section.scene?.screenshot ? "visual" : "document"}">
+  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}" data-layout="${section.scene?.screenshot ? "visual" : "document"}" data-density="${!section.scene?.screenshot && (section.summary || section.objectives || section.outputs || section.timeline || section.risks || section.criteria || section.stillToProve || section.handover) ? "dense" : "normal"}">
     <div class="section-inner">
       <p class="eyebrow">${escapeHtml(section.eyebrow)}</p>
       <div class="heading-row">
@@ -294,7 +313,9 @@ deck.innerHTML = sections.map((section, index) => `
       </div>
       ${section.status ? `<p class="status-chip ${escapeHtml(section.status.kind)}">${escapeHtml(section.status.text)}</p>` : ""}
       <p class="lead">${escapeHtml(section.lead)}</p>
-      <ul class="points">${section.points.map(point => `<li class="point">${escapeHtml(point)}</li>`).join("")}</ul>
+      ${section.summary
+        ? `<div class="summary-copy">${section.summary.map(line => `<p>${escapeHtml(line)}</p>`).join("")}</div>`
+        : `<ul class="points">${(section.points || []).map(point => `<li class="point">${escapeHtml(point)}</li>`).join("")}</ul>`}
       ${renderSectionExtras(section)}
       <div class="cards">${renderCards(section.cards, ui)}</div>
     </div>
@@ -385,17 +406,25 @@ function setActive(index, options = {}) {
   sceneApi.setActive(index, options);
 }
 
-function goTo(index) {
+function goTo(index, options = {}) {
   if (index < 0 || index >= sections.length) return;
   if (document.body.classList.contains("intro-running")) skipIntro();
-  const root = document.documentElement;
-  const previousBehavior = root.style.scrollBehavior;
-  root.style.scrollBehavior = "auto";
-  sectionElements[index].scrollIntoView({ behavior: "auto", block: "start" });
-  root.style.scrollBehavior = previousBehavior;
-  ScrollTrigger.update();
-  sceneApi.setScrollProgress(index / Math.max(1, sections.length - 1));
+  const immediate = Boolean(options.immediate) || reduced;
   setActive(index, { resetLocal: false, force: true });
+  lenis.scrollTo(sectionElements[index], {
+    duration: immediate ? 0 : 0.62,
+    immediate,
+    force: true,
+    onComplete: () => {
+      ScrollTrigger.update();
+      sceneApi.setScrollProgress(index / Math.max(1, sections.length - 1));
+      setActive(index, { resetLocal: false, force: true });
+    }
+  });
+  if (immediate) {
+    ScrollTrigger.update();
+    sceneApi.setScrollProgress(index / Math.max(1, sections.length - 1));
+  }
 }
 
 sideIndex.querySelectorAll("[data-index]").forEach(button => {
@@ -462,12 +491,11 @@ function monitorFrame(now) {
   requestAnimationFrame(monitorFrame);
 }
 
-const lowCoreHint = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-  || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-if (lowCoreHint && !reduced && !lowGraphics) {
-  window.setTimeout(showLowGraphicsSuggestion, 1800);
+// Scroll and stage effects stay on by default. The low-graphics prompt is opt-in
+// through ?perfcheck=1 so the presentation never silently loses its motion.
+if (!reduced && !lowGraphics && new URLSearchParams(window.location.search).has("perfcheck")) {
+  requestAnimationFrame(monitorFrame);
 }
-if (!reduced && !lowGraphics) requestAnimationFrame(monitorFrame);
 
 if (lowGraphics) {
   document.body.classList.add("low-graphics");
@@ -519,23 +547,27 @@ sectionsWithElements.forEach((section, index) => {
   });
 
   const inner = section.element.querySelector(".section-inner");
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: section.element,
-      start: "top 45%",
-      end: "bottom 55%",
-      scrub: 0.65,
-      invalidateOnRefresh: true
-    }
-  })
-    .fromTo(inner,
-      { opacity: 0, y: reduced ? 0 : 24 },
-      { opacity: 1, y: 0, duration: 0.22, ease: "sine.inOut" }
-    )
-    .to(inner, { opacity: 1, duration: 0.56 })
-    .to(inner,
-      { opacity: 0, y: reduced ? 0 : -18, duration: 0.22, ease: "sine.inOut" }
-    );
+  if (reduced) {
+    gsap.set(inner, { opacity: 1, y: 0 });
+  } else {
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: section.element,
+        start: "top 58%",
+        end: "bottom 42%",
+        scrub: 0.9,
+        invalidateOnRefresh: true
+      }
+    })
+      .fromTo(inner,
+        { opacity: 0.12, y: 46 },
+        { opacity: 1, y: 0, duration: 0.28, ease: "sine.out" }
+      )
+      .to(inner, { opacity: 1, y: 0, duration: 0.46 })
+      .to(inner,
+        { opacity: 0.18, y: -34, duration: 0.26, ease: "sine.in" }
+      );
+  }
 });
 
 overlays.setNotes(sections[0]);
@@ -638,8 +670,14 @@ window.__campusversePresentation = {
   showLowGraphicsSuggestion,
   toggleHold,
   toggleLowGraphics,
+  getMotionState: () => ({
+    reduced,
+    smoothWheel: !reduced && lenis.options.smoothWheel,
+    scrubTrails: ScrollTrigger.getAll().filter(trigger => Boolean(trigger.vars?.scrub)).length,
+    scrollY: Number(window.scrollY.toFixed(1))
+  }),
   scrollToProgress(ratio) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: max * ratio, behavior: "auto" });
+    lenis.scrollTo(max * ratio, { duration: reduced ? 0 : 0.7, force: true });
   }
 };

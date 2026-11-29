@@ -31,7 +31,6 @@ export const content = {
     chapterLabels: {
       IX: "IX · App tour",
       X: "X · Practice games",
-      XI: "XI · Reviewer pack",
       XII: "XII · Close"
     },
     themeButton: "Themes",
@@ -122,11 +121,10 @@ export const content = {
       title: "Project Contact",
       tagline: "The people named in the revised paper",
       lead: "The paper names four proponents, the research adviser, the ICT Coordinator and the approving school authorities.",
-      points: [
-        "Kyle Compoto — project coordination and website development",
-        "Johndy Jade Joel L. Blanco — research and documentation",
-        "Rihana Ogatis and Daniella Pauleen Bangero — researchers",
-        "Cherry Ly D. Norcio — Research Adviser; Sir Yvan Marco A. Reyes — ICT Coordinator"
+      summary: [
+        "Part I identifies Kyle Compoto, Johndy Jade Joel L. Blanco, Rihana Ogatis and Daniella Pauleen Bangero as the proponents, with Cherry Ly D. Norcio as research adviser and Sir Yvan Marco A. Reyes as ICT Coordinator.",
+        "It records the school authorities for the proposal path while leaving approval and signature lines blank, so no school endorsement is claimed.",
+        "It also records Sir Yvan's local recommendation for two users and a school forms repository, which the paper treats as design guidance rather than published evidence.",
       ],
       cards: [
         card("Local design guidance", "Sir Yvan Marco A. Reyes recommended two users and a school forms repository.", "Paper §III", "This is local design guidance, not published evidence and not a reviewer verdict."),
@@ -159,11 +157,10 @@ export const content = {
       title: "Project Summary",
       tagline: "One deliverable, two built components",
       lead: "One deliverable contains the CampusVerse campus/student website prototype and the embedded EAP Portal, the school's LMS/portal front door; the website holds the learning workspace and the bounded school-process demonstration.",
-      points: [
-        "Component 1 — CampusVerse website: cited reading, safety guidance, practice, planner and tools",
-        "Component 2 — EAP Portal: bundled school pages, contacts, directory and downloadable material (LMS/portal front door)",
-        "Inside the website: bounded school-process demonstration",
-        "Two intended evaluation labels: student and admin-side school forms view — not live accounts"
+      summary: [
+        "Part II summarises one deliverable with two built prototype components: the CampusVerse campus and student website, and the embedded EAP Portal presented as the school's LMS/portal front door.",
+        "The website carries the learning workspace and a bounded school-process demonstration, while the portal keeps school pages, contacts, directories and downloads in a bundled static copy.",
+        "The two intended evaluation labels are a student view and an admin-side school forms view; neither is a live account, and no EAPIHS-wide survey was completed.",
       ],
       cards: [
         card("Why", "Students, families and visitors currently have to check several separate places.", "Paper §II", "The project proposes one dependable first place; no EAPIHS-wide survey has been completed."),
@@ -188,13 +185,10 @@ export const content = {
       title: "Project Background",
       tagline: "Proposed problems, justified by recent research",
       lead: "The problem is proposed from literature and local design guidance, not measured as an EAPIHS finding.",
-      points: [
-        "School information is scattered across pages, chats and unrelated sites",
-        "Learning help is fragmented: explanation, practice and planning sit apart",
-        "Gunawan et al. (2022) and Piller et al. (2023) show thin learning and parent-facing content",
-        "Grepon et al. (2022) treats school forms as a staff records process; Johari et al. (2022) shows communication value and workload",
-        "Lo et al. (2023) supports teacher-informed resources; Fithriyaningrum et al. (2022) makes accessibility duties concrete",
-        "Cost and access matter: ordinary phones, computers and no paid commitment"
+      summary: [
+        "Part III proposes the problem from recent literature and local guidance rather than from a survey measured at EAPIHS.",
+        "Gunawan and Piller describe thin school-web and parent-facing content, Grepon treats school forms as a staff records process, Johari balances communication value with workload, Lo supports teacher-informed resources, and Fithriyaningrum makes accessibility duties concrete.",
+        "These sources justify the design direction; they do not prove school approval, better grades, stronger engagement or superior performance.",
       ],
       cards: [
         card("What sources support", "Recent studies justify school-web content, records, learning resources, communication and accessibility design.", "Paper §IX", "Gunawan, Piller, Grepon, Johari, Lo and Fithriyaningrum are the six numbered sources."),
@@ -206,6 +200,7 @@ export const content = {
         stamp: "PROPOSED",
         mergeLabel: "CampusVerse",
         safetyLabel: "Sample-only",
+        safetyDetail: "The reviewed sources do not describe one student-facing site with all three layers",
         reactions: reactions("Proposed is not the same as proven.")
       },
       notes: [
@@ -221,13 +216,10 @@ export const content = {
       title: "Research Gap",
       tagline: "Where CampusVerse fits",
       lead: "The reviewed literature separates school-website communication from school-records operations; the prototype deliberately joins them while keeping real records outside.",
-      points: [
-        "Gunawan et al. (2022) and Piller et al. (2023) study information, identity and parent-facing content",
-        "Grepon et al. (2022) treats school records and forms as staff-oriented work",
-        "Lo et al. (2023) supports teacher-informed learning resources, not live teacher accounts",
-        "The reviewed sources do not describe one student-facing site with all three layers",
-        "Sir Yvan's recommendation narrows scope to two users and a forms repository",
-        "CampusVerse is positioned to compete in scope and presentation — not proven better"
+      summary: [
+        "Part III-A places the gap between school-website communication, staff-oriented records work and teacher-informed learning support.",
+        "The reviewed sources do not describe one student-facing site that joins all three layers, while Sir Yvan's recommendation narrows the scope to two users and a forms repository.",
+        "CampusVerse answers that gap with two built components in one website, positioned to compete in scope and presentation but not proven better.",
       ],
       cards: [
         card("Local recommendation", "Two users and a school forms repository, given as design guidance.", "Paper §III", "Attribute it to Sir Yvan Marco A. Reyes. It is not a published study or a reviewer verdict."),
@@ -239,6 +231,7 @@ export const content = {
         stamp: "GAP",
         mergeLabel: "Prototype answer",
         safetyLabel: "Real records excluded",
+        safetyDetail: "The reviewed sources do not describe one student-facing site with all three layers",
         reactions: reactions("The gap is a design space, not a measured result.")
       },
       notes: [
@@ -254,12 +247,10 @@ export const content = {
       title: "Project Objectives and Outputs",
       tagline: "Seven specific objectives and visible deliverables",
       lead: "The general objective is an accessible one-deliverable build that keeps two built components and built, draft and unverified claims separate.",
-      points: [
-        "Two built components in one web front door for school information and learning support",
-        "Preserve the bundled EAPIHS portal as the EAP Portal LMS/front-door component",
-        "Provide cited learning materials with visible status labels",
-        "Offer practice and planning without ranking students",
-        "Show a sample centralized teacher view and sample forms workflow"
+      summary: [
+        "Part IV sets one general objective: an accessible, no-cent deliverable that joins the CampusVerse website, the bundled EAP Portal front door, learning resources, practice tools and a clearly labelled demonstration.",
+        "Seven specific objectives cover one front door, the preserved portal copy, cited reading, unranked practice and planning, a sample centralized view, a sample forms workflow and honest reporting.",
+        "The outputs are prototype artefacts and documented local checks; they are not evidence of school approval or learning improvement.",
       ],
       objectives: [
         { title: "1. One front door", line: "Students, families and visitors reach school information and learning support." },
@@ -277,7 +268,7 @@ export const content = {
         "11 practice games and 13 safety guides",
         "Planner, budget, notes and calculator",
         "Sample forms catalogue and demo Admin Portal",
-        "Paper, annotations and reviewer pack"
+        "Paper, annotations and speaking scripts"
       ],
       cards: [
         card("Evidence we have", "A working prototype and documented local checks.", "Paper §IV", "The checks describe app condition, not learning or school approval."),
@@ -303,17 +294,16 @@ export const content = {
       title: "Project Methodology",
       tagline: "CampusVerse website · EAP Portal · school-process demonstration",
       lead: "Each area keeps its own layout while sharing navigation, source rules, safety rules and status labels.",
-      points: [
-        "The EAP Portal is a preserved bundled copy serving as the school's LMS/portal front door; unconfirmed details stay placeholders",
-        "The workspace holds original explainers from public sources, still in draft status",
-        "Inside the website, the demonstration adds forms, checklist, handoff, export and a sample admin summary",
-        "School-form tools stay off the student landing page and dashboard"
+      summary: [
+        "Part V describes three visible areas: the bundled EAP Portal as the school's LMS/portal front door, the learning workspace with draft explainers, and the school-process demonstration inside the website.",
+        "Each area keeps its own layout while sharing navigation, source rules, safety rules and visible status labels.",
+        "The twelve-week plan records completed build work and leaves school review, official content confirmation and user feedback pending.",
       ],
       timeline: [
         { weeks: "Weeks 1–4", title: "Problem, plan and portal structure", state: "done", group: "pre" },
         { weeks: "Weeks 5–8", title: "Learning pages, games and tools", state: "done", group: "build" },
         { weeks: "Weeks 9–10", title: "Sample forms demonstration", state: "done", group: "build" },
-        { weeks: "Weeks 11–12", title: "Paper, checks and reviewer pack", state: "done", group: "build" },
+        { weeks: "Weeks 11–12", title: "Paper, checks and speaking scripts", state: "done", group: "build" },
         { weeks: "After approval", title: "School review and user feedback", state: "pending", group: "build" }
       ],
       risks: [
@@ -339,7 +329,7 @@ export const content = {
         reactions: reactions("Build the layers. Label the limits.")
       },
       notes: [
-        "Describe the two components in visitor order: EAP Portal front door, then the website's workspace and demonstration.",
+        "Describe the two components in deck order: the website workspace, the school-process demonstration, and the EAP Portal pages that close the tour.",
         "Use the twelve-week rail to show completed build work and pending approval.",
         "Do not imply a parent dashboard, live teacher account or official records system."
       ]
@@ -351,11 +341,10 @@ export const content = {
       title: "Beneficiaries and Users",
       tagline: "Two evaluation labels, not two live accounts",
       lead: "Sir Yvan's recommendation identifies students and an admin-side school forms demonstration as the two intended user roles.",
-      points: [
-        "Students are the main users of the portal, reading, practice and planning tools",
-        "The admin-side role opens the sample forms catalogue, checklist and summary",
-        "Families, visitors and teachers benefit from the portal but are not separately built user types",
-        "No parent dashboard, teacher workspace, live admin account or official records system exists"
+      summary: [
+        "Part V-A identifies students as the main users of the portal, reading, practice and planning tools.",
+        "The admin-side role opens a sample forms catalogue, checklist and summary, while families, visitors and teachers benefit as readers without receiving separate built accounts.",
+        "The two roles are evaluation labels only; no parent dashboard, live teacher workspace, live admin account or official records system exists.",
       ],
       cards: [
         card("Student path", "Read, practise, plan, check sources and install the site.", "Paper §V", "School-form tools stay off the landing page and dashboard."),
@@ -384,12 +373,10 @@ export const content = {
       title: "Risk Management",
       tagline: "Name the risk, then name the boundary",
       lead: "The largest risks are mistaken identity and mistaken authority: a prototype can look official before it is reviewed.",
-      points: [
-        "EAP Portal copy may look like a live CMS/LMS — label it as a bundled prototype",
-        "Faculty details may look real — keep names, roles and photos as placeholders",
-        "Learning pages may look verified — keep draft labels and named review pending",
-        "Forms demo may look like records software — sample information only",
-        "Practice tools may look like rankings — local practice scores only"
+      summary: [
+        "Part V-B names mistaken identity and mistaken authority as the largest risks because a prototype can look official before it has been reviewed.",
+        "The EAP Portal is labelled as a bundled copy, faculty details stay placeholders, learning pages keep draft labels and sources, and the forms area uses sample information only.",
+        "Practice tools carry local practice results with no ranking, and unready admin cards state plainly that accounts, official storage and learner records are not implemented.",
       ],
       risks: [
         { risk: "EAP Portal mistaken for live CMS/LMS", solution: "Bundled-prototype label." },
@@ -430,12 +417,10 @@ export const content = {
       title: "Timeline and Deliverables",
       tagline: "Twelve weeks of build work, approval still pending",
       lead: "The plan follows the second term of School Year 2026–2027; completed work is separated from work that needs school approval.",
-      points: [
-        "Weeks 1–4: problem, plan, EAP Portal structure and no-cent cost notes",
-        "Weeks 5–8: learning pages, tools, practice and safety guidance",
-        "Weeks 9–10: sample forms demonstration and centralized teacher view",
-        "Weeks 11–12: revision, documentation and reviewer materials",
-        "Student and teacher feedback remain for approval"
+      summary: [
+        "Part V-C follows the second term of School Year 2026–2027 and separates completed build work from work that still needs approval.",
+        "Weeks 1–4 covered the problem, plan, portal structure and no-cent cost notes; weeks 5–8 covered learning pages, tools, practice and safety guidance.",
+        "Weeks 9–12 covered the sample forms demonstration, revision and documentation, while student and teacher feedback remain planned after approval.",
       ],
       timeline: [
         { weeks: "Week 1", title: "Identify problem and direction", state: "done", group: "pre" },
@@ -477,12 +462,10 @@ export const content = {
       title: "Project Cost",
       tagline: "No implementation spending",
       lead: "We don't spend even a cent for implementing this project, and all the work is done.",
-      points: [
-        "No fund source is claimed; no implementation amount was spent",
-        "Devices and internet connection were already available in the school setting",
-        "Reading, tools and the bundled EAP Portal work without a new paid service",
-        "If a public domain name is needed for the EAP Portal later, buy it only after a real quotation and school approval",
-        "The former video-call feature and Teacher Desk are removed historical items"
+      summary: [
+        "Part VI states the exact cost position: “We don't spend even a cent for implementing this project, and all the work is done.”",
+        "No fund source is claimed because devices, internet access and available tools were already present in the school setting.",
+        "Hosting, domain and printing costs are not committed; a public domain name for the EAP Portal would be bought only after a real quotation and school approval.",
       ],
       cards: [
         card("What zero means", "No implementation money was spent by the group; no fund source is claimed.", "Paper §VI", "Do not invent a price, a fund source, or claim an approved paid platform."),
@@ -511,12 +494,10 @@ export const content = {
       title: "Project Monitoring and Evaluation",
       tagline: "App condition is not student learning",
       lead: "The evaluation plan asks whether the site is clear, useful, reachable and honest about limits; recorded checks describe the prototype only.",
-      points: [
-        "Local checks: 341 tests, 336 published files, 22 root pages and 11 game pages",
-        "Six focus areas: function, usability, access, reliability, information quality and feedback",
-        "No completed student survey, named reviewer signature or learning-outcome study",
-        "Feedback is planned after approval through a short survey or interview",
-        "Positioned to compete in scope and presentation — not proven better"
+      summary: [
+        "Part VII asks whether the site is clear, useful, reachable and honest about its limits.",
+        "Local checks record app condition only: 341 tests, 336 published files, 22 root pages and 11 game pages, across function, usability, access, reliability, information quality and feedback.",
+        "No completed student survey, named reviewer signature or learning-outcome study exists, so the prototype is positioned to compete in scope and presentation rather than proven better.",
       ],
       criteria: [
         { station: "Functionality", status: "Local checks" },
@@ -557,12 +538,10 @@ export const content = {
       title: "Project Sustainability",
       tagline: "School ownership, review, repeatable updates",
       lead: "Sustainability depends on school ownership, accurate content, careful review and updates each term rather than a one-time launch.",
-      points: [
-        "After approval, share the website with the school community",
-        "Gather short survey or interview feedback with teacher and ICT guidance",
-        "Confirm the fact, update the material, review, publish and record the change",
-        "Keep the EAP Portal copy and all forms content sample-only until school confirmation",
-        "Maintenance continues every term through teachers, the ICT Coordinator and future innovators"
+      summary: [
+        "Part VIII makes sustainability depend on school ownership, accurate content, careful review and updates each term rather than a one-time launch.",
+        "After approval, the group would share the website, gather short feedback with teacher and ICT guidance, and follow a confirm–update–review–publish–record cycle.",
+        "The EAP Portal copy, faculty details and forms content remain sample-only until the school confirms official information and named reviewers complete a review.",
       ],
       handover: [
         "School ownership",
@@ -614,7 +593,7 @@ export const content = {
       ],
       stillToProve: ["School approval", "Student feedback", "Superiority or learning gain"],
       cards: [
-        card("Claim-to-source fit", "Each claim is paired with a source and a boundary statement.", "Paper §IX", "The full six-source annotated bibliography is in the paper and reviewer pack."),
+        card("Claim-to-source fit", "Each claim is paired with a source and a boundary statement.", "Paper §IX", "The full six-source annotated bibliography is in the paper and speaker notes."),
         card("Do not import claims", "Do not borrow paid-cost, secure-login or outcome claims from other presentations.", "Local note", "DOQLE and the EAPIHS Digital Direction Map are unnumbered local format and design references only.")
       ],
       scene: {
@@ -656,7 +635,7 @@ export const content = {
       notes: [
         "Close with the prepared-versus-verified distinction.",
         "Do not end with a learning-impact claim.",
-        "Invite questions and hand over to the reviewer pack."
+        "Invite questions and keep every answer inside the paper."
       ]
     },
 
@@ -789,14 +768,40 @@ export const content = {
     },
 
     {
-      id: "tour-portal", chapter: "IX", numeral: "19", eyebrow: "App tour · embedded EAP Portal", title: "EAP Portal",
-      tagline: "The bundled LMS/portal front door", lead: "The EAP Portal opens inside CampusVerse as a preserved campus site with a prospectus-style structure, directories, contacts and downloadable material.",
-      points: ["Component 2: bundled copy inside CampusVerse", "Presented as the school's LMS/portal front door", "Faculty details remain placeholders; opened from Today and the More menu"],
+      id: "tour-portal", chapter: "IX", numeral: "19", eyebrow: "App tour · EAP Portal front door", title: "EAP Portal",
+      tagline: "The bundled LMS/portal front door", lead: "The EAP Portal opens inside CampusVerse as a preserved campus site with prospectus-style pages, school directories, contacts and downloads, all in a bundled 59-page static copy.",
+      points: ["Component 2: bundled copy inside CampusVerse", "Presented as the school's LMS/portal front door", "Opened from Today and the More menu; details remain placeholders"],
       cards: [card("Boundary", "A bundled static copy, not the official live CMS, a deployed LMS or an approved publication.", "Paper §V", "Official content must be confirmed and published deliberately.")],
       scene: appScene("portal", "portal", "desk", "desktop", "Current EAP Portal landing page (LMS/portal front door)")
     },
-
-    // X — practice games. Screenshots come from the current published build.
+    {
+      id: "tour-portal-admissions", chapter: "IX", numeral: "20", eyebrow: "App tour · EAP Portal admissions", title: "Portal Admissions",
+      tagline: "Enrolment steps with placeholders", lead: "The bundled admissions page explains the order of enrolment steps, requirements, dates and links to forms, while keeping official school details as bracketed placeholders.",
+      points: ["Four published enrolment steps", "Requirements and dates remain placeholders", "Links to Forms and Downloads and the FAQ"],
+      cards: [card("Portal content", "This is a bundled static copy of the school prospectus page, not a live application or approved admissions notice.", "Paper §V", "No phone number, email, office hour or school date is invented.")],
+      scene: appScene("portal-admissions", "portal-admissions", "desk", "desktop", "Current bundled EAP Portal admissions page")
+    },
+    {
+      id: "tour-portal-learning", chapter: "IX", numeral: "21", eyebrow: "App tour · EAP Portal learning", title: "Portal Academics",
+      tagline: "School learning information pages", lead: "The academics page shows how the portal presents school learning information, while learner links and the directory keep families and visitors oriented without creating accounts.",
+      points: ["Academics and learner-link pages are bundled", "Directory groups sample subject departments", "No login, analytics or live school database is attached"],
+      cards: [card("Prototype front door", "These pages show the school information layer, not a deployed learning-management system.", "Paper §V", "Faculty names, positions and photographs remain placeholders until confirmed with consent.")],
+      scene: appScene("portal-academics", "portal-academics", "shelf", "desktop", "Current bundled EAP Portal academics page")
+    },
+    {
+      id: "tour-portal-directory", chapter: "IX", numeral: "22", eyebrow: "App tour · EAP Portal directory", title: "Portal Directory",
+      tagline: "Contacts and downloads in one place", lead: "The directory and downloads pages bring sample departments, contact routes and downloadable school material into the same bundled portal structure.",
+      points: ["Departments shown as sample groups", "Contact fields stay bracketed placeholders", "Downloads are local bundled files"],
+      cards: [card("Confirm before publication", "The school must confirm official contacts, departments and documents before these pages are published.", "Paper §V", "No real staff directory, official document set or permission is claimed.")],
+      scene: appScene("portal-directory", "portal-directory", "shelf", "desktop", "Current bundled EAP Portal directory page")
+    },
+    {
+      id: "tour-portal-accessibility", chapter: "IX", numeral: "23", eyebrow: "App tour · final EAP Portal section", title: "Portal Accessibility",
+      tagline: "The final bundled page", lead: "The accessibility statement closes the portal tour with the site's aims, keyboard controls, text-size and contrast controls, and a feedback route.",
+      points: ["Aims for WCAG 2.1 AA are stated", "Keyboard and display controls are described", "Known limits and contact fields remain school placeholders"],
+      cards: [card("Final return", "The walkthrough ends at the bundled accessibility-statement.html page, not an official policy approval.", "Paper §V", "No completed WCAG audit or school accessibility approval is claimed.")],
+      scene: appScene("portal-accessibility", "portal-accessibility", "desk", "desktop", "Final bundled EAP Portal accessibility statement")
+    },
     {
       id: "game-chess", chapter: "X", numeral: "G1", eyebrow: "Practice game 01", title: "Campus Chess",
       tagline: "Rules-first practice", lead: "Chess uses a tested local engine and a local Stockfish worker, with five practice levels and no rating.",
@@ -875,105 +880,10 @@ export const content = {
       scene: gameScene("cortex-run", "cortex-run", "Current Cortex Run game")
     },
 
-    // XI — reviewer and memorisation pack.
-    {
-      id: "reviewer-overview", chapter: "XI", numeral: "R0", eyebrow: "Reviewer pack · shared answer", title: "One-Minute Answer",
-      tagline: "What the group can say together", lead: "CampusVerse is one deliverable with two built prototype components: the campus/student website prototype and the embedded EAP Portal, the school's LMS/portal front door inside CampusVerse.",
-      points: [
-        "The problem is proposed from recent literature and local guidance, not measured at EAPIHS",
-        "Two built components: CampusVerse website and embedded EAP Portal (LMS/portal front door)",
-        "Sir Yvan Marco A. Reyes gave one recommendation: two users and a forms repository",
-        "No approval, real records, live permissions, production security or proven superiority is claimed"
-      ],
-      handover: ["Two components", "Two labels", "Sample only", "No-cent build", "Evidence, not claims"],
-      cards: [card("Safe verbs", "Prepared, built in prototype, labelled, planned, positioned.", "Appendix B", "Avoid verified, approved, secure, production, proven better and measured improvement.")],
-      scene: { id: "handover-library", handoverLabel: "Shared answer", ownershipLabel: "Two components", reviewLabel: "Two labels", privacyLabel: "Sample only", eventLabel: "No-cent build", finalLabel: "Evidence, not claims", reactions: reactions("One answer, four voices.") }
-    },
-    {
-      id: "reviewer-kyle", chapter: "XI", numeral: "R1", eyebrow: "Reviewer pack · Kyle Compoto", title: "Kyle: Citations and Gap",
-      tagline: "The hardest, citation-heavy defence line", lead: "Kyle owns the problem framing, research gap, claim-to-source fit and the superiority boundary.",
-      points: [
-        "The problem is proposed, not measured at EAPIHS",
-        "Gunawan and Piller show thin content; Lo supports teacher-informed resources",
-        "Grepon supports records context; Johari shows communication value and workload",
-        "Fithriyaningrum makes accessibility concrete, not a completed audit",
-        "The two-user and repository recommendation is local design guidance from Sir Yvan",
-        "CampusVerse is positioned to compete in scope and presentation, not proven better"
-      ],
-      criteria: [
-        { station: "Gap", status: "Literature" },
-        { station: "Fit", status: "Six sources" },
-        { station: "Boundary", status: "No outcome claim" }
-      ],
-      stillToProve: ["School approval", "Student outcomes", "Superiority"],
-      cards: [
-        card("Memorize", "“Sources explain why the design is reasonable. They do not prove approval, outcomes or superiority.”", "Paper §III and §IX", "Use the six-source bibliography in the paper; name the boundary after every citation."),
-        card("Centralized view", "Sample activities, deadlines and status only.", "Paper §IV", "No live teacher accounts, real submissions or automatic reminders.")
-      ],
-      scene: { id: "evidence-observatory", tally: "Citation-heavy", stationCount: "Source fit", stillLabel: "Do not overclaim", reactions: reactions("Cite the fit, name the limit.") }
-    },
-    {
-      id: "reviewer-johndy", chapter: "XI", numeral: "R2", eyebrow: "Reviewer pack · Johndy Jade Joel L. Blanco", title: "Johndy: Documentation",
-      tagline: "Bibliography and source status", lead: "Johndy owns the bibliography, the 2020–2026 source set and the rule that a checked link is not a fact check.",
-      points: [
-        "Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller are the six sources",
-        "Grepon gives records context; Gunawan and Piller give school-web content context",
-        "Lo gives learning-resource design; Fithriyaningrum gives accessibility duties",
-        "Johari balances communication value against teacher workload",
-        "Every annotation says what the source does not prove",
-        "DOQLE and the EAPIHS Digital Direction Map are unnumbered local design references only"
-      ],
-      criteria: [
-        { station: "Fit", status: "Six sources" },
-        { station: "Status", status: "Draft vs checked" },
-        { station: "Limits", status: "Stated per source" }
-      ],
-      stillToProve: ["Named reviewer", "School approval", "Learning outcomes"],
-      cards: [card("Memorize", "“A working link is a working link, not verification, endorsement or approval.”", "Paper §IX", "Keep editorial draft, candidate and verified statuses distinct; DOQLE and the EAPIHS Digital Direction Map stay out of the numbering.")],
-      scene: { id: "evidence-observatory", tally: "2020–2026", stationCount: "Six sources", stillLabel: "Local note excluded", reactions: reactions("Keep the bibliography clean.") }
-    },
-    {
-      id: "reviewer-rihana", chapter: "XI", numeral: "R3", eyebrow: "Reviewer pack · Rihana Ogatis", title: "Rihana: Layers and Walkthrough",
-      tagline: "Users, forms and visual evidence", lead: "Rihana owns the two built components, the two evaluation labels and the app walkthrough.",
-      points: [
-        "Two components in visitor order: EAP Portal (LMS/portal front door), CampusVerse website, school-process demonstration",
-        "Two evaluation labels: student and admin-side forms view",
-        "Forms repository is a sample SF1–SF10 catalogue",
-        "Demo includes checklist, handoff, export and sample summary"
-      ],
-      handover: ["Portal", "Workspace", "Demo entrance", "Sample forms", "Sample only"],
-      cards: [card("Memorize", "“The demo shows how forms could be organized; it does not handle real records or staff permission.”", "Paper §V", "School-form tools stay off the student landing page and dashboard.")],
-      scene: { id: "handover-library", handoverLabel: "Walkthrough", ownershipLabel: "EAP Portal", reviewLabel: "Workspace", privacyLabel: "Demo", eventLabel: "Forms", finalLabel: "Sample only", reactions: reactions("Show the visitor order.") }
-    },
-    {
-      id: "reviewer-daniella", chapter: "XI", numeral: "R4", eyebrow: "Reviewer pack · Daniella Pauleen Bangero", title: "Daniella: Cost and Evaluation",
-      tagline: "No-cent build and planned feedback", lead: "Daniella owns cost, limitations, the feedback plan and maintenance.",
-      points: [
-        "We don't spend even a cent for implementing this project, and all the work is done",
-        "No fund source is claimed; devices, internet and available tools were already there",
-        "No student survey was completed and no named reviewer signed a review",
-        "Feedback is planned after approval on clarity, usefulness and navigation"
-      ],
-      cards: [card("Memorize", "“We spent no implementation money and claim no fund source. A later public domain name for the EAP Portal needs a real quotation and school approval; no amount is invented.”", "Paper §VI and §VIII", "Sustainability depends on school ownership, accurate content and termly review.")],
-      scene: { id: "zero-cost", total: "₱0 spent", totalLabel: "Implementation", freeLabel: "Available tools", deviceLabel: "Existing devices", approvalLabel: "Future approval", approvalText: "Quotes first", reactions: reactions("No cent spent, no total invented.") }
-    },
-    {
-      id: "reviewer-qa", chapter: "XI", numeral: "R5", eyebrow: "Reviewer pack · Q&A", title: "Q&A Discipline",
-      tagline: "Short answers with built-in limits", lead: "These answers are designed to be memorized without drifting into approval, security or outcome claims.",
-      points: [
-        "Not tested with students yet; feedback is planned after approval",
-        "Not approved; signature and approval lines are blank",
-        "Not the official live CMS/LMS or production secure; the EAP Portal is a bundled copy",
-        "Not proven better; no comparison study was run"
-      ],
-      cards: [card("Full map", "The complete Q&A table is in REVIEWER.md and the presenter kit.", "REVIEWER.md", "Use short answers, then stop. Do not extend an answer beyond the paper.")],
-      scene: { id: "thank-you", mark: "Q&A", line: "Answer, then stop", reactions: reactions("Short answers. Clear limits.") }
-    },
-
     {
       id: "final-thanks", chapter: "XII", numeral: "XII", eyebrow: "Closing", title: "Thank You",
-      tagline: "Questions are welcome", lead: "Show the two components, name the evidence, and hand over the reviewer pack.",
-      points: ["Two built components", "Two evaluation labels", "No-cent implementation", "Evidence, not claims"],
+      tagline: "Questions are welcome", lead: "Show the two components, name the evidence, invite questions, and keep every answer inside the paper.",
+      points: ["Two built components", "Portal pages shown before the games", "No-cent implementation", "Evidence, not claims"],
       cards: [card("Final line", "CampusVerse is prepared, sample-only and positioned to compete in scope and presentation.", "Paper §VII", "Approval, review and real classroom use remain future work.")],
       scene: { id: "thank-you", mark: "CampusVerse", line: "Evidence, not claims", reactions: reactions("Questions are welcome.") }
     }

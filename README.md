@@ -41,7 +41,7 @@ from the network; `npm run preview` also needs the locally installed Vite.
 
 - All visible words, speaker notes, Q&A answers and unverified items live in
   `src/content.js`: `ui` holds chrome, overlay and presenter labels; `sections`
-  holds the 52 sections; `qaMap` and `unverified` feed the presenter kit.
+  holds the final 50 sections; `qaMap` and `unverified` feed the presenter kit.
   `src/main.js`, `src/pages/presenter.js` and the scene modules only read these
   values. Add copy there, not in markup.
 - Presenter kit: `src/pages/presenter.js` and `src/pages/presenter.css`; its
@@ -55,9 +55,10 @@ from the network; `npm run preview` also needs the locally installed Vite.
   `npm run audit:contrast` after theme or token changes.
 - Layout and responsive rules: `src/styles.css`; page-specific CSS stays in
   `src/pages/`.
-- After any change: `npm run build`, serve `dist/` statically, then recheck the
-  six viewport sizes, all themes, reduced motion, the presenter kit and external
-  requests. Update the phase status below only with checks actually run.
+- After any change: `npm run build`, serve `dist/` statically on port 4175, then
+  run `npm run check:deck`, `npm run check:overlaps`, `npm run audit:contrast`
+  and `npm run check:motion`. Also recheck all themes, reduced motion and the
+  presenter kit. Update the phase status below only with checks actually run.
 
 ## Theme data
 
@@ -216,13 +217,27 @@ at runtime.
   scroll-driven camera rail; reduced motion skips it. Click, wheel, touch or any key
   also skips it. The contents rail is bounded below the brand and the progress bar
   is now a thin top rule, so neither chrome element sits on top of the copy. Screenshot
-  sections use the two-column visual layout. Automated checks at 1920×1080 and
-  1366×768 report 52 sections, 19 contents buttons, 30 current screenshots, zero
-  broken images, zero console/page errors, zero failed or external requests, zero
-  horizontal overflow, and consistent `goTo(18)` / ArrowRight navigation; the EAP Portal now closes the app tour at index 33. A
-  four-viewport DOM geometry sweep (`scripts/check-overlaps.mjs`) reports zero chrome
-  or card collisions. A separate intro check confirms the animation starts, finishes,
-  unlocks scrolling, and leaves zero non-formal characters or speech bubbles.
+  sections use the two-column visual layout. The current build has 50 sections,
+  18 contents buttons and 34 current screenshots. Paper Parts I–VIII now use
+  sentence-form summaries instead of bullet fragments, the reviewer-pack slides
+  have been removed from the deck, and the EAP Portal is shown in five content
+  stops before the practice games. Smooth scrolling is active through local
+  Lenis and GSAP ScrollTrigger, with reduced motion still honoured. A separate
+  intro check confirms the animation starts, finishes, unlocks scrolling, and
+  leaves zero non-formal characters or speech bubbles.
+- Final consolidated pass: `npm run build` passes and `scripts/check-deck.mjs`
+  reports 50 sections, 18 contents buttons, 34 screenshots, zero broken images,
+  zero console/page errors, zero failed or external requests and zero horizontal
+  overflow at both 1920×1080 and 1366×768. `goTo(18)` / ArrowRight navigation is
+  consistent; `tour-portal` at index 33 opens `tour-portal-admissions` at index
+  34, and `tour-portal-accessibility` at index 37 returns to `game-chess` at
+  index 38. `scripts/check-overlaps.mjs` reports zero chrome/card collisions and
+  zero clipped elements across four viewports; `scripts/contrast-audit.mjs`
+  checks 208 colour/subject combinations with 1,248 checks and zero AA failures.
+  `scripts/check-motion.mjs` confirms smooth wheel intent, gradual scroll
+  samples, 50 scrub triggers, changing reveal opacity/transform and no runtime
+  errors. These are local headless Chromium checks, not physical-device,
+  screen-reader or cross-browser proof.
 - Advertisement: `advertisement/eapihs-campusverse-advertisement.mp4` is a narrated
   text-and-visual overview built from the current app screenshots. Its exact wording
   is in `advertisement/TRANSCRIPT.md`, and `advertisement/build_video.py` rebuilds it.
@@ -235,11 +250,11 @@ at runtime.
   Shopify green — instead of the dark brown stage. Forest is the default theme,
   the browser theme colour follows the stage, and cards remain opaque with
   projector-scale dark text. After the change, `npm run build` passes;
-  `check-deck.mjs` still reports 52 sections, 19 contents buttons, 30 unbroken
+  `check-deck.mjs` reports 50 sections, 18 contents buttons, 34 unbroken
   screenshots, zero console/page errors, zero external or failed requests and
   zero horizontal overflow at 1920×1080 and 1366×768; the four-viewport
-  geometry sweep reports zero collisions; `npm run audit:contrast` reports
-  1,248 checks with zero AA failures.
+  geometry sweep reports zero collisions and zero clipped elements;
+  `npm run audit:contrast` reports 1,248 checks with zero AA failures.
 - Still unverified: no claim of screen-reader or physical-device testing, Safari,
   Edge or Firefox coverage, live Firebase or two independent clients, student or
   teacher trials, learning impact, school approval, or professional review of
