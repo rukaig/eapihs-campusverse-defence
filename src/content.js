@@ -100,7 +100,7 @@ export const content = {
       lead: "Learn Something New Every Day — (1) the CampusVerse campus/student website prototype and (2) the embedded EAP Portal, the school's LMS/portal front door inside CampusVerse.",
       points: [
         "Emilia Ambalada Poblete Integrated High School",
-        "Research Adviser: Cherry Ly D. Norcio",
+        "Research Adviser: Cherry Lyn D. Norcio",
         "Compoto · Blanco · Ogatis · Bangero",
         "November 2026 · built prototype components, not a school approval"
       ],
@@ -110,7 +110,7 @@ export const content = {
       ],
       notes: [
         "Open with the two components in one deliverable, then the three visible areas inside the experience, not with a feature list.",
-        "Name the adviser as Cherry Ly D. Norcio.",
+        "Name the adviser as Cherry Lyn D. Norcio.",
         "State immediately that both are built prototype components prepared for review, not an approved school system or live school CMS/LMS."
       ]
     },
@@ -122,7 +122,7 @@ export const content = {
       tagline: "The people named in the revised paper",
       lead: "The paper names four proponents, the research adviser, the ICT Coordinator and the approving school authorities.",
       summary: [
-        "Part I identifies Kyle Compoto, Johndy Jade Joel L. Blanco, Rihana Ogatis and Daniella Pauleen Bangero as the proponents, with Cherry Ly D. Norcio as research adviser and Sir Yvan Marco A. Reyes as ICT Coordinator.",
+        "Part I identifies Kyle Compoto, Johndy Jade Joel L. Blanco, Rihana Ogatis and Daniella Pauleen Bangero as the proponents, with Cherry Lyn D. Norcio as research adviser and Sir Yvan Marco A. Reyes as ICT Coordinator.",
         "It records the school authorities for the proposal path while leaving approval and signature lines blank, so no school endorsement is claimed.",
         "It also records Sir Yvan's local recommendation for two users and a school forms repository, which the paper treats as design guidance rather than published evidence.",
       ],
@@ -137,7 +137,7 @@ export const content = {
           { name: "Johndy Jade Joel L. Blanco", role: "Research and documentation" },
           { name: "Rihana Ogatis", role: "Researcher" },
           { name: "Daniella Pauleen Bangero", role: "Researcher" },
-          { name: "Cherry Ly D. Norcio", role: "Research Adviser" },
+          { name: "Cherry Lyn D. Norcio", role: "Research Adviser" },
           { name: "Sir Yvan Marco A. Reyes", role: "ICT Coordinator" },
           { name: "Mrs. Marivic C. Canillo", role: "Assistant Principal" },
           { name: "Mrs. Gina Marie G. Pinza", role: "Principal IV" }

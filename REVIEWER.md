@@ -3,7 +3,7 @@
 **Project:** *EAPIHS CampusVerse and the Embedded EAP Portal: An Integrated Campus and Learning Website Prototype*  
 **Tagline:** *Learn Something New Every Day*  
 **Submitting class:** Grade 12 TVL-ICT, Windows section · 3I's: Inquiries, Investigation and Immersion  
-**Research adviser:** Cherry Ly D. Norcio  
+**Research adviser:** Cherry Lyn D. Norcio  
 **Local design recommendation:** Sir Yvan Marco A. Reyes — two users (students and an admin-side school forms view) and a school forms repository. This is local design guidance, not published evidence or a reviewer verdict.  
 **Submission:** November 2026
 
@@ -47,7 +47,7 @@ EAPIHS CampusVerse is a working campus and student website prototype built as tw
 
 | Part | What to remember |
 | --- | --- |
-| I. Project Contacts | Four proponents, Research Adviser Cherry Ly D. Norcio, ICT Coordinator Sir Yvan Marco A. Reyes, assistant principal, and principal. Approving signatures remain blank. |
+| I. Project Contacts | Four proponents, Research Adviser Cherry Lyn D. Norcio, ICT Coordinator Sir Yvan Marco A. Reyes, assistant principal, and principal. Approving signatures remain blank. |
 | II. Project Summary | One website with two built components: CampusVerse and the embedded EAP Portal as a bundled static front door. Two intended evaluation users: student and admin-side forms view. |
 | III. Project Background and Rationale | Continuous prose on the need, the proposed response, six sources, and local guidance. The problem is proposed from the literature, not measured at EAPIHS. |
 | IV. Project Objectives and Outputs | Main objective, seven specific objectives, and an expected output made of source-based learning resources, practice tools, and a sample-only school-process demonstration. |
@@ -192,7 +192,7 @@ Memorize:
 
 - Say **prepared**, **sample-only**, **local demo**, **no cent spent**, **positioned to compete**.
 - Do not say **verified**, **approved**, **secure**, **production**, **proven better**, or **measured learning improvement**.
-- Keep the adviser line as **Cherry Ly D. Norcio**.
+- Keep the adviser line as **Cherry Lyn D. Norcio**.
 - Attribute the two-user/repository recommendation to **Sir Yvan Marco A. Reyes** only as local design guidance.
 - Keep the six numbered sources as the only research bibliography; local presentations are not paper sources.
 - If asked about cost, say **we don't spend even a cent for implementing this project, and all the work is done**; do not invent a total.
