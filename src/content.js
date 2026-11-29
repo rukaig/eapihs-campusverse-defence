@@ -27,11 +27,11 @@ export const content = {
     brandShort: "CampusVerse",
     editionTagline: "A scroll-driven paper defence · November 2026",
     sectionIndexLabel: "Contents",
-    appTourLabel: "IX · App tour",
+    appTourLabel: "App tour",
     chapterLabels: {
-      IX: "IX · App tour",
-      X: "X · Practice games",
-      XII: "XII · Close"
+      IX: "App tour",
+      X: "Practice games",
+      XII: "Close"
     },
     themeButton: "Themes",
     themeButtonShort: "Theme",
@@ -118,7 +118,7 @@ export const content = {
       id: "contacts",
       numeral: "I",
       eyebrow: "Paper part one",
-      title: "Project Contact",
+      title: "Project Contacts",
       tagline: "The people named in the revised paper",
       lead: "The paper names four proponents, the research adviser, the ICT Coordinator and the approving school authorities.",
       summary: [
@@ -182,17 +182,17 @@ export const content = {
       id: "background",
       numeral: "III",
       eyebrow: "Paper part three",
-      title: "Project Background",
-      tagline: "Proposed problems, justified by recent research",
-      lead: "The problem is proposed from literature and local design guidance, not measured as an EAPIHS finding.",
+      title: "Project Background and Rationale",
+      tagline: "The need and the proposed response in one narrative",
+      lead: "The paper proposes the need from recent literature and local guidance, not from a survey measured at EAPIHS.",
       summary: [
-        "Part III proposes the problem from recent literature and local guidance rather than from a survey measured at EAPIHS.",
+        "Part III describes the need for one dependable school front door and explains why CampusVerse pairs the campus and student website with the embedded EAP Portal.",
         "Gunawan and Piller describe thin school-web and parent-facing content, Grepon treats school forms as a staff records process, Johari balances communication value with workload, Lo supports teacher-informed resources, and Fithriyaningrum makes accessibility duties concrete.",
         "These sources justify the design direction; they do not prove school approval, better grades, stronger engagement or superior performance.",
       ],
       cards: [
-        card("What sources support", "Recent studies justify school-web content, records, learning resources, communication and accessibility design.", "Paper §IX", "Gunawan, Piller, Grepon, Johari, Lo and Fithriyaningrum are the six numbered sources."),
-        card("What sources do not support", "No source proves approval, better grades, stronger engagement or superior performance.", "Paper §IX", "None of the six sources evaluated CampusVerse or EAPIHS.")
+        card("What the paper proposes", "One campus/student website carries the learning workspace and a clearly labelled school-process demonstration.", "Paper §III", "The EAP Portal is a bundled static copy presented as the school's LMS/portal front door."),
+        card("What the paper does not claim", "No school approval, measured learning gain or proven superiority follows from these sources.", "Paper §IX", "None of the six numbered sources evaluated CampusVerse or EAPIHS.")
       ],
       scene: {
         id: "scattered-learning",
@@ -211,32 +211,32 @@ export const content = {
     },
     {
       id: "gap",
-      numeral: "III-A",
-      eyebrow: "Paper part three · research gap",
-      title: "Research Gap",
-      tagline: "Where CampusVerse fits",
-      lead: "The reviewed literature separates school-website communication from school-records operations; the prototype deliberately joins them while keeping real records outside.",
+      numeral: "III",
+      eyebrow: "Paper part three · continued",
+      title: "Background and Rationale",
+      tagline: "How the response follows the need",
+      lead: "The proposed response joins school information, learning support and a bounded school-process demonstration without moving real records into the prototype.",
       summary: [
-        "Part III-A places the gap between school-website communication, staff-oriented records work and teacher-informed learning support.",
-        "The reviewed sources do not describe one student-facing site that joins all three layers, while Sir Yvan's recommendation narrows the scope to two users and a forms repository.",
-        "CampusVerse answers that gap with two built components in one website, positioned to compete in scope and presentation but not proven better.",
+        "Part III continues by explaining the response: one campus and student website carries the learning workspace and a clearly labelled school-process demonstration, with the EAP Portal bundled as the school's LMS/portal front door.",
+        "Sir Yvan Marco A. Reyes recommended two users and a school forms repository; the paper treats that recommendation as local design guidance, not as published evidence or a reviewer verdict.",
+        "The deliverable is positioned to compete in scope and presentation, but no comparison study was run and no superiority claim is made.",
       ],
       cards: [
-        card("Local recommendation", "Two users and a school forms repository, given as design guidance.", "Paper §III", "Attribute it to Sir Yvan Marco A. Reyes. It is not a published study or a reviewer verdict."),
-        card("Honest claim", "The design answer is two built components in one website with visible status labels.", "Paper §VII", "No comparison study was run, so say “positioned to compete in scope and presentation,” not “outperforms.”")
+        card("Local guidance", "Two users and a school forms repository, attributed to Sir Yvan Marco A. Reyes.", "Paper §III", "This is design guidance, not a published study or a reviewer verdict."),
+        card("Claim boundary", "The design answer is two built components in one website with visible status labels.", "Paper §VII", "Say “positioned to compete in scope and presentation,” never “proven better.”")
       ],
       scene: {
         id: "scattered-learning",
-        scattered: ["Websites", "Learning pages", "Forms", "Two users", "Gap"],
-        stamp: "GAP",
-        mergeLabel: "Prototype answer",
+        scattered: ["Notice", "Learning pages", "Forms", "Two users", "Response"],
+        stamp: "PROPOSED",
+        mergeLabel: "One deliverable",
         safetyLabel: "Real records excluded",
-        safetyDetail: "The reviewed sources do not describe one student-facing site with all three layers",
-        reactions: reactions("The gap is a design space, not a measured result.")
+        safetyDetail: "The two users are evaluation labels, not live accounts",
+        reactions: reactions("A design response, not a measured result.")
       },
       notes: [
-        "This is Kyle's hardest slide. Memorize the distinction between literature, local guidance and evidence.",
-        "Never turn the gap into a claim that CampusVerse is the first or the best.",
+        "Treat this as the second page of Part III, not as a separate research-gap section.",
+        "Keep literature, local guidance and evidence distinct; never turn them into a first-or-best claim.",
         "The centralized teacher view is sample-only: activities, deadlines and status."
       ]
     },
@@ -292,12 +292,12 @@ export const content = {
       numeral: "V",
       eyebrow: "Paper part five",
       title: "Project Methodology",
-      tagline: "CampusVerse website · EAP Portal · school-process demonstration",
-      lead: "Each area keeps its own layout while sharing navigation, source rules, safety rules and status labels.",
+      tagline: "Pre-implementation · implementation · post-implementation",
+      lead: "The work is described in three stages that share navigation, source rules, safety rules and status labels.",
       summary: [
-        "Part V describes three visible areas: the bundled EAP Portal as the school's LMS/portal front door, the learning workspace with draft explainers, and the school-process demonstration inside the website.",
-        "Each area keeps its own layout while sharing navigation, source rules, safety rules and visible status labels.",
-        "The twelve-week plan records completed build work and leaves school review, official content confirmation and user feedback pending.",
+        "Part V follows the reference layout through pre-implementation, implementation and post-implementation stages for the two built components.",
+        "Each stage records a time frame, activity, person in charge, deliverable and remarks, with risk management naming a boundary beside each risk.",
+        "The twelve-week build is prepared in this workspace, while school review, official content confirmation and user feedback remain pending.",
       ],
       timeline: [
         { weeks: "Weeks 1–4", title: "Problem, plan and portal structure", state: "done", group: "pre" },
@@ -336,15 +336,15 @@ export const content = {
     },
     {
       id: "beneficiaries",
-      numeral: "V-A",
-      eyebrow: "Paper part five · beneficiaries",
-      title: "Beneficiaries and Users",
-      tagline: "Two evaluation labels, not two live accounts",
-      lead: "Sir Yvan's recommendation identifies students and an admin-side school forms demonstration as the two intended user roles.",
+      numeral: "V",
+      eyebrow: "Paper part five · pre-implementation",
+      title: "Pre-Implementation Stage",
+      tagline: "Problem, local guidance and plan",
+      lead: "Weeks 1–4 identify the need, record local guidance and set the structure for the two built components.",
       summary: [
-        "Part V-A identifies students as the main users of the portal, reading, practice and planning tools.",
-        "The admin-side role opens a sample forms catalogue, checklist and summary, while families, visitors and teachers benefit as readers without receiving separate built accounts.",
-        "The two roles are evaluation labels only; no parent dashboard, live teacher workspace, live admin account or official records system exists.",
+        "Part V begins with pre-implementation work: defining the problem, recording Sir Yvan's two-user and forms-repository guidance, and planning the campus website and EAP Portal structure.",
+        "The intended users are students for the portal, reading, practice and planning tools, and an admin-side forms view for the sample school-process demonstration; families, visitors and teachers benefit as readers.",
+        "These are evaluation labels, not live accounts; no parent dashboard, live teacher workspace or official records system was built.",
       ],
       cards: [
         card("Student path", "Read, practise, plan, check sources and install the site.", "Paper §V", "School-form tools stay off the landing page and dashboard."),
@@ -353,12 +353,12 @@ export const content = {
       scene: {
         id: "team-desk",
         desk: [
-          { name: "Student", role: "Evaluation label" },
-          { name: "Admin-side forms view", role: "Evaluation label" },
-          { name: "Families and visitors", role: "Portal readers" },
-          { name: "Teachers and researchers", role: "Future reviewers" }
+          { name: "Problem", role: "Defined from sources" },
+          { name: "Local guidance", role: "Two users and forms repository" },
+          { name: "Structure", role: "Website and portal plan" },
+          { name: "User labels", role: "Student and admin-side view" }
         ],
-        reactions: reactions("Two labels, no live permissions.")
+        reactions: reactions("Plan first, then label the limits.")
       },
       notes: [
         "Use “evaluation label” exactly; do not say “two logged-in accounts.”",
@@ -368,13 +368,13 @@ export const content = {
     },
     {
       id: "risk",
-      numeral: "V-B",
+      numeral: "V",
       eyebrow: "Paper part five · risk management",
       title: "Risk Management",
       tagline: "Name the risk, then name the boundary",
       lead: "The largest risks are mistaken identity and mistaken authority: a prototype can look official before it is reviewed.",
       summary: [
-        "Part V-B names mistaken identity and mistaken authority as the largest risks because a prototype can look official before it has been reviewed.",
+        "Part V names mistaken identity and mistaken authority as the largest risks because a prototype can look official before it has been reviewed.",
         "The EAP Portal is labelled as a bundled copy, faculty details stay placeholders, learning pages keep draft labels and sources, and the forms area uses sample information only.",
         "Practice tools carry local practice results with no ranking, and unready admin cards state plainly that accounts, official storage and learner records are not implemented.",
       ],
@@ -412,15 +412,15 @@ export const content = {
     },
     {
       id: "timeline",
-      numeral: "V-C",
-      eyebrow: "Paper part five · timeline",
-      title: "Timeline and Deliverables",
-      tagline: "Twelve weeks of build work, approval still pending",
-      lead: "The plan follows the second term of School Year 2026–2027; completed work is separated from work that needs school approval.",
+      numeral: "V",
+      eyebrow: "Paper part five · implementation and post-implementation",
+      title: "Implementation and Post-Implementation",
+      tagline: "Twelve-week build, review still pending",
+      lead: "Weeks 5–12 build the two components, the sample forms demonstration and the documentation; post-implementation review awaits approval.",
       summary: [
-        "Part V-C follows the second term of School Year 2026–2027 and separates completed build work from work that still needs approval.",
-        "Weeks 1–4 covered the problem, plan, portal structure and no-cent cost notes; weeks 5–8 covered learning pages, tools, practice and safety guidance.",
-        "Weeks 9–12 covered the sample forms demonstration, revision and documentation, while student and teacher feedback remain planned after approval.",
+        "Part V continues with implementation: weeks 5–8 build the portal, learning pages, games, planner, notes and safety guidance.",
+        "Weeks 9–12 add the labelled sample forms demonstration, revision and documentation; the deliverable is prepared, not school approved.",
+        "Post-implementation review, official content confirmation and voluntary user feedback remain planned after approval.",
       ],
       timeline: [
         { weeks: "Week 1", title: "Identify problem and direction", state: "done", group: "pre" },
@@ -440,14 +440,14 @@ export const content = {
       scene: {
         id: "workbench",
         railLabel: "Twelve-week plan",
-        preLabel: "Pre-implementation",
-        buildLabel: "Implementation",
-        doneLabel: "Complete",
-        pendingLabel: "For approval",
+        preLabel: "Implementation",
+        buildLabel: "Post-implementation",
+        doneLabel: "Built in workspace",
+        pendingLabel: "After approval",
         risksTitle: "Delivery boundary",
         riskColumn: "Work",
         solutionColumn: "Status",
-        reactions: reactions("Complete work, pending approval.")
+        reactions: reactions("Prepared build, pending review.")
       },
       notes: [
         "Point to the rail and state that build work is complete while approval and feedback are not.",
@@ -572,70 +572,63 @@ export const content = {
     },
     {
       id: "evidence",
-      numeral: "IX",
-      eyebrow: "Paper part nine · references",
+      numeral: "",
+      eyebrow: "Paper references",
       title: "References",
-      tagline: "Recent 2020–2026 citations, with boundaries",
-      lead: "The paper uses recent sources to justify the problem and design direction; each annotation also states what the source does not prove.",
+      tagline: "Six verified 2020–2026 sources",
+      lead: "The paper cites six recent sources to justify the design direction and names the limits of what they support.",
       points: [
-        "Six verified sources replace the older school-website citations",
-        "Grepon and Johari give Philippine and Southeast Asian context",
-        "Gunawan and Piller show thin learning and parent-facing information",
-        "Lo supports teacher-informed resources; Fithriyaningrum supports accessibility duties",
-        "Every annotation states what the source does not prove",
-        "DOQLE and the EAPIHS Digital Direction Map stay unnumbered; no source evaluated CampusVerse"
+        "Grepon et al. for school forms as a staff records process",
+        "Gunawan and Piller for thin school-web and parent-facing content",
+        "Johari for communication value and workload",
+        "Lo for teacher-informed learning resources",
+        "Fithriyaningrum for accessibility duties",
+        "No source evaluated CampusVerse or EAPIHS"
       ],
-      criteria: [
-        { station: "Records", status: "Grepon et al. (2022)" },
-        { station: "School web", status: "Gunawan; Piller" },
-        { station: "Learning", status: "Lo et al. (2023)" },
-        { station: "Access", status: "Fithriyaningrum" }
-      ],
-      stillToProve: ["School approval", "Student feedback", "Superiority or learning gain"],
       cards: [
-        card("Claim-to-source fit", "Each claim is paired with a source and a boundary statement.", "Paper §IX", "The full six-source annotated bibliography is in the paper and speaker notes."),
-        card("Do not import claims", "Do not borrow paid-cost, secure-login or outcome claims from other presentations.", "Local note", "DOQLE and the EAPIHS Digital Direction Map are unnumbered local format and design references only.")
+        card("Six numbered sources", "The full annotated bibliography stays in the paper and speaker notes.", "Paper §IX", "Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller are the only numbered sources."),
+        card("Claim boundary", "The sources justify design, not approval, security, learning gain or superiority.", "Paper §IX", "No source measured CampusVerse outcomes or student results.")
       ],
       scene: {
         id: "evidence-observatory",
         tally: "2020–2026 source set",
-        stationCount: "Claim-to-source fit",
+        stationCount: "Six numbered sources",
         stillLabel: "Not proven by sources",
-        reactions: reactions("Cite the fit. Name the limit.")
+        reactions: reactions("Cite the sources. Name the limit.")
       },
       notes: [
-        "Kyle and Johndy own this section. Use the exact six-source bibliography from the paper.",
+        "Use the exact six-source bibliography from the paper.",
         "Name the fit: Grepon for records; Gunawan and Piller for school-web content; Johari for communication; Lo for resources; Fithriyaningrum for accessibility.",
-        "Keep DOQLE and the EAPIHS Digital Direction Map unnumbered and local; do not say any source proves approval, security, learning gains or superiority."
+        "Do not say any source proves approval, security, learning gains or superiority."
       ]
     },
     {
       id: "conclusion",
-      numeral: "X",
-      eyebrow: "Closing",
-      title: "Conclusion",
-      tagline: "Two built components with honest limits",
-      lead: "CampusVerse answers a design gap at prototype level: one campus/student website prototype, one embedded EAP Portal as the school's LMS/portal front door, and clearly bounded forms demonstrations.",
+      numeral: "",
+      eyebrow: "Paper appendices",
+      title: "Appendices and Curriculum Vitae",
+      tagline: "Demonstration flow, reviewer pack and CV placeholder",
+      lead: "The appendices collect the bundled demonstration flow and reviewer material, while the CV section remains a placeholder for each proponent to supply.",
       points: [
-        "Two built components make the deliverable easy to explain and easy to review",
-        "Two user labels follow the local recommendation without creating live accounts",
-        "No-cent implementation keeps the project school-friendly",
-        "Real records, approval, security and learning outcomes remain outside the claim"
+        "Appendix A holds the nine-step bundled demonstration flow",
+        "Appendix B holds the reviewer and key-points pack",
+        "Curriculum vitae entries remain to be supplied by the proponents",
+        "No appendix adds school approval, signatures or evaluation results"
       ],
       cards: [
-        card("Defence line", "Prepared, sample-only, local demo, positioned to compete in scope and presentation.", "Paper §VII", "These four phrases describe the evidence boundary accurately."),
-        card("Next step", "School review, named content check and voluntary feedback.", "Paper §VIII", "The next team inherits evidence, not promises.")
+        card("Demonstration flow", "The walkthrough ends at bundled accessibility-statement.html.", "Appendix A", "This is a local prototype path, not an official school policy or deployment."),
+        card("Reviewer pack", "Speaker scripts, reviewer split and boundary notes stay separate from the deck.", "Appendix B", "No named reviewer verdict or evaluator score is included.")
       ],
       scene: {
         id: "thank-you",
-        mark: "CampusVerse",
+        mark: "Appendices",
         line: "Evidence, not claims",
-        reactions: reactions("Show the layers. Name the limits.")
+        reactions: reactions("Show the records. Name the limits.")
       },
       notes: [
-        "Close with the prepared-versus-verified distinction.",
-        "Do not end with a learning-impact claim.",
-        "Invite questions and keep every answer inside the paper."
+        "Use this slide only if the panel asks about appendices or supporting records.",
+        "Keep the CV section as a placeholder until each proponent supplies a real entry.",
+        "Do not present the reviewer pack as a completed evaluation."
       ]
     },
 
@@ -881,7 +874,7 @@ export const content = {
     },
 
     {
-      id: "final-thanks", chapter: "XII", numeral: "XII", eyebrow: "Closing", title: "Thank You",
+      id: "final-thanks", chapter: "XII", numeral: "", eyebrow: "Closing", title: "Thank You",
       tagline: "Questions are welcome", lead: "Show the two components, name the evidence, invite questions, and keep every answer inside the paper.",
       points: ["Two built components", "Portal pages shown before the games", "No-cent implementation", "Evidence, not claims"],
       cards: [card("Final line", "CampusVerse is prepared, sample-only and positioned to compete in scope and presentation.", "Paper §VII", "Approval, review and real classroom use remain future work.")],
@@ -895,7 +888,7 @@ export const content = {
     { question: "Is it production secure?", answer: "No. Demo mode is local-only; the forms area uses sample data, no live staff permissions and no real learner records.", evidence: "AGENTS.md and Paper §V", status: "Sample-only" },
     { question: "What did Sir Yvan recommend?", answer: "Two users — students and an admin-side school forms view — plus a school forms repository. We treat this as local design guidance, not published evidence.", evidence: "Paper §III", status: "Local guidance" },
     { question: "How much did it cost?", answer: "We don't spend even a cent for implementing this project, and all the work is done. No fund source is claimed and no amount is invented. If a public domain name is needed for the EAP Portal later, buy it only after a real quotation and school approval.", evidence: "Paper §VI", status: "No-cent build" },
-    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority. DOQLE and the EAPIHS Digital Direction Map are unnumbered local design references.", evidence: "Paper §IX", status: "Six sources" },
+    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority.", evidence: "Paper §IX", status: "Six sources" },
     { question: "Does it handle real student records?", answer: "No. The Records Lab uses sample information and a demo code. No names, LRNs, grades, attendance or scanned forms are accepted.", evidence: "Paper §V", status: "Sample-only" },
     { question: "Is the teacher view live?", answer: "No. It is a sample-only design direction for activities, deadlines and status. There are no live teacher accounts or real submissions.", evidence: "Paper §IV", status: "Sample-only" },
     { question: "Is it better than another app?", answer: "We do not claim that. CampusVerse is positioned to compete in scope and presentation; no comparison study was run.", evidence: "Paper §VII", status: "Not measured" }
