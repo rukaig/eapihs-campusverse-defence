@@ -192,7 +192,7 @@ export const content = {
       ],
       cards: [
         card("What the paper proposes", "One campus/student website carries the learning workspace and a clearly labelled school-process demonstration.", "Paper §III", "The EAP Portal is a bundled static copy presented as the school's LMS/portal front door."),
-        card("What the paper does not claim", "No school approval, measured learning gain or proven superiority follows from these sources.", "Paper §IX", "None of the six numbered sources evaluated CampusVerse or EAPIHS.")
+        card("What the paper does not claim", "No school approval, measured learning gain or proven superiority follows from these sources.", "Paper · References", "None of the six numbered sources evaluated CampusVerse or EAPIHS.")
       ],
       scene: {
         id: "scattered-learning",
@@ -582,8 +582,8 @@ export const content = {
         "No source evaluated CampusVerse or EAPIHS"
       ],
       cards: [
-        card("Six numbered sources", "The full annotated bibliography stays in the paper and speaker notes.", "Paper §IX", "Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller are the only numbered sources."),
-        card("Claim boundary", "The sources justify design, not approval, security, learning gain or superiority.", "Paper §IX", "No source measured CampusVerse outcomes or student results.")
+        card("Six numbered sources", "The full annotated bibliography stays in the paper and speaker notes.", "Paper · References", "Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller are the only numbered sources."),
+        card("Claim boundary", "The sources justify design, not approval, security, learning gain or superiority.", "Paper · References", "No source measured CampusVerse outcomes or student results.")
       ],
       scene: {
         id: "evidence-observatory",
@@ -647,7 +647,7 @@ export const content = {
       id: "tour-article", chapter: "IX", numeral: "03", eyebrow: "App tour · article reader", title: "Article Reader",
       tagline: "Reading, sources and citation tools", lead: "An article page shows the explanation, source list, draft status, related reading and citation copying in one reader.",
       points: ["APA formatting from the source registry", "Related explainers and study paths", "Status stays editorial draft until named review"],
-      cards: [card("Evidence boundary", "Source visibility is not specialist approval.", "Paper §IX", "The reader never upgrades a draft by itself.")],
+      cards: [card("Evidence boundary", "Source visibility is not specialist approval.", "Paper · References", "The reader never upgrades a draft by itself.")],
       scene: appScene("article", "article", "shelf", "desktop", "Current article reader with source panel")
     },
     {
@@ -884,7 +884,7 @@ export const content = {
     { question: "Is it production secure?", answer: "No. Demo mode is local-only; the forms area uses sample data, no live staff permissions and no real learner records.", evidence: "AGENTS.md and Paper §V", status: "Sample-only" },
     { question: "What did Sir Yvan recommend?", answer: "Two users — students and an admin-side school forms view — plus a school forms repository. We treat this as local design guidance, not published evidence.", evidence: "Paper §III", status: "Local guidance" },
     { question: "How much did it cost?", answer: "We don't spend even a cent for implementing this project, and all the work is done. No fund source is claimed and no amount is invented. If a public domain name is needed for the EAP Portal later, buy it only after a real quotation and school approval.", evidence: "Paper §VI", status: "No-cent build" },
-    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority.", evidence: "Paper §IX", status: "Six sources" },
+    { question: "Which sources support the design?", answer: "Six 2020–2026 studies: Grepon, Gunawan, Johari, Lo, Fithriyaningrum and Piller. Each annotation states what it does not prove; none evaluated CampusVerse or proved outcomes, security or superiority.", evidence: "Paper · References", status: "Six sources" },
     { question: "Does it handle real student records?", answer: "No. The Records Lab uses sample information and a demo code. No names, LRNs, grades, attendance or scanned forms are accepted.", evidence: "Paper §V", status: "Sample-only" },
     { question: "Is the teacher view live?", answer: "No. It is a sample-only design direction for activities, deadlines and status. There are no live teacher accounts or real submissions.", evidence: "Paper §IV", status: "Sample-only" },
     { question: "Is it better than another app?", answer: "We do not claim that. CampusVerse is positioned to compete in scope and presentation; no comparison study was run.", evidence: "Paper §VII", status: "Not measured" }
