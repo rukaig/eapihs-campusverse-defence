@@ -34,7 +34,7 @@ export function resolveColorChoice(choice) {
   return colorThemeById[choice] ? choice : "light";
 }
 
-let colorChoice = colorThemeById[readStorage(COLOR_KEY)] ? readStorage(COLOR_KEY) : "autumn";
+let colorChoice = colorThemeById[readStorage(COLOR_KEY)] ? readStorage(COLOR_KEY) : "forest";
 let subjectChoice = subjectPalettes[readStorage(SUBJECT_KEY)] ? readStorage(SUBJECT_KEY) : "campus";
 
 function modeFor(choice = colorChoice) {
@@ -68,8 +68,9 @@ function applyPalette() {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   const subjectMeta = subjectThemes.find(theme => theme.id === subjectChoice);
-  if (meta && subjectMeta?.metaThemeColor?.[mode]) {
-    meta.setAttribute("content", subjectMeta.metaThemeColor[mode]);
+  if (meta) {
+    const stageBg = getComputedStyle(root).getPropertyValue("--rv-bg").trim();
+    meta.setAttribute("content", stageBg || subjectMeta?.metaThemeColor?.[mode] || "#fbf6ec");
   }
 
   for (const listener of listeners) listener(getActiveTheme());

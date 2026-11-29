@@ -229,6 +229,17 @@ at runtime.
   It does not add approval, security, outcome or superiority claims. The rendered
   file is 1280×720 at 12 fps, 4:23 long, with a 44.1 kHz stereo narration track;
   `ffprobe` and a full decode both pass.
+- Sage-and-ivory palette: the final stage now uses the sampled Renaissance
+  later-frame colours — `#e7e4d0` sage cream, `#d6d2bf` deeper sage,
+  `#f9f9ed` near-white parchment, `#0b201e` deep teal ink and `#95bf47`
+  Shopify green — instead of the dark brown stage. Forest is the default theme,
+  the browser theme colour follows the stage, and cards remain opaque with
+  projector-scale dark text. After the change, `npm run build` passes;
+  `check-deck.mjs` still reports 52 sections, 19 contents buttons, 30 unbroken
+  screenshots, zero console/page errors, zero external or failed requests and
+  zero horizontal overflow at 1920×1080 and 1366×768; the four-viewport
+  geometry sweep reports zero collisions; `npm run audit:contrast` reports
+  1,248 checks with zero AA failures.
 - Still unverified: no claim of screen-reader or physical-device testing, Safari,
   Edge or Firefox coverage, live Firebase or two independent clients, student or
   teacher trials, learning impact, school approval, or professional review of
