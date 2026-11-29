@@ -2589,3 +2589,15 @@ body.shot-open {
     padding: 0.14rem 0.22rem;
   }
 }
+
+/* A prose-only paper slide uses the full stage width when it has no side cards. */
+@media (min-width: 901px) {
+  .section[data-summary="true"][data-summary-heavy="false"][data-summary-solo="true"] .section-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section[data-summary="true"][data-summary-solo="true"] .summary-copy {
+    grid-column: 1 / -1;
+    max-width: 110ch;
+  }
+}

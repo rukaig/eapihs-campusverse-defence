@@ -52,7 +52,7 @@ EAPIHS CampusVerse is a working campus and student website prototype built as tw
 | III. Project Background and Rationale | Continuous prose on the need, the proposed response, six sources, and local guidance. The problem is proposed from the literature, not measured at EAPIHS. |
 | IV. Project Objectives and Outputs | Main objective, seven specific objectives, and an expected output made of source-based learning resources, practice tools, and a sample-only school-process demonstration. |
 | V. Project Methodology | Pre-implementation, implementation and post-implementation stage tables, followed by Risk Management. Every school-form item uses sample information only. |
-| VI. Project Cost | No cent spent for implementation. No paid platform committed. Future hosting, domain, or printing costs need a real quotation and approval. |
+| VI. Project Cost | Paragraph-form cost statement: no cent spent for implementation, no paid platform committed, and future hosting, domain or printing costs need a real quotation and approval. |
 | FUND SOURCE | No assigned fund source and no invented amount. |
 | VII. Project Monitoring and Evaluation | Prototype condition checks only. No student survey, named reviewer, or learning-outcome study. Positioned to compete in scope and presentation, not proven better. |
 | VIII. Project Sustainability | After approval: share the site, gather feedback, revise labels, and maintain it each term. The portal stays a bundled prototype and the demonstration stays sample-only. |

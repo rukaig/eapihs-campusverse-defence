@@ -307,7 +307,7 @@ const denseKeys = ["summary", "objectives", "outputs", "timeline", "risks", "cri
 const heavyKeys = ["objectives", "outputs", "timeline", "risks", "criteria", "stillToProve", "handover"];
 
 deck.innerHTML = sections.map((section, index) => `
-  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}" data-layout="${section.scene?.screenshot ? "visual" : "document"}" data-density="${!section.scene?.screenshot && denseKeys.some(key => section[key]) ? "dense" : "normal"}" data-summary="${section.summary ? "true" : "false"}" data-summary-heavy="${section.summary && heavyKeys.some(key => section[key]) ? "true" : "false"}">
+  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}" data-chapter="${escapeHtml(section.chapter || "")}" data-numeral="${escapeHtml(section.numeral || "")}" data-layout="${section.scene?.screenshot ? "visual" : "document"}" data-density="${!section.scene?.screenshot && denseKeys.some(key => section[key]) ? "dense" : "normal"}" data-summary="${section.summary ? "true" : "false"}" data-summary-heavy="${section.summary && heavyKeys.some(key => section[key]) ? "true" : "false"}" data-summary-solo="${section.summary && !section.cards ? "true" : "false"}">
     <div class="section-inner">
       <p class="eyebrow">${escapeHtml(section.eyebrow)}</p>
       <div class="heading-row">
@@ -320,7 +320,7 @@ deck.innerHTML = sections.map((section, index) => `
         ? `<div class="summary-copy">${section.summary.map(line => `<p>${escapeHtml(line)}</p>`).join("")}</div>`
         : `<ul class="points">${(section.points || []).map(point => `<li class="point">${escapeHtml(point)}</li>`).join("")}</ul>`}
       ${renderSectionExtras(section)}
-      <div class="cards">${renderCards(section.cards, ui)}</div>
+      ${section.cards?.length ? `<div class="cards">${renderCards(section.cards, ui)}</div>` : ""}
     </div>
   </section>
 `).join("");

@@ -463,13 +463,9 @@ export const content = {
       tagline: "No implementation spending",
       lead: "We don't spend even a cent for implementing this project, and all the work is done.",
       summary: [
-        "Part VI states the exact cost position: “We don't spend even a cent for implementing this project, and all the work is done.”",
-        "No fund source is claimed because devices, internet access and available tools were already present in the school setting.",
-        "Hosting, domain and printing costs are not committed; a public domain name for the EAP Portal would be bought only after a real quotation and school approval.",
-      ],
-      cards: [
-        card("What zero means", "No implementation money was spent by the group; no fund source is claimed.", "Paper §VI", "Do not invent a price, a fund source, or claim an approved paid platform."),
-        card("Future costs", "Hosting, domain and printing are not committed; a public domain name for the EAP Portal needs a real quotation and school approval.", "Paper §VI", "The paper leaves the formal total to be confirmed; the group does not spend without approval.")
+        "Part VI gives the cost position in paragraph form for the two built components: CampusVerse and the embedded EAP Portal.",
+        "The group used devices, internet access and free or already available tools in the school setting, so implementation spending so far is ₱0.00. We don't spend even a cent for implementing this project, and all the work is done.",
+        "No fund source is claimed. Hosting, a public domain for the EAP Portal, and printing remain uncommitted and would need a real quotation and school approval.",
       ],
       scene: {
         id: "zero-cost",

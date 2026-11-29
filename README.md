@@ -247,10 +247,12 @@ the end of this list, which describes the current 50-section build.
   background and rationale with no `Issue/s Addressed`, `Research Gap` or
   `Evidence Boundary` block; Part V is split into pre-implementation,
   implementation and post-implementation stages; References is unnumbered and
-  followed by appendices and curriculum vitae. The deck keeps its 50-section
-  navigation, but the app tour, practice games and close no longer reuse paper
-  Roman numerals as chapter labels. Plain paper-summary slides now place prose
-  left and compact cards right with larger sentence text; heavy paper slides
+  followed by appendices and curriculum vitae. Part VI is a paragraph-form cost
+  statement in both the paper and the deck, with no tabular cost layout or side
+  cards. The deck keeps its 50-section navigation, but the app tour, practice
+  games and close no longer reuse paper Roman numerals as chapter labels. Plain
+  paper-summary slides now place prose left and compact cards right with larger
+  sentence text; heavy paper slides
   compact slightly on short viewports so every sentence stays visible. The
   upper-left brand card is now a slim chip that no longer overlaps the copy.
   Rebuild and all four check scripts still pass with zero collisions and zero
