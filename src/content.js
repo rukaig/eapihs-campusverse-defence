@@ -4,7 +4,7 @@ export const content = {
   ui: {
     brand: "EAPIHS CampusVerse Defense",
     brandShort: "CampusVerse",
-    editionTagline: "Grade 12 TVL-ICT · 3I's · November 2026",
+    editionTagline: "Grade 12 TVL-ICT · 3I's · December 1, 2026",
     scrollCue: "Scroll or use arrow keys",
     sectionIndexLabel: "Sections",
     themeButton: "Display",
@@ -54,7 +54,7 @@ export const content = {
         "Emilia Ambalada Poblete Integrated High School",
         "Compoto · Blanco · Ogatis · Bangero",
         "Innovation Adviser: Cherry Lyn D. Norcio",
-        "November 2026"
+        "December 1, 2026"
       ],
       notes: [
         "State the full official title.",
@@ -71,7 +71,7 @@ export const content = {
         "Cherry Lyn D. Norcio — Innovation Adviser",
         "Sir Yvan Marco A. Reyes — ICT Coordinator and Evaluator",
         "Mrs. Marivic C. Canillo — Assistant Principal",
-        "Mrs. Gina Marie G. Pinza — Principal IV",
+        "Dr. Gina Marie G. Pinza — Principal IV",
         "School approval and signature lines remain blank"
       ],
       notes: [
@@ -304,10 +304,10 @@ export const content = {
       title: "Appendices",
       tagline: "Supporting records",
       points: [
-        "Appendix A: Bundled demonstration flow",
-        "Appendix B: Project evidence and status record",
-        "Curriculum Vitae: to be supplied by each researcher",
-        "Supporting records show evidence, boundaries, and pending items"
+        "Appendix A: Letter",
+        "Appendix B: Documentation",
+        "Appendix C: Evaluation form",
+        "Curriculum Vitae: to be supplied by each researcher"
       ],
       notes: [
         "Appendices support the paper; they do not add approval or deployment claims."
