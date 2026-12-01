@@ -1,20 +1,25 @@
 import "./styles.css";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import content from "./content.js";
 import { escapeHtml } from "./ui/dom.js";
 import { initControls } from "./ui/controls.js";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const { ui, sections } = content;
-const reduced = true;
-document.documentElement.dataset.motion = "reduced";
+const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false;
+document.documentElement.dataset.motion = reduced ? "reduced" : "full";
 
 const lenis = new Lenis({
   autoRaf: true,
-  smoothWheel: false,
-  duration: 0,
+  smoothWheel: !reduced,
+  duration: reduced ? 0 : 0.8,
   allowNestedScroll: true,
-  prevent: node => Boolean(node.closest?.(".side-index"))
+  prevent: node => Boolean(node.closest?.(".side-index, .overlay"))
 });
+if (!reduced) lenis.on("scroll", ScrollTrigger.update);
 
 const app = document.getElementById("app");
 app.innerHTML = "";
@@ -67,10 +72,17 @@ progress.innerHTML = `
   <span class="progress-count">01 / ${String(sections.length).padStart(2, "0")}</span>
 `;
 
+const THEMES = ["sky", "night", "float", "stone", "gold", "sitter", "ascent"];
+const themeFor = index => THEMES[index % THEMES.length];
+
 function renderSection(section, index) {
   const points = Array.isArray(section.points) ? section.points : [];
+  const theme = themeFor(index);
   return `
-  <section class="section" id="section-${escapeHtml(section.id)}" data-section-index="${index}">
+  <section class="section theme-${theme}" id="section-${escapeHtml(section.id)}" data-section-index="${index}">
+    <div class="layer layer--a" data-depth="0.08" aria-hidden="true"></div>
+    <div class="layer layer--b" data-depth="0.18" aria-hidden="true"></div>
+    <div class="layer layer--c" data-depth="0.32" aria-hidden="true"></div>
     <div class="section-inner">
       <p class="eyebrow">${escapeHtml(section.eyebrow || "")}</p>
       <div class="heading-row">
@@ -169,6 +181,55 @@ initControls({
 });
 
 updateProgress();
+
+// ---- Parallax + reveal (adapted from renaissance-parallax) ----
+const planes = [];
+sectionElements.forEach(section => {
+  section.querySelectorAll("[data-depth]").forEach(el => {
+    planes.push({ el, depth: parseFloat(el.dataset.depth) || 0, section });
+  });
+});
+
+const reveals = [...document.querySelectorAll(".section-inner")];
+reveals.forEach((el, i) => {
+  el.setAttribute("data-reveal", "");
+  el.style.transitionDelay = `${(i % 3) * 90}ms`;
+  if (reduced) el.classList.add("is-in");
+});
+
+if (!reduced) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+  reveals.forEach(el => io.observe(el));
+
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = window.innerHeight;
+    for (const { el, depth, section } of planes) {
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > vh + 200) continue;
+      const p = (vh / 2 - (rect.top + rect.height / 2)) / ((vh + rect.height) / 2);
+      const shift = p * depth * -220;
+      const scale = 1 + depth * 0.05;
+      el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+    }
+  }
+  function requestFrame() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("scroll", requestFrame, { passive: true });
+  window.addEventListener("resize", requestFrame, { passive: true });
+  requestFrame();
+}
 
 window.__campusversePresentation = {
   goTo,
